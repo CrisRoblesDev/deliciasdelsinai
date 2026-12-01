@@ -489,11 +489,33 @@
     .historia-photo { position: relative; }
     .historia-photo .frame {
       position: relative; overflow: hidden; border-radius: 16px;
-      aspect-ratio: 4 / 3.3; box-shadow: var(--shadow-lift);
+      aspect-ratio: 4 / 3.35; box-shadow: var(--shadow-lift);
       border: 6px solid var(--card);
+      background: #c9cfd6 url('assets/tex/env.jpg') center top / cover no-repeat;
     }
-    .historia-photo .frame img { transition: transform 1.2s var(--ease-out); }
-    .historia-photo:hover .frame img { transform: scale(1.07); }
+    .historia-photo .frame .local3d-poster {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: opacity 900ms ease;
+    }
+    .historia-photo .frame.is3d .local3d-poster { opacity: 0; }
+
+    .local3d-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      touch-action: none; cursor: grab;
+    }
+    .local3d-canvas:active { cursor: grabbing; }
+
+    .local3d-hint {
+      position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px;
+      background: rgba(47, 35, 24, .74); color: var(--paper);
+      font-size: 1.12rem; letter-spacing: .06em; white-space: nowrap;
+      opacity: 0; transition: opacity 500ms ease; pointer-events: none;
+    }
+    .local3d-hint ion-icon { font-size: 1.65rem; color: var(--gold-soft); }
+    .frame.is3d .local3d-hint { opacity: 1; }
+    .frame.is3d.touched .local3d-hint { opacity: 0; }
     .historia-photo .badge {
       position: absolute; right: -12px; bottom: 26px; z-index: 2;
       background: var(--espresso); color: var(--paper);
@@ -515,6 +537,16 @@
     .historia-copy .text { color: var(--ink-soft); font-size: 1.5rem; margin-top: 13px; max-width: 54ch; }
 
     .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+    .hl-list { display: grid; gap: 10px; margin-top: 22px; }
+    .hl-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      color: var(--espresso-2); font-size: 1.52rem; line-height: 1.6;
+    }
+    .hl-list i {
+      font-style: normal; color: var(--gold-deep); font-size: 1.15rem;
+      margin-top: .35em; flex-shrink: 0;
+    }
     .stat-chip {
       display: grid; gap: 2px; padding: 13px 20px;
       background: var(--card); border: 1px solid var(--line-soft);
@@ -1556,17 +1588,19 @@
     <section class="section historia" id="historia" aria-label="Nuestra historia">
       <div class="container historia-grid">
         <div class="historia-photo" data-reveal="left">
-          <div class="frame">
-            <button class="video-facade" data-video="https://www.youtube.com/embed/nUo-fN5jMPs?autoplay=1&rel=0" aria-label="Reproducir video: cómo preparamos nuestro shawarma">
-              <img src="assets/img/banner.webp" alt="Shawarma de Delicias del Sinaí">
-              <span class="play"><ion-icon name="play"></ion-icon></span>
-            </button>
+          <div class="frame local3d" data-local3d>
+            <img class="local3d-poster" src="assets/img/local.webp" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
+            <canvas class="local3d-canvas" data-local3d-canvas hidden></canvas>
+            <div class="local3d-hint" data-local3d-hint>
+              <ion-icon name="hand-left-outline"></ion-icon>
+              <span>Arrastra para explorar el local en 3D</span>
+            </div>
+            <div class="badge">
+              <b>Nueva Terraza</b>
+              <span>Desde octubre 2026</span>
+            </div>
           </div>
-          <div class="badge">
-            <b>Nueva Terraza</b>
-            <span>Desde octubre 2026</span>
-          </div>
-          <p class="photo-caption">Así preparamos nuestro shawarma turco, asado al carbón</p>
+          <p class="photo-caption">Nuestro puesto en Vicuña Mackenna 1830 · esfinge, pirámides y camellos incluidos</p>
         </div>
 
         <div class="historia-copy">
@@ -1577,11 +1611,17 @@
             Tras 5 años de trámites y paciencia, <em>Ahmed Hassan</em> por fin pudo
             traer el auténtico sabor del Sinaí a los vecinos de Ñuñoa.
           </p>
+
+          <ul class="hl-list" data-reveal>
+            <li><i>✦</i> Recetas de familia traídas desde el Sinaí</li>
+            <li><i>✦</i> Shawarma, kebab y falafel hechos al momento</li>
+            <li><i>✦</i> Nueva terraza para compartir bajo las luces</li>
+          </ul>
+
           <p class="text" data-reveal="fade" style="--d: 120ms">
-            Cada shawarma de kebab se asa a las brasas con su mezcla única de especias
-            y el cariño que Ahmed pone en cada plato. Los dulces llegan con recetas de
-            origen egipcio, y ahora nuestra nueva terraza es el lugar para disfrutarlos
-            bajo las luces. ¡Noches de terraza, buena vibra y comida árabe!
+            Cada plato se prepara con las especias de la casa y el cariño que Ahmed
+            pone en la cocina. Los dulces llegan con recetas de origen egipcio, y
+            nuestra terraza es el lugar para disfrutarlos. ¡Buenas vibras y comida árabe!
           </p>
 
           <div class="stat-row">
@@ -2577,6 +2617,296 @@
     /* ================= year ================= */
     const yearEl = document.querySelector('[data-year]');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  </script>
+
+  <!-- ============================================================
+       EL LOCAL EN 3D (Three.js) — texturas recortadas de la foto real
+       ============================================================ -->
+  <script>
+  (function () {
+    'use strict';
+    var container = document.querySelector('[data-local3d]');
+    if (!container) return;
+    var canvas = container.querySelector('[data-local3d-canvas]');
+    var started = false, visible = true;
+
+    function loadScript(src) {
+      return new Promise(function (res, rej) {
+        var s = document.createElement('script');
+        s.src = src; s.async = true;
+        s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+
+    function start() {
+      if (started) return;
+      started = true;
+      loadScript('assets/js/three.min.js')
+        .then(function () { return loadScript('assets/js/OrbitControls.js'); })
+        .then(init)
+        .catch(function () { /* sin WebGL/JS: la foto real queda como respaldo */ });
+    }
+
+    function init() {
+      var THREE = window.THREE;
+      if (!THREE || !THREE.OrbitControls) return;
+
+      var W = container.clientWidth || 640;
+      var H = container.clientHeight || 480;
+
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(W, H, false);
+      if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      var scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0xd7dde3, 30, 60);
+
+      var camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 140);
+      camera.position.set(-2.6, 2.35, 10.6);
+
+      /* ---------- texturas: recortes de la foto real del local ---------- */
+      var loader = new THREE.TextureLoader();
+      function tex(name, srgb, repeat) {
+        var t = loader.load('assets/tex/' + name);
+        if (srgb && THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
+        if (repeat) {
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.repeat.set(repeat[0], repeat[1]);
+        }
+        return t;
+      }
+      var texFront = tex('front.jpg', true);
+      var texSide = tex('side.jpg', true);
+      var texMenu = tex('menu.jpg', true);
+      var texMarley = tex('marley.jpg', true);
+      var texFridge = tex('fridge.jpg', true);
+      var texBar = tex('bar.jpg', true);
+      var texRoof = tex('roof.png', true);
+      var texCamels = tex('camels.png', true);
+      var texPavers = tex('pavers.jpg', true, [8, 6]);
+
+      /* ---------- materiales ---------- */
+      var matGreen = new THREE.MeshStandardMaterial({ color: 0x2e3633, roughness: 0.88 });
+      var matDark = new THREE.MeshStandardMaterial({ color: 0x1c2022, roughness: 0.7 });
+      var matFront = new THREE.MeshStandardMaterial({
+        map: texFront, emissiveMap: texFront, emissive: 0xff9a3c,
+        emissiveIntensity: 0.17, roughness: 0.82, metalness: 0.05
+      });
+      var matSideT = new THREE.MeshStandardMaterial({ map: texSide, roughness: 0.85 });
+      var matMenu = new THREE.MeshStandardMaterial({
+        map: texMenu, emissiveMap: texMenu, emissive: 0xffc27a,
+        emissiveIntensity: 0.15, roughness: 0.75
+      });
+      var matRoof = new THREE.MeshStandardMaterial({
+        map: texRoof, transparent: true, alphaTest: 0.35,
+        side: THREE.DoubleSide, roughness: 0.85
+      });
+      var matCamels = new THREE.MeshStandardMaterial({
+        map: texCamels, transparent: true, alphaTest: 0.35,
+        side: THREE.DoubleSide, roughness: 0.9
+      });
+      var matGoldMass = new THREE.MeshStandardMaterial({ color: 0xa8823c, roughness: 0.8 });
+      var matMarley = new THREE.MeshStandardMaterial({ map: texMarley, roughness: 0.6 });
+      var matFridge = new THREE.MeshStandardMaterial({ map: texFridge, roughness: 0.7 });
+      var matBar = new THREE.MeshStandardMaterial({
+        map: texBar, emissiveMap: texBar, emissive: 0x33ff66,
+        emissiveIntensity: 0.12, roughness: 0.8
+      });
+      var matLed = new THREE.MeshBasicMaterial({ color: 0x2bff5e });
+
+      /* ---------- helpers ---------- */
+      function box(w, h, d, mat, x, y, z, shadow) {
+        var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x, y, z);
+        m.castShadow = shadow !== false;
+        m.receiveShadow = true;
+        scene.add(m);
+        return m;
+      }
+
+      /* ---------- suelo de adoquines ---------- */
+      var ground = new THREE.Mesh(
+        new THREE.PlaneBufferGeometry(32, 24),
+        new THREE.MeshStandardMaterial({ map: texPavers, roughness: 1 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.set(0, 0, 3);
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      /* ---------- cuerpo del kiosco (frente = foto real de la vitrina) ---------- */
+      var kiosk = new THREE.Mesh(
+        new THREE.BoxGeometry(3.3, 3.35, 2.3),
+        [matSideT, matGreen, matGreen, matGreen, matFront, matGreen]
+      );
+      kiosk.position.set(0, 1.675, 0);
+      kiosk.castShadow = kiosk.receiveShadow = true;
+      scene.add(kiosk);
+
+      /* ---------- friso con el tablero de menú ---------- */
+      box(3.2, 0.73, 0.3, matMenu, -0.15, 3.72, 1.02);
+
+      /* ---------- techo: masa dorada + recorte plano pirámide/esfinge ---------- */
+      box(4.05, 1.35, 1.3, matGoldMass, -0.51, 4.78, 0.28);
+      var roof = new THREE.Mesh(new THREE.PlaneBufferGeometry(4.43, 2.27), matRoof);
+      roof.position.set(-0.51, 5.22, 0.96);
+      scene.add(roof);
+
+      /* ---------- caravana de camellos (recorte plano, como en el local) ---------- */
+      var camels = new THREE.Mesh(new THREE.PlaneBufferGeometry(2.16, 1.54), matCamels);
+      camels.position.set(2.65, 5.62, 0.5);
+      scene.add(camels);
+
+      /* ---------- refrigerador ---------- */
+      box(1.08, 2.19, 0.72, matFridge, -1.95, 1.1, 0.12);
+
+      /* ---------- barra de la terraza + LEDs verdes ---------- */
+      box(2.05, 1.07, 1.12, matBar, -3.65, 0.535, 1.35);
+      box(2.2, 0.07, 1.25, new THREE.MeshStandardMaterial({ color: 0x8d938f, roughness: 0.6 }), -3.65, 1.11, 1.35);
+      box(1.9, 0.055, 0.06, matLed, -3.65, 1.0, 1.94, false);
+
+      /* ---------- bancos verdes ---------- */
+      var stoolMat = new THREE.MeshStandardMaterial({ color: 0x2f5c35, roughness: 0.55 });
+      [[-4.35, 2.55], [-3.6, 2.72], [-2.9, 2.5]].forEach(function (p) {
+        var s = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.2, 0.72, 14), stoolMat);
+        s.position.set(p[0], 0.36, p[1]); s.castShadow = true; scene.add(s);
+        var seat = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 14), stoolMat);
+        seat.position.set(p[0], 0.755, p[1]); seat.castShadow = true; scene.add(seat);
+      });
+
+      /* ---------- sombrilla ---------- */
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.95, 10),
+        new THREE.MeshStandardMaterial({ color: 0x8b8579, roughness: 0.5, metalness: 0.4 }));
+      pole.position.set(-3.75, 1.48, 1.55); pole.castShadow = true; scene.add(pole);
+      var canopy = new THREE.Mesh(new THREE.ConeGeometry(1.78, 0.62, 8),
+        new THREE.MeshStandardMaterial({ color: 0xd8cdb6, roughness: 0.85, side: THREE.DoubleSide }));
+      canopy.position.set(-3.75, 3.12, 1.55); canopy.castShadow = true; scene.add(canopy);
+
+      /* ---------- letrero Marley Coffee ---------- */
+      var sign = box(0.88, 1.04, 0.1, matMarley, 2.32, 2.38, 1.32);
+      sign.rotation.y = -0.24;
+
+      /* ---------- bancos de concreto ---------- */
+      var benchMat = new THREE.MeshStandardMaterial({ color: 0x77716a, roughness: 0.92 });
+      [[-3.15, 3.45], [-1.15, 3.6]].forEach(function (p) {
+        box(1.75, 0.12, 0.52, benchMat, p[0], 0.44, p[1]);
+        box(0.12, 0.38, 0.42, benchMat, p[0] - 0.68, 0.19, p[1]);
+        box(0.12, 0.38, 0.42, benchMat, p[0] + 0.68, 0.19, p[1]);
+      });
+
+      /* ---------- caja de cartón (detalle de la foto) ---------- */
+      box(0.52, 0.42, 0.42, new THREE.MeshStandardMaterial({ color: 0xa08658, roughness: 0.95 }), -0.62, 0.21, 2.72);
+
+      /* ---------- reja ---------- */
+      var fenceMat = new THREE.MeshStandardMaterial({ color: 0x262b2c, roughness: 0.6, metalness: 0.35 });
+      for (var i = 0; i < 4; i++) box(0.07, 1.05, 0.07, fenceMat, 3.35 + i * 0.95, 0.53, 2.5, false);
+      box(3.0, 0.06, 0.05, fenceMat, 4.75, 1.02, 2.5, false);
+      box(3.0, 0.06, 0.05, fenceMat, 4.75, 0.55, 2.5, false);
+
+      /* ---------- árbol derecho ---------- */
+      var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 1.6, 8),
+        new THREE.MeshStandardMaterial({ color: 0x6b5844, roughness: 0.9 }));
+      trunk.position.set(5.45, 0.8, 1.35); trunk.castShadow = true; scene.add(trunk);
+      [[0, 1.95, 0.78], [-0.42, 1.55, 0.5], [0.4, 1.5, 0.52]].forEach(function (p) {
+        var blob = new THREE.Mesh(new THREE.IcosahedronGeometry(p[2], 1),
+          new THREE.MeshStandardMaterial({ color: 0x4a6b3c, roughness: 0.95, flatShading: true }));
+        blob.position.set(5.45 + p[0], p[1], 1.35); blob.castShadow = true; scene.add(blob);
+      });
+
+      /* ---------- edificios lejanos ---------- */
+      var bMat1 = new THREE.MeshStandardMaterial({ color: 0xb6bcc2, roughness: 0.95 });
+      var bMat2 = new THREE.MeshStandardMaterial({ color: 0x9aa1a9, roughness: 0.95 });
+      box(6, 11, 3, bMat1, -7, 5.5, -11, false);
+      box(5, 14, 3, bMat2, -1.5, 7, -13, false);
+      box(7, 9, 3, bMat1, 5.5, 4.5, -12, false);
+      box(4, 12.5, 3, bMat2, 11, 6.25, -11.5, false);
+
+      /* ---------- luces ---------- */
+      scene.add(new THREE.HemisphereLight(0xdbe3ea, 0x8a7a62, 0.95));
+      var sun = new THREE.DirectionalLight(0xfff2dd, 0.8);
+      sun.position.set(7, 11, 8);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.left = -11;
+      sun.shadow.camera.right = 11;
+      sun.shadow.camera.top = 13;
+      sun.shadow.camera.bottom = -4;
+      sun.shadow.camera.far = 42;
+      sun.shadow.radius = 4;
+      scene.add(sun);
+
+      var glowCase = new THREE.PointLight(0xffa24e, 1.05, 6.5);
+      glowCase.position.set(0.55, 2.0, 1.95);
+      scene.add(glowCase);
+
+      var glowBar = new THREE.PointLight(0x2eff66, 0.85, 5);
+      glowBar.position.set(-3.65, 1.25, 2.25);
+      scene.add(glowBar);
+
+      /* ---------- controles (órbita limitada, como mirar el local) ---------- */
+      var controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.target.set(-0.15, 3.05, 0);
+      controls.enablePan = false;
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.rotateSpeed = 0.55;
+      controls.zoomSpeed = 0.6;
+      controls.minDistance = 7.5;
+      controls.maxDistance = 15;
+      controls.minAzimuthAngle = -0.55;
+      controls.maxAzimuthAngle = 0.55;
+      controls.minPolarAngle = 1.42;
+      controls.maxPolarAngle = 1.72;
+
+      /* ---------- resize ---------- */
+      function resize() {
+        var w = container.clientWidth, h = container.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      window.addEventListener('resize', resize);
+      if (window.ResizeObserver) new ResizeObserver(resize).observe(container);
+      resize();
+
+      /* ---------- render ---------- */
+      canvas.addEventListener('pointerdown', function () {
+        container.classList.add('touched');
+      }, { passive: true });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!visible) return;
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) {
+          visible = en[0].isIntersecting;
+        }, { threshold: 0.02 }).observe(container);
+      }
+
+      canvas.hidden = false;
+      container.classList.add('is3d');
+    }
+
+    /* lanzar cuando el visor esté cerca (o de inmediato si no hay IO) */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { io.disconnect(); start(); }
+      }, { rootMargin: '400px' });
+      io.observe(container);
+    } else {
+      start();
+    }
+  })();
   </script>
 
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
