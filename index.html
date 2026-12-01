@@ -807,12 +807,49 @@
     .google-badge .stars { color: var(--star); letter-spacing: .16em; }
     .google-badge b { color: var(--gold-deep); }
 
-    .reviews-marquee {
+    .reviews-carousel {
       margin-top: 34px; padding-block: 8px 6px;
-      background: transparent; border: none;
+      position: relative;
     }
-    .reviews-marquee .marquee-track { animation-duration: 58s; }
-    .reviews-marquee .marquee-group { gap: 16px; padding-right: 16px; align-items: stretch; }
+    .reviews-track {
+      display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none;
+      scroll-snap-type: x mandatory; padding-block: 10px;
+    }
+    .reviews-track::-webkit-scrollbar { display: none; }
+    .reviews-track .quote-chip {
+      flex: 0 0 auto; width: min(400px, 92vw);
+      scroll-snap-align: center;
+    }
+    .reviews-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--line-soft);
+      color: var(--gold-deep); display: grid; place-items: center;
+      box-shadow: var(--shadow-soft); z-index: 3;
+      transition: all var(--t-fast);
+    }
+    .reviews-btn ion-icon { font-size: 1.6rem; }
+    .reviews-prev { left: -14px; }
+    .reviews-next { right: -14px; }
+    .reviews-btn:hover { background: var(--gold-deep); color: var(--card); border-color: var(--gold-deep); }
+    .reviews-dots {
+      display: flex; justify-content: center; gap: 8px;
+      margin-top: 16px;
+    }
+    .reviews-dots button {
+      width: 8px; height: 8px; border-radius: 50%;
+      border: 1px solid var(--gold); background: transparent;
+      transition: background var(--t-fast), transform var(--t-fast);
+      padding: 0;
+    }
+    .reviews-dots button.active { background: var(--gold-deep); border-color: var(--gold-deep); transform: scale(1.3); }
+
+    @media (max-width: 820px) {
+      .reviews-btn { width: 38px; height: 38px; }
+      .reviews-prev { left: -6px; }
+      .reviews-next { right: -6px; }
+      .reviews-btn ion-icon { font-size: 1.4rem; }
+    }
 
     .quote-chip {
       display: grid; gap: 8px; align-content: start;
@@ -2034,45 +2071,28 @@
           </div>
         </div>
 
-        <div class="marquee reviews-marquee" aria-label="Reseñas de clientes">
-          <div class="marquee-track">
-            <div class="marquee-group">
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
-                <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
-                <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
-                <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
-                <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
-              </div>
+        <div class="reviews-carousel" aria-label="Reseñas de clientes">
+          <div class="reviews-track" data-reviews-track>
+            <div class="quote-chip">
+              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
+              <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
             </div>
-            <div class="marquee-group" aria-hidden="true">
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
-                <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
-                <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
-                <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
-                <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
-              </div>
+            <div class="quote-chip">
+              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
+              <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
+            </div>
+            <div class="quote-chip">
+              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
+              <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
+            </div>
+            <div class="quote-chip">
+              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
+              <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
             </div>
           </div>
+          <button class="reviews-btn reviews-prev" data-reviews-prev type="button" aria-label="Reseña anterior"><ion-icon name="chevron-back-outline"></ion-icon></button>
+          <div class="reviews-dots" data-reviews-dots></div>
+          <button class="reviews-btn reviews-next" data-reviews-next type="button" aria-label="Siguiente reseña"><ion-icon name="chevron-forward-outline"></ion-icon></button>
         </div>
       </div>
     </section>
@@ -2329,6 +2349,56 @@
       } else {
         play();
       }
+    })();
+
+    /* ================= CARRUSEL DE RESEÑAS ================= */
+    (function reviewsCarousel() {
+      const track = document.querySelector('[data-reviews-track]');
+      const prevBtn = document.querySelector('[data-reviews-prev]');
+      const nextBtn = document.querySelector('[data-reviews-next]');
+      const dotsWrap = document.querySelector('[data-reviews-dots]');
+      if (!track || !prevBtn || !nextBtn || !dotsWrap) return;
+      const chips = Array.from(track.querySelectorAll('.quote-chip'));
+      if (chips.length < 2) return;
+      let cur = 0, timer = null;
+
+      dotsWrap.innerHTML = chips.map((_, i) =>
+        `<button type="button" data-reviews-dot="${i}" aria-label="Reseña ${i + 1}"></button>`
+      ).join('');
+      const dots = Array.from(dotsWrap.querySelectorAll('[data-reviews-dot]'));
+
+      const apply = () => {
+        chips.forEach((c, i) => {
+          c.style.transform = `translateX(${(i - cur) * 100}%)`;
+          c.style.opacity = i === cur ? '1' : '0.5';
+          c.style.transition = 'transform 500ms var(--ease-out), opacity 500ms var(--ease-out)';
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+      };
+
+      const go = (i) => {
+        cur = (i + chips.length) % chips.length;
+        apply();
+      };
+
+      const play = () => {
+        if (reducedMotion) return;
+        clearInterval(timer);
+        timer = setInterval(() => go(cur + 1), 5000);
+      };
+
+      prevBtn.addEventListener('click', () => { go(cur - 1); play(); });
+      nextBtn.addEventListener('click', () => { go(cur + 1); play(); });
+      dots.forEach((d) => d.addEventListener('click', () => {
+        go(Number(d.dataset.reviewsDot));
+        play();
+      }));
+
+      track.addEventListener('mouseenter', () => clearInterval(timer));
+      track.addEventListener('mouseleave', play);
+
+      apply();
+      play();
     })();
 
     /* ================= BRASAS DORADAS ================= */
