@@ -2875,10 +2875,6 @@
            </div>`
         : `<div class="thumb thumb-ornament">${ornamentSVG}</div>`;
 
-      const priceClass = it.price === 'Consultar' ? ' price consult' : ' price';
-      const chips = [
-        it.tag ? `<span class="chip${it.tagHot ? ' tag-hot' : ' tag'}">${it.tag}</span>` : '',
-        ...(it.variants || []).map((v) => `<span class="chip">${v}</span>`)
       ].join('');
 
       return `
@@ -2894,7 +2890,6 @@
             ${it.desc ? `<p class="desc">${it.desc}</p>` : ''}
             ${it.rating ? `<span class="p-rating">${it.rating}</span>` : ''}
             ${chips ? `<div class="variants">${chips}</div>` : ''}
-            ${it.video && it.video.type === 'ig' && !it.img ? `
               <a class="product-link" href="https://www.instagram.com/p/${it.video.id}" target="_blank" rel="noopener">
                 Ver foto en Instagram <ion-icon name="open-outline"></ion-icon>
               </a>` : ''}
@@ -3057,7 +3052,6 @@
           <div class="detail-info">
             <p class="detail-crumb">${cat.title} · ${cat.num}<span class="pos">${j + 1} de ${total}</span></p>
             <h3 class="detail-name">${it.name}</h3>
-            <div class="detail-price-row">
               <p class="detail-price${it.price === 'Consultar' ? ' consult' : ''}">${it.price}</p>
               ${it.rating ? `<span class="p-rating">${it.rating}</span>` : ''}
             </div>
@@ -3067,9 +3061,7 @@
             <div class="detail-actions">
               <a class="btn btn-gold" data-wa-link href="${waTextFor(it, [])}" target="_blank" rel="noopener">
                 <ion-icon name="logo-whatsapp"></ion-icon> Pedir por WhatsApp
-              </a>
               ${it.video ? `<button class="btn btn-ghost" type="button" data-vtype="${it.video.type}" data-vid="${it.video.id}"><ion-icon name="play-circle-outline"></ion-icon> Ver video</button>` : ''}
-              ${it.video && it.video.type === 'ig' ? `<a class="btn btn-ghost" href="https://www.instagram.com/p/${it.video.id}" target="_blank" rel="noopener"><ion-icon name="logo-instagram"></ion-icon> Instagram</a>` : ''}
             </div>
           </div>
         </div>`;
