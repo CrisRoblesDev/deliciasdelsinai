@@ -812,13 +812,19 @@
       position: relative;
     }
     .reviews-track {
-      display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none;
-      scroll-snap-type: x mandatory; padding-block: 10px;
+      overflow: hidden; position: relative; padding-block: 10px;
     }
-    .reviews-track::-webkit-scrollbar { display: none; }
+    .reviews-slides {
+      display: flex; gap: 16px;
+      transition: transform 500ms var(--ease-out);
+      will-change: transform;
+    }
+    .reviews-slide {
+      flex: 0 0 auto; width: 100%;
+      display: flex; justify-content: center;
+    }
     .reviews-track .quote-chip {
-      flex: 0 0 auto; width: min(400px, 92vw);
-      scroll-snap-align: center;
+      width: min(400px, 92vw);
     }
     .reviews-btn {
       position: absolute; top: 50%; transform: translateY(-50%);
@@ -2073,21 +2079,31 @@
 
         <div class="reviews-carousel" aria-label="Reseñas de clientes">
           <div class="reviews-track" data-reviews-track>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
-              <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
-            </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
-              <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
-            </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
-              <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
-            </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
-              <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
+            <div class="reviews-slides" data-reviews-slides>
+              <div class="reviews-slide">
+                <div class="quote-chip">
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
+                  <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
+                </div>
+              </div>
+              <div class="reviews-slide">
+                <div class="quote-chip">
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
+                  <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
+                </div>
+              </div>
+              <div class="reviews-slide">
+                <div class="quote-chip">
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
+                  <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
+                </div>
+              </div>
+              <div class="reviews-slide">
+                <div class="quote-chip">
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
+                  <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
+                </div>
+              </div>
             </div>
           </div>
           <button class="reviews-btn reviews-prev" data-reviews-prev type="button" aria-label="Reseña anterior"><ion-icon name="chevron-back-outline"></ion-icon></button>
@@ -2354,10 +2370,11 @@
     /* ================= CARRUSEL DE RESEÑAS ================= */
     (function reviewsCarousel() {
       const track = document.querySelector('[data-reviews-track]');
+      const slides = document.querySelector('[data-reviews-slides]');
       const prevBtn = document.querySelector('[data-reviews-prev]');
       const nextBtn = document.querySelector('[data-reviews-next]');
       const dotsWrap = document.querySelector('[data-reviews-dots]');
-      if (!track || !prevBtn || !nextBtn || !dotsWrap) return;
+      if (!track || !slides || !prevBtn || !nextBtn || !dotsWrap) return;
       const chips = Array.from(track.querySelectorAll('.quote-chip'));
       if (chips.length < 2) return;
       let cur = 0, timer = null;
@@ -2368,11 +2385,7 @@
       const dots = Array.from(dotsWrap.querySelectorAll('[data-reviews-dot]'));
 
       const apply = () => {
-        chips.forEach((c, i) => {
-          c.style.transform = `translateX(${(i - cur) * 100}%)`;
-          c.style.opacity = i === cur ? '1' : '0.5';
-          c.style.transition = 'transform 500ms var(--ease-out), opacity 500ms var(--ease-out)';
-        });
+        slides.style.transform = `translateX(-${cur * 100}%)`;
         dots.forEach((d, i) => d.classList.toggle('active', i === cur));
       };
 
