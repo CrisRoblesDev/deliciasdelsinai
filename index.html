@@ -415,108 +415,152 @@
     .mobile-nav .m-foot a { color: var(--gold-deep); font-weight: 700; }
 
     /*-----------------------------------*\
-      #HERO — acogedor, con fotos reales
+      #HERO — slider de fotos reales, efectos mejorados
     \*-----------------------------------*/
 
     .hero {
       position: relative; overflow: hidden;
-      background: var(--paper) var(--pattern) center / 300px;
-    }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 18% 20%, hsla(40, 55%, 82%, .5), transparent 55%),
-                  radial-gradient(ellipse at 85% 85%, hsla(34, 40%, 78%, .35), transparent 60%);
-      pointer-events: none;
+      min-height: calc(100svh - 128px);
+      display: grid; align-items: center;
+      background: var(--espresso);
     }
 
-    .hero-grid {
-      position: relative; z-index: 1;
-      display: grid; grid-template-columns: 1.02fr 1fr;
-      gap: clamp(30px, 5vw, 64px); align-items: center;
-      padding-block: clamp(38px, 5vw, 62px) clamp(44px, 5.5vw, 70px);
+    .hero-slider { position: absolute; inset: 0; }
+    .hero-slide {
+      position: absolute; inset: 0; opacity: 0; visibility: hidden;
+      transition: opacity 1.25s ease, visibility 1.25s ease;
+    }
+    .hero-slide.active { opacity: 1; visibility: visible; }
+    .hero-slide .sb {
+      position: absolute; inset: -5%;
+    }
+    .hero-slide .sb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.06) translate(0, 0);
+      transition: transform 7.6s linear;
+    }
+    /* Ken Burns variado por slide */
+    .hero-slide.active .sb img { transform: scale(1.17); }
+    .hero-slide:nth-child(2).active .sb img { transform: scale(1.15) translate(-1.8%, 1.2%); }
+    .hero-slide:nth-child(3).active .sb img { transform: scale(1.18) translate(1.6%, -1%); }
+    .hero-slide:nth-child(4).active .sb img { transform: scale(1.14) translate(-1.2%, -1.4%); }
+    .hero-slide:nth-child(5).active .sb img { transform: scale(1.17) translate(1.4%, 1%); }
+
+    /* grading cálido + legibilidad + fundido inferior */
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background:
+        linear-gradient(to top, rgba(47, 35, 24, .82) 2%, rgba(47, 35, 24, .3) 46%, rgba(47, 35, 24, .52) 100%),
+        radial-gradient(ellipse at 72% 28%, rgba(255, 184, 100, .14), transparent 55%),
+        linear-gradient(to top, var(--paper) 0%, rgba(247, 240, 228, 0) 11%);
+    }
+
+    .embers-canvas {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      opacity: .85;
+    }
+
+    .hero-corners {
+      position: absolute; inset: 22px; z-index: 3; pointer-events: none;
+    }
+    .hero-corners span {
+      position: absolute; width: 40px; height: 40px;
+      border: 1.5px solid rgba(217, 185, 134, .6);
+    }
+    .hero-corners span:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+    .hero-corners span:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+    .hero-corners span:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+    .hero-corners span:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+
+    .hero-content {
+      position: relative; z-index: 4; text-align: center;
+      padding: clamp(60px, 9vh, 108px) 20px clamp(104px, 13vh, 150px);
+      max-width: 1020px; margin-inline: auto;
     }
 
     .hero-kicker {
       display: inline-flex; align-items: center; gap: 12px;
-      color: var(--gold-deep); font-size: 1.18rem; font-weight: 700;
+      color: var(--gold-soft); font-size: 1.18rem; font-weight: 700;
       letter-spacing: .5em; text-transform: uppercase;
     }
     .hero-kicker::before, .hero-kicker::after {
-      content: ""; width: 34px; height: 1px; background: var(--gold-soft);
+      content: ""; width: 38px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft));
     }
-    .hero-kicker::before { display: none; }
+    .hero-kicker::after { background: linear-gradient(90deg, var(--gold-soft), transparent); }
 
-    .hero h1 { margin-block: 16px 8px; }
-    .hero h1 .gold { color: var(--gold-deep); }
+    .hero h1 {
+      margin-block: 18px 10px;
+      color: var(--paper);
+      text-shadow: 0 14px 60px rgba(20, 12, 5, .55);
+    }
+    .hero h1 .gold { color: #ecc98d; }
 
     .hero .lead {
-      color: var(--ink-soft); font-size: clamp(1.6rem, 1.35rem + .6vw, 1.95rem);
-      line-height: 1.7; max-width: 46ch; margin-top: 14px;
+      color: rgba(247, 240, 228, .94); font-size: clamp(1.55rem, 1.35rem + .6vw, 1.95rem);
+      line-height: 1.72; max-width: 52ch; margin: 16px auto 0;
+      text-shadow: 0 6px 26px rgba(20, 12, 5, .5);
     }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+    .hero .btn {
+      background: var(--card); color: var(--espresso); border-color: var(--card);
+    }
+    .hero .btn:hover { background: var(--paper); border-color: var(--paper); }
 
     .hero-proof {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
-      margin-top: 26px; color: var(--ink-soft); font-size: 1.28rem;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: center;
+      margin-top: 26px; color: rgba(247, 240, 228, .9); font-size: 1.28rem;
     }
     .hero-proof .stars { color: var(--star); letter-spacing: .22em; }
     .hero-proof .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold-soft); }
 
     .hero-tags {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px;
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; justify-content: center;
     }
     .hero-tags span {
-      font-size: 1.12rem; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--gold-deep); background: var(--card);
-      border: 1px solid var(--line); border-radius: 999px;
-      padding: 6px 15px;
+      font-size: 1.08rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold-soft); border: 1px solid rgba(217, 185, 134, .45); border-radius: 999px;
+      padding: 6px 15px; background: rgba(47, 35, 24, .28);
     }
 
-    /* collage */
-    .hero-collage {
-      position: relative; min-height: 430px;
+    /* pie de slide rotatorio + indicadores */
+    .hero-caption {
+      position: absolute; left: clamp(18px, 4vw, 46px); bottom: clamp(22px, 4.5vh, 44px);
+      z-index: 4; height: 26px; pointer-events: none;
     }
-    .hero-collage .ph {
-      position: absolute; overflow: hidden;
-      border-radius: 14px; box-shadow: var(--shadow-lift);
-      border: 5px solid var(--card);
+    .hero-caption .hc {
+      position: absolute; left: 0; bottom: 0;
+      display: flex; align-items: center; gap: 9px; white-space: nowrap;
+      color: var(--paper); font-size: 1.12rem; letter-spacing: .14em; text-transform: uppercase;
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity .7s ease, visibility .7s ease, transform .7s var(--ease-out);
     }
-    .hero-collage .ph img { transition: transform 1.1s var(--ease-out); }
-    .hero-collage .ph:hover img { transform: scale(1.08); }
+    .hero-caption .hc.active { opacity: 1; visibility: visible; transform: none; }
+    .hero-caption .hc i { color: var(--gold-soft); font-style: normal; }
 
-    .hero-collage .ph-1 {
-      width: 72%; aspect-ratio: 4 / 3.1;
-      right: 2%; top: 4%;
+    .hero-dots {
+      position: absolute; left: 50%; bottom: clamp(22px, 4.5vh, 44px);
+      transform: translateX(-50%);
+      z-index: 4; display: flex; gap: 13px;
     }
-    .hero-collage .ph-2 {
-      width: 42%; aspect-ratio: 1 / 1;
-      left: 0; top: 34%;
+    .hero-dots button {
+      width: 11px; height: 11px; padding: 0; border-radius: 2px; cursor: pointer;
+      border: 1.5px solid var(--gold-soft); background: transparent;
+      transform: rotate(45deg);
+      transition: background var(--t-fast), transform var(--t-med);
     }
-    .hero-collage .ph-3 {
-      width: 44%; aspect-ratio: 4 / 3.2;
-      right: 8%; bottom: 2%;
-    }
-    .hero-collage .float-badge {
-      position: absolute; left: 6%; bottom: 12%; z-index: 3;
-      background: var(--card); border-radius: 12px;
-      padding: 13px 18px; box-shadow: var(--shadow-soft);
-      border: 1px solid var(--line-soft);
-    }
-    .float-badge b {
-      display: block; font-family: var(--font-forum); font-size: 2.35rem;
-      color: var(--gold-deep); font-weight: 400; line-height: 1.05;
-    }
-    .float-badge span {
-      color: var(--muted); font-size: 1.02rem; letter-spacing: .22em; text-transform: uppercase;
+    .hero-dots button.active {
+      background: var(--gold-soft); transform: rotate(45deg) scale(1.3);
     }
 
-    .hero-orn {
-      position: absolute; width: 210px; height: 210px; opacity: .5; pointer-events: none;
-      color: var(--gold-soft);
+    .hero-scroll {
+      position: absolute; right: clamp(18px, 4vw, 46px); bottom: clamp(20px, 4vh, 42px);
+      z-index: 4; display: flex; align-items: center; gap: 10px; text-decoration: none;
+      color: rgba(247, 240, 228, .85); font-size: 1.05rem; letter-spacing: .22em; text-transform: uppercase;
     }
-    .hero-orn.a { left: -70px; bottom: -60px; }
-    .hero-orn.b { right: -70px; top: -60px; transform: rotate(90deg); }
+    .hero-scroll ion-icon { color: var(--gold-soft); animation: bob 1.8s ease-in-out infinite; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
     /*-----------------------------------*\
       #MARQUEE
@@ -611,28 +655,46 @@
     .historia-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
 
     /*-----------------------------------*\
-      #INSTAGRAM
+      #COMBI — historia + instagram combinados
     \*-----------------------------------*/
 
-    .insta-section { background: var(--paper); overflow: hidden; }
+    .section-combi { background: var(--paper) var(--pattern) center / 300px; overflow: hidden; }
 
-    .insta-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 20px; flex-wrap: wrap;
+    .combi-insta {
+      display: grid; grid-template-columns: minmax(210px, .72fr) 1.8fr;
+      gap: clamp(18px, 2.6vw, 34px); align-items: center;
+      margin-top: clamp(30px, 4.5vw, 52px);
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: 18px; padding: clamp(18px, 2.6vw, 30px);
+      box-shadow: var(--shadow-soft);
     }
-    .insta-head .handle {
+    .ci-side { display: grid; gap: 10px; justify-items: start; }
+    .ci-side .headline-2 { margin-block: 2px 0; }
+    .ci-side .handle {
       display: inline-flex; align-items: center; gap: 9px;
       color: var(--gold-deep); font-size: 1.42rem; font-weight: 700;
     }
-    .insta-head .handle ion-icon { font-size: 2rem; }
+    .ci-side .handle ion-icon { font-size: 2rem; }
+    .ci-side .orn-line { margin: 2px 0; width: min(150px, 70%); }
+    .ci-side .orn-line::before { display: none; }
 
-    .insta-strip {
-      display: grid; grid-auto-flow: column; grid-auto-columns: min(315px, 78vw);
-      gap: 18px; margin-top: 38px;
-      overflow-x: auto; scroll-snap-type: x mandatory;
-      padding-block: 6px 16px; scrollbar-width: none;
+    .ci-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
-    .insta-strip::-webkit-scrollbar { display: none; }
+
+    .reviews-ribbon {
+      margin-top: clamp(30px, 4.5vw, 52px);
+      padding-block: clamp(22px, 3.2vw, 38px);
+      background: var(--paper-2) var(--pattern) center / 280px;
+      border-block: 1px solid var(--line-soft);
+    }
+    .rr-head {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 12px 26px; margin-bottom: 16px;
+    }
+    .rr-title { margin: 0; }
+    .rr-head .google-badge { margin-left: auto; }
 
     .insta-card {
       scroll-snap-align: start;
@@ -714,8 +776,6 @@
     /*-----------------------------------*\
       #RESEÑAS
     \*-----------------------------------*/
-
-    .reviews { background: var(--paper); }
 
     .google-badge {
       display: inline-flex; align-items: center; gap: 12px;
@@ -1161,15 +1221,20 @@
     }
 
     .product .p-head {
-      display: flex; align-items: baseline; gap: 12px;
+      display: flex; align-items: center; gap: 12px;
     }
     .product .p-num {
       flex-shrink: 0;
-      font-family: var(--font-forum); color: var(--gold-soft);
-      font-size: 1.55rem; letter-spacing: .06em; line-height: 1;
-      transition: color var(--t-fast);
+      width: 38px; height: 38px; border-radius: 50%;
+      display: inline-grid; place-items: center;
+      border: 1.5px solid var(--gold-soft);
+      font-family: var(--font-forum); color: var(--gold-deep);
+      font-size: 1.35rem; line-height: 1;
+      transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
     }
-    .product:hover .p-num { color: var(--gold-deep); }
+    .product:hover .p-num {
+      background: var(--espresso); color: var(--gold-soft); border-color: var(--espresso);
+    }
     .product h4 {
       font-family: var(--font-forum); color: var(--espresso); font-weight: 400;
       font-size: clamp(1.85rem, 1.7rem + .4vw, 2.25rem); line-height: 1.2;
@@ -1177,12 +1242,13 @@
     .product .price {
       margin-left: auto; white-space: nowrap;
       font-family: var(--font-forum); color: var(--gold-deep);
-      font-size: clamp(1.85rem, 1.7rem + .4vw, 2.25rem);
-      border-bottom: 2px solid var(--gold-soft); padding-bottom: 1px;
+      font-size: clamp(1.65rem, 1.5rem + .4vw, 2.05rem);
+      background: var(--paper-3); border: 1px solid var(--gold-soft);
+      border-radius: 999px; padding: 2px 15px 3px;
     }
     .product .price.consult {
-      font-size: 1.35rem; letter-spacing: .16em; text-transform: uppercase;
-      color: var(--muted); border-bottom: none;
+      font-size: 1.25rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--muted); background: var(--paper-2); border-color: var(--line);
     }
     .product .p-go {
       flex-shrink: 0; color: var(--gold-soft); font-size: 1.85rem;
@@ -1389,9 +1455,31 @@
       #MEDIA QUERIES
     \*-----------------------------------*/
 
+    /* productos: tarjetas en dos columnas (escritorio) */
+    @media (min-width: 981px) {
+      .products-panel {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px; align-content: start;
+      }
+      .product {
+        display: block; padding: 0; overflow: hidden;
+        background: var(--card); border: 1px solid var(--line-soft);
+        border-radius: 16px;
+      }
+      .carta-view.active .product:hover {
+        transform: translateY(-4px); box-shadow: var(--shadow-lift);
+        border-color: var(--gold-soft);
+      }
+      .product .thumb {
+        width: 100%; height: auto; aspect-ratio: 16 / 10;
+        border-radius: 0; border: none; border-bottom: 1px solid var(--line-soft);
+      }
+      .product .p-body { padding: 15px 18px 18px; }
+      .product .p-head { flex-wrap: wrap; }
+    }
+
     @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-collage { min-height: 420px; max-width: 620px; margin-inline: auto; width: 100%; }
+      .combi-insta { grid-template-columns: 1fr; }
       .historia-grid { grid-template-columns: 1fr; }
       .historia-photo .frame { aspect-ratio: 16 / 10.5; }
       .historia-photo .badge { right: 14px; bottom: -18px; }
@@ -1411,12 +1499,8 @@
     @media (max-width: 720px) {
       .container { width: min(1160px, 100% - 28px); }
       .hero-actions .btn { flex: 1 1 100%; }
-      .hero-collage { min-height: 360px; }
-      .hero-collage .ph-1 { width: 76%; }
-      .hero-collage .ph-2 { width: 44%; top: 38%; }
-      .hero-collage .ph-3 { width: 48%; }
-      .hero-collage .float-badge { left: 2%; bottom: 6%; padding: 10px 14px; }
-      .float-badge b { font-size: 1.95rem; }
+      .hero-caption { display: none; }
+      .hero-content { padding-bottom: clamp(84px, 11vh, 120px); }
 
       /* detalle producto móvil */
       .detail-scroll { padding: 16px 14px 8px; }
@@ -1466,9 +1550,14 @@
     }
 
     @media (max-width: 520px) {
-      .hero-collage .float-badge { display: none; }
-      .hero-collage { min-height: 300px; }
-      .insta-strip { grid-auto-columns: min(290px, 86vw); }
+      .hero-scroll { display: none; }
+      .ci-grid {
+        grid-auto-flow: column; grid-auto-columns: min(290px, 82vw);
+        overflow-x: auto; scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .ci-grid::-webkit-scrollbar { display: none; }
+      .ci-grid .insta-card { scroll-snap-align: start; }
       .quote-chip { width: min(300px, 78vw); }
       .visit-map .map-wrap iframe { height: 230px; }
       .fab-wa { padding: 12px 15px; }
@@ -1586,71 +1675,80 @@
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero" id="home" aria-label="Inicio">
-      <svg class="hero-orn a" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <g stroke="currentColor" stroke-width="1.4">
-          <rect x="58" y="58" width="84" height="84"></rect>
-          <rect x="58" y="58" width="84" height="84" transform="rotate(45 100 100)"></rect>
-          <circle cx="100" cy="100" r="16"></circle>
-        </g>
-      </svg>
-      <svg class="hero-orn b" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <g stroke="currentColor" stroke-width="1.4">
-          <rect x="58" y="58" width="84" height="84"></rect>
-          <rect x="58" y="58" width="84" height="84" transform="rotate(45 100 100)"></rect>
-          <circle cx="100" cy="100" r="16"></circle>
-        </g>
-      </svg>
+      <ul class="hero-slider" data-hero-slider>
+        <li class="hero-slide active" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/banner.webp" class="img-cover" alt="Shawarma asado al carbón"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/local.webp" class="img-cover" alt="Nuestro local en Vicuña Mackenna 1830"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/surtido-dulces.webp" class="img-cover" alt="Surtido de dulces árabes"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/platos.jpg" class="img-cover" alt="Platos árabes para compartir"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/shawarma-pollo.webp" class="img-cover" alt="Shawarma de pollo con papas"></div>
+        </li>
+      </ul>
 
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker" data-reveal="fade">Cocina árabe · Ñuñoa</p>
-          <h1 class="display-1" data-words>El sabor del Sinaí <span class="gold">en tu mesa</span></h1>
-          <p class="lead" data-reveal="fade" style="--d: 120ms">
-            Shawarmas asados al carbón, falafel casero y dulces árabes hechos
-            con recetas de familia. Bienvenido a nuestra mesa.
-          </p>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <canvas class="embers-canvas" data-embers aria-hidden="true"></canvas>
+      <div class="hero-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
-          <div class="hero-actions">
-            <button class="btn" data-carta-open data-magnetic type="button">
-              Ver Menú
-            </button>
-            <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn btn-gold" data-magnetic>
-              Pedir Ahora
-            </a>
-          </div>
+      <div class="hero-content" data-hero-parallax="18">
+        <p class="hero-kicker" data-reveal="fade">Cocina árabe · Ñuñoa</p>
+        <h1 class="display-1" data-words>El sabor del Sinaí <span class="gold">en tu mesa</span></h1>
+        <p class="lead" data-reveal="fade" style="--d: 120ms">
+          Shawarmas asados al carbón, falafel casero y dulces árabes hechos
+          con recetas de familia. Bienvenido a nuestra mesa.
+        </p>
 
-          <div class="hero-proof">
-            <span class="stars">★★★★★</span>
-            <span>5.0 · 20 reseñas en Google</span>
-            <span class="dot"></span>
-            <span>1.670 seguidores</span>
-          </div>
-
-          <div class="hero-tags" aria-hidden="true">
-            <span>Shawarma</span>
-            <span>Kebab</span>
-            <span>Falafel</span>
-            <span>Dulces árabes</span>
-            <span>Café árabe</span>
-          </div>
+        <div class="hero-actions">
+          <button class="btn" data-carta-open data-magnetic type="button">
+            Ver Menú
+          </button>
+          <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn btn-gold" data-magnetic>
+            Pedir Ahora
+          </a>
         </div>
 
-        <div class="hero-collage" data-reveal>
-          <div class="ph ph-1" data-float="1">
-            <img src="assets/img/banner.webp" alt="Shawarma de Delicias del Sinaí" class="img-cover">
-          </div>
-          <div class="ph ph-2" data-float="2">
-            <img src="assets/img/shawarma-pollo.webp" alt="Shawarma de pollo" class="img-cover">
-          </div>
-          <div class="ph ph-3" data-float="3">
-            <img src="assets/img/surtido-dulces.webp" alt="Surtido de dulces árabes" class="img-cover">
-          </div>
-          <div class="float-badge">
-            <b>8:00 – 00:00</b>
-            <span>Todos los días</span>
-          </div>
+        <div class="hero-proof">
+          <span class="stars">★★★★★</span>
+          <span>5.0 · 20 reseñas en Google</span>
+          <span class="dot"></span>
+          <span>1.670 seguidores</span>
+        </div>
+
+        <div class="hero-tags" aria-hidden="true">
+          <span>Shawarma</span>
+          <span>Kebab</span>
+          <span>Falafel</span>
+          <span>Dulces árabes</span>
+          <span>Café árabe</span>
         </div>
       </div>
+
+      <div class="hero-caption" aria-hidden="true">
+        <span class="hc active" data-hero-caption><i>✦</i> Shawarma asado al carbón</span>
+        <span class="hc" data-hero-caption><i>✦</i> Nuestro local · Vicuña Mackenna 1830</span>
+        <span class="hc" data-hero-caption><i>✦</i> Dulces árabes de origen egipcio</span>
+        <span class="hc" data-hero-caption><i>✦</i> Platos para compartir</span>
+        <span class="hc" data-hero-caption><i>✦</i> El favorito de la casa</span>
+      </div>
+
+      <div class="hero-dots" data-hero-dots>
+        <button type="button" class="active" aria-label="Foto 1"></button>
+        <button type="button" aria-label="Foto 2"></button>
+        <button type="button" aria-label="Foto 3"></button>
+        <button type="button" aria-label="Foto 4"></button>
+        <button type="button" aria-label="Foto 5"></button>
+      </div>
+
+      <a class="hero-scroll" href="#historia" aria-label="Seguir leyendo">
+        <span>Descubre</span><ion-icon name="chevron-down"></ion-icon>
+      </a>
     </section>
 
     <!-- ================= MARQUEE ================= -->
@@ -1679,169 +1777,166 @@
       </div>
     </div>
 
-    <!-- ================= HISTORIA ================= -->
-    <section class="section historia" id="historia" aria-label="Nuestra historia">
-      <div class="container historia-grid">
-        <div class="historia-photo" data-reveal="left">
-          <div class="frame">
-            <img class="photo" src="assets/img/local.webp" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
-            <div class="badge">
-              <b>Nueva Terraza</b>
-              <span>Desde octubre 2026</span>
+    <!-- ================= HISTORIA + INSTAGRAM + RESEÑAS (combinado) ================= -->
+    <section class="section section-combi" id="historia" aria-label="Nuestra historia">
+      <div class="container">
+        <div class="historia-grid">
+          <div class="historia-photo" data-reveal="left">
+            <div class="frame">
+              <img class="photo" src="assets/img/local.webp" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
+              <div class="badge">
+                <b>Nueva Terraza</b>
+                <span>Desde octubre 2026</span>
+              </div>
+            </div>
+            <p class="photo-caption">Nuestro puesto en Vicuña Mackenna 1830 · esfinge, pirámides y camellos incluidos</p>
+          </div>
+
+          <div class="historia-copy">
+            <p class="section-kicker" data-reveal="fade">Nuestra historia</p>
+            <h2 class="headline-1" data-words>Del Sinaí a Ñuñoa</h2>
+            <div class="orn-line" data-reveal="fade"><i>✦</i></div>
+            <p class="lead" data-reveal="fade">
+              Tras 5 años de trámites y paciencia, <em>Ahmed Hassan</em> por fin pudo
+              traer el auténtico sabor del Sinaí a los vecinos de Ñuñoa.
+            </p>
+
+            <ul class="hl-list" data-reveal>
+              <li><i>✦</i> Recetas de familia traídas desde el Sinaí</li>
+              <li><i>✦</i> Shawarma, kebab y falafel hechos al momento</li>
+              <li><i>✦</i> Nueva terraza para compartir bajo las luces</li>
+            </ul>
+
+            <div class="stat-row">
+              <div class="stat-chip" data-reveal style="--d: 60ms"><b>5.0 ★</b><span>Google · 20 reseñas</span></div>
+              <div class="stat-chip" data-reveal style="--d: 140ms"><b>1.670</b><span>Seguidores IG</span></div>
+              <div class="stat-chip" data-reveal style="--d: 220ms"><b>8–00</b><span>Todos los días</span></div>
+              <div class="stat-chip" data-reveal style="--d: 300ms"><b>Delivery</b><span>Uber Eats · Rappi</span></div>
+            </div>
+
+            <div class="historia-actions">
+              <button class="btn" data-carta-open data-magnetic type="button">Ver la Carta</button>
+              <a href="https://www.instagram.com/deliciasdelsinai" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>
+                Seguir en Instagram
+              </a>
             </div>
           </div>
-          <p class="photo-caption">Nuestro puesto en Vicuña Mackenna 1830 · esfinge, pirámides y camellos incluidos</p>
         </div>
 
-        <div class="historia-copy">
-          <p class="section-kicker" data-reveal="fade">Nuestra historia</p>
-          <h2 class="headline-1" data-words>Del Sinaí a Ñuñoa</h2>
-          <div class="orn-line" data-reveal="fade"><i>✦</i></div>
-          <p class="lead" data-reveal="fade">
-            Tras 5 años de trámites y paciencia, <em>Ahmed Hassan</em> por fin pudo
-            traer el auténtico sabor del Sinaí a los vecinos de Ñuñoa.
-          </p>
-
-          <ul class="hl-list" data-reveal>
-            <li><i>✦</i> Recetas de familia traídas desde el Sinaí</li>
-            <li><i>✦</i> Shawarma, kebab y falafel hechos al momento</li>
-            <li><i>✦</i> Nueva terraza para compartir bajo las luces</li>
-          </ul>
-
-          <p class="text" data-reveal="fade" style="--d: 120ms">
-            Cada plato se prepara con las especias de la casa y el cariño que Ahmed
-            pone en la cocina. Los dulces llegan con recetas de origen egipcio, y
-            nuestra terraza es el lugar para disfrutarlos. ¡Buenas vibras y comida árabe!
-          </p>
-
-          <div class="stat-row">
-            <div class="stat-chip" data-reveal style="--d: 60ms"><b>5.0 ★</b><span>Google · 20 reseñas</span></div>
-            <div class="stat-chip" data-reveal style="--d: 140ms"><b>1.670</b><span>Seguidores IG</span></div>
-            <div class="stat-chip" data-reveal style="--d: 220ms"><b>8–00</b><span>Todos los días</span></div>
-            <div class="stat-chip" data-reveal style="--d: 300ms"><b>Delivery</b><span>Uber Eats · Rappi</span></div>
+        <div class="combi-insta" id="instagram" data-reveal role="region" aria-label="Instagram">
+          <div class="ci-side">
+            <p class="section-kicker">Desde nuestro Instagram</p>
+            <h3 class="headline-2">Lo último de la casa</h3>
+            <a class="handle hover-underline" href="https://www.instagram.com/deliciasdelsinai" target="_blank" rel="noopener">
+              <ion-icon name="logo-instagram"></ion-icon>
+              @deliciasdelsinai
+            </a>
+            <div class="orn-line" aria-hidden="true"><i>✦</i></div>
+            <a class="btn btn-ghost" href="https://www.instagram.com/deliciasdelsinai" target="_blank" rel="noopener">
+              Seguir en Instagram
+            </a>
           </div>
 
-          <div class="historia-actions">
-            <button class="btn" data-carta-open data-magnetic type="button">Ver la Carta</button>
-            <a href="https://www.instagram.com/deliciasdelsinai" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>
-              Seguir en Instagram
+          <div class="ci-grid">
+            <a class="insta-card" href="https://www.instagram.com/p/DcKQlFvDT7N" target="_blank" rel="noopener">
+              <div class="meta">
+                <span class="glyph"><ion-icon name="images-outline"></ion-icon></span>
+                <span>17 ago 2026</span>
+                <span class="likes">♥ 15</span>
+              </div>
+              <blockquote>“Corona del Sinaí (Postre 3 Capas) | $2.500 — ¡Nuestra creación exclusiva! Tres capas de puro placer: Básbousa egipcia, auténtica Ashta y una corona de Kunafa dorada.”</blockquote>
+              <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
+            </a>
+
+            <a class="insta-card" href="https://www.instagram.com/p/DcFKSX6t3hc" target="_blank" rel="noopener">
+              <div class="meta">
+                <span class="glyph"><ion-icon name="play-circle-outline"></ion-icon></span>
+                <span>16 ago 2026</span>
+                <span class="likes">♥ 27 · ▶ 972</span>
+              </div>
+              <blockquote>“Kunafa de Pistacho 🍯 La verdadera joya de los postres árabes. Capas de masa kataifi ultra crujiente, cubiertas con pistachos premium triturados.”</blockquote>
+              <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
+            </a>
+
+            <a class="insta-card" href="https://www.instagram.com/p/DfNNFlht3MY" target="_blank" rel="noopener">
+              <div class="meta">
+                <span class="glyph"><ion-icon name="play-circle-outline"></ion-icon></span>
+                <span>1 nov 2026</span>
+                <span class="likes">♥ 21 · ▶ 1.747</span>
+              </div>
+              <blockquote>“Para los verdaderos amantes de la carne 🥩 Si el shawarma tradicional te gusta, el de Kebab te va a enamorar. ¡No te quedes con el antojo!”</blockquote>
+              <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
+            </a>
+
+            <a class="insta-card" href="https://www.instagram.com/p/DfJE4R2DelV" target="_blank" rel="noopener">
+              <div class="meta">
+                <span class="glyph"><ion-icon name="images-outline"></ion-icon></span>
+                <span>31 oct 2026</span>
+                <span class="likes">♥ 71</span>
+              </div>
+              <blockquote>“¡Qué mejor manera de celebrar que inaugurando nuestra nueva terraza con la primera de muchas fiestas juntos! 🥂✨”</blockquote>
+              <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
             </a>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ================= INSTAGRAM ================= -->
-    <section class="section insta-section" id="instagram" aria-label="Instagram">
-      <div class="container">
-        <div class="insta-head">
+      <div class="reviews-ribbon" id="reviews" role="region" aria-label="Reseñas">
+        <div class="container rr-head">
           <div>
-            <p class="section-kicker" data-reveal="fade">Desde nuestro Instagram</p>
-            <h2 class="headline-1 section-title" data-words>Lo último de la casa</h2>
+            <p class="section-kicker" data-reveal="fade">Opiniones de clientes</p>
+            <h2 class="headline-2 rr-title" data-words>Lo que dicen de nosotros</h2>
           </div>
-          <a class="handle hover-underline" href="https://www.instagram.com/deliciasdelsinai" target="_blank" rel="noopener" data-reveal="fade">
-            <ion-icon name="logo-instagram"></ion-icon>
-            @deliciasdelsinai
-          </a>
-        </div>
-
-        <div class="insta-strip">
-          <a class="insta-card" href="https://www.instagram.com/p/DcKQlFvDT7N" target="_blank" rel="noopener" data-reveal>
-            <div class="meta">
-              <span class="glyph"><ion-icon name="images-outline"></ion-icon></span>
-              <span>17 ago 2026</span>
-              <span class="likes">♥ 15</span>
-            </div>
-            <blockquote>“Corona del Sinaí (Postre 3 Capas) | $2.500 — ¡Nuestra creación exclusiva! Tres capas de puro placer: Básbousa egipcia, auténtica Ashta y una corona de Kunafa dorada.”</blockquote>
-            <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
-          </a>
-
-          <a class="insta-card" href="https://www.instagram.com/p/DcFKSX6t3hc" target="_blank" rel="noopener" data-reveal style="--d: 100ms">
-            <div class="meta">
-              <span class="glyph"><ion-icon name="play-circle-outline"></ion-icon></span>
-              <span>16 ago 2026</span>
-              <span class="likes">♥ 27 · ▶ 972</span>
-            </div>
-            <blockquote>“Kunafa de Pistacho 🍯 La verdadera joya de los postres árabes. Capas de masa kataifi ultra crujiente, cubiertas con pistachos premium triturados.”</blockquote>
-            <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
-          </a>
-
-          <a class="insta-card" href="https://www.instagram.com/p/DfNNFlht3MY" target="_blank" rel="noopener" data-reveal style="--d: 200ms">
-            <div class="meta">
-              <span class="glyph"><ion-icon name="play-circle-outline"></ion-icon></span>
-              <span>1 nov 2026</span>
-              <span class="likes">♥ 21 · ▶ 1.747</span>
-            </div>
-            <blockquote>“Para los verdaderos amantes de la carne 🥩 Si el shawarma tradicional te gusta, el de Kebab te va a enamorar. ¡No te quedes con el antojo!”</blockquote>
-            <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
-          </a>
-
-          <a class="insta-card" href="https://www.instagram.com/p/DfJE4R2DelV" target="_blank" rel="noopener" data-reveal style="--d: 300ms">
-            <div class="meta">
-              <span class="glyph"><ion-icon name="images-outline"></ion-icon></span>
-              <span>31 oct 2026</span>
-              <span class="likes">♥ 71</span>
-            </div>
-            <blockquote>“¡Qué mejor manera de celebrar que inaugurando nuestra nueva terraza con la primera de muchas fiestas juntos! 🥂✨”</blockquote>
-            <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= RESEÑAS ================= -->
-    <section class="section reviews" id="reviews" aria-label="Reseñas">
-      <div class="container text-center">
-        <p class="section-kicker" data-reveal="fade">Opiniones de clientes</p>
-        <h2 class="headline-1 section-title" data-words>Lo que dicen de nosotros</h2>
-        <div class="google-badge" data-reveal="fade">
-          <span class="g">G</span>
-          <span class="stars">★★★★★</span>
-          <span><b>5.0</b> · 20 reseñas en Google</span>
-        </div>
-      </div>
-
-      <div class="marquee reviews-marquee" aria-label="Reseñas de clientes">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
-              <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
-            </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
-              <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
-            </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
-              <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
-            </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
-              <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
-            </div>
+          <div class="google-badge" data-reveal="fade">
+            <span class="g">G</span>
+            <span class="stars">★★★★★</span>
+            <span><b>5.0</b> · 20 reseñas en Google</span>
           </div>
-          <div class="marquee-group" aria-hidden="true">
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
-              <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
+        </div>
+
+        <div class="marquee reviews-marquee" aria-label="Reseñas de clientes">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <div class="quote-chip">
+                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
+                <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
+              </div>
+              <div class="quote-chip">
+                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
+                <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
+              </div>
+              <div class="quote-chip">
+                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
+                <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
+              </div>
+              <div class="quote-chip">
+                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
+                <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
+              </div>
             </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
-              <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
-            </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
-              <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
-            </div>
-            <div class="quote-chip">
-              <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
-              <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
+            <div class="marquee-group" aria-hidden="true">
+              <div class="quote-chip">
+                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
+                <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
+              </div>
+              <div class="quote-chip">
+                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
+                <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
+              </div>
+              <div class="quote-chip">
+                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
+                <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
+              </div>
+              <div class="quote-chip">
+                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
+                <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <!-- ================= FOOTER / VISÍTANOS ================= -->
@@ -2048,14 +2143,134 @@
 
     /* ================= PRELOAD ================= */
     const preloader = document.querySelector('[data-preaload]');
+    const nowMs = () => (window.performance && performance.now) ? performance.now() : Date.now();
+    const bootAt = nowMs();
     let pageLoaded = false;
     const finishLoad = () => {
       if (pageLoaded) return;
       pageLoaded = true;
       preloader.classList.add('loaded');
     };
-    window.addEventListener('load', finishLoad);
-    setTimeout(finishLoad, 2200);
+    /* el preload debe alcanzarse a ver: mínimo 1.7 s en pantalla */
+    const scheduleFinish = () => {
+      setTimeout(finishLoad, Math.max(0, 1700 - (nowMs() - bootAt)));
+    };
+    window.addEventListener('load', scheduleFinish);
+    setTimeout(scheduleFinish, 2400);
+
+    /* ================= HERO SLIDER ================= */
+    (function heroSlider() {
+      const slider = document.querySelector('[data-hero-slider]');
+      if (!slider) return;
+      const slides = slider.querySelectorAll('[data-hero-slide]');
+      const dots = document.querySelectorAll('[data-hero-dots] button');
+      const captions = document.querySelectorAll('[data-hero-caption]');
+      if (slides.length < 2) return;
+
+      let cur = 0, timer = null;
+      const go = (i) => {
+        cur = (i + slides.length) % slides.length;
+        slides.forEach((el, k) => el.classList.toggle('active', k === cur));
+        dots.forEach((el, k) => el.classList.toggle('active', k === cur));
+        captions.forEach((el, k) => el.classList.toggle('active', k === cur));
+      };
+      const play = () => {
+        if (reducedMotion) return;
+        clearInterval(timer);
+        timer = setInterval(() => go(cur + 1), 5200);
+      };
+      dots.forEach((d, k) => d.addEventListener('click', () => { go(k); play(); }));
+
+      /* autoplay solo con el hero a la vista */
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((en) => {
+          if (en[0].isIntersecting) play(); else clearInterval(timer);
+        }, { threshold: 0.15 }).observe(slider);
+      } else {
+        play();
+      }
+    })();
+
+    /* ================= BRASAS DORADAS ================= */
+    (function heroEmbers() {
+      const cv = document.querySelector('[data-embers]');
+      if (!cv || reducedMotion) return;
+      const ctx = cv.getContext('2d');
+      if (!ctx) return;
+      let w = 0, h = 0, parts = [], running = false, raf = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const resize = () => {
+        const r = cv.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        w = cv.width = Math.floor(r.width * dpr);
+        h = cv.height = Math.floor(r.height * dpr);
+      };
+      const make = () => ({
+        x: Math.random() * w,
+        y: h * (0.3 + Math.random() * 0.8),
+        r: (1 + Math.random() * 2.1) * dpr,
+        vy: (0.16 + Math.random() * 0.42) * dpr,
+        vx: (Math.random() - 0.5) * 0.22 * dpr,
+        a: 0.1 + Math.random() * 0.34,
+        p: Math.random() * Math.PI * 2
+      });
+      const tick = () => {
+        if (!running) return;
+        ctx.clearRect(0, 0, w, h);
+        parts.forEach((s) => {
+          s.p += 0.012;
+          s.y -= s.vy;
+          s.x += s.vx + Math.sin(s.p) * 0.4;
+          if (s.y < -14 || s.x < -18 || s.x > w + 18) Object.assign(s, make(), { y: h + 10 });
+          const al = s.a * (0.6 + Math.sin(s.p * 1.7) * 0.4);
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(232, 194, 132,' + al.toFixed(3) + ')';
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        raf = requestAnimationFrame(tick);
+      };
+      const start = () => {
+        if (running) return;
+        running = true;
+        resize();
+        if (!parts.length) parts = Array.from({ length: 28 }, make);
+        tick();
+      };
+      const stop = () => { running = false; cancelAnimationFrame(raf); };
+      window.addEventListener('resize', resize);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((en) => {
+          if (en[0].isIntersecting) start(); else stop();
+        }, { threshold: 0.02 }).observe(cv);
+      } else {
+        start();
+      }
+    })();
+
+    /* ================= PARALAX DEL HERO ================= */
+    (function heroParallax() {
+      if (reducedMotion) return;
+      const els = document.querySelectorAll('[data-hero-parallax]');
+      if (!els.length) return;
+      let ticking = false;
+      const update = () => {
+        const y = window.scrollY;
+        if (y < window.innerHeight * 1.25) {
+          els.forEach((el) => {
+            const speed = Number(el.dataset.heroParallax || 10);
+            el.style.transform = 'translate3d(0,' + (y * speed / 100).toFixed(2) + 'px,0)';
+          });
+        }
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+    })();
 
     /* ================= helpers ================= */
     const addEventOnElements = (elements, eventType, callback) => {
