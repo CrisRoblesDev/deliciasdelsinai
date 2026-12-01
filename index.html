@@ -178,6 +178,52 @@
     .hover-underline:hover::after, .hover-underline:focus-visible::after { transform: scaleX(1); }
 
     /*-----------------------------------*\
+      #PRODUCT ENTRANCE — nunca puede quedar oculto
+    \*-----------------------------------*/
+
+    @keyframes productIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    .carta-view.active .product {
+      animation: productIn 520ms var(--ease-out) both;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+
+    /*-----------------------------------*\
+      #TOUCH / ROBUSTEZ MÓVIL
+    \*-----------------------------------*/
+
+    [hidden] { display: none !important; }
+
+    button, a, .btn, .cat-card, .chip, .carta-dot, .product {
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, .btn, .cat-card, .nav-btn, .carta-dot, .delivery-chip, .back-top,
+    .carta-close, .lb-close, .thumb-video, .insta-card {
+      touch-action: manipulation;
+      user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+
+    .carta { pointer-events: none; }
+    .carta.active { pointer-events: auto; }
+    .lightbox { pointer-events: none; }
+    .lightbox.active { pointer-events: auto; }
+
+    .btn:active, .cat-card:active, .nav-btn:active, .delivery-chip:active {
+      transform: scale(.97);
+    }
+
+    .carta-dot { position: relative; }
+    .carta-dot::after { content: ""; position: absolute; inset: -13px; }
+
+    .products-list, .index-view {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    /*-----------------------------------*\
       #REVEALS
     \*-----------------------------------*/
 
@@ -896,7 +942,8 @@
       padding: 1px 11px 2px; line-height: 1.25;
     }
     .cat-card .body { padding: 13px 16px 15px; }
-    .cat-card h3 {
+    .cat-card .c-name {
+      display: block;
       font-family: var(--font-forum); color: var(--espresso);
       font-size: 2.05rem; font-weight: 400; line-height: 1.15;
     }
@@ -1143,8 +1190,9 @@
       .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
       .cat-card { grid-template-rows: 92px auto; }
       .cat-card .body { padding: 10px 12px 12px; }
-      .cat-card h3 { font-size: 1.72rem; }
+      .cat-card .c-name { font-size: 1.72rem; }
       .cat-card .note { font-size: 1.02rem; }
+      .carta-backdrop, .lb-backdrop { backdrop-filter: none; }
       .index-view { padding: 18px 14px 10px; }
 
       .products-head { padding: 14px 16px 2px; }
@@ -1866,61 +1914,71 @@
 
     backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
 
-    /* ================= REVEALS + WORD SPLIT ================= */
-    document.querySelectorAll('[data-words]').forEach((el) => {
-      const words = el.textContent.trim().split(/\s+/);
-      el.innerHTML = words
-        .map((word, i) => `<span class="w"><span class="wi" style="transition-delay:${i * 70}ms">${word}</span></span>`)
-        .join(' ');
-    });
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target);
-        }
+    /* ================= REVEALS + WORD SPLIT (decorativo — nunca crítico) ================= */
+    try {
+      document.querySelectorAll('[data-words]').forEach((el) => {
+        const words = el.textContent.trim().split(/\s+/);
+        el.innerHTML = words
+          .map((word, i) => `<span class="w"><span class="wi" style="transition-delay:${i * 70}ms">${word}</span></span>`)
+          .join(' ');
       });
-    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('[data-reveal], [data-words], .review-card').forEach((el) => revealObserver.observe(el));
 
-    /* ================= COLLAGE FLOAT ================= */
-    const floatEls = document.querySelectorAll('[data-float]');
-    if (!reducedMotion && floatEls.length) {
-      let ticking = false;
-      const updateFloat = () => {
-        floatEls.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          const speed = Number(el.dataset.float) * 3;
-          const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.035 * speed;
-          el.style.translate = `0 ${offset}px`;
+      const revealEls = document.querySelectorAll('[data-reveal], [data-words], .review-card');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('in-view'));
+      }
+    } catch (err) { /* el contenido debe verse aunque falle lo decorativo */ }
+
+    /* ================= EFECTOS VISUALES (decorativos — nunca críticos) ================= */
+    try {
+      /* collage float */
+      const floatEls = document.querySelectorAll('[data-float]');
+      if (!reducedMotion && floatEls.length) {
+        let ticking = false;
+        const updateFloat = () => {
+          floatEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const speed = Number(el.dataset.float) * 3;
+            const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.035 * speed;
+            el.style.transform = `translateY(${offset}px)`;
+          });
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) { ticking = true; requestAnimationFrame(updateFloat); }
+        }, { passive: true });
+        updateFloat();
+      }
+
+      /* magnetic buttons */
+      if (!reducedMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('[data-magnetic]').forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.14}px, ${(e.clientY - r.top - r.height / 2) * 0.14}px)`;
+          });
+          el.addEventListener('mouseleave', () => { el.style.transform = ''; });
         });
-        ticking = false;
-      };
-      window.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(updateFloat); }
-      }, { passive: true });
-      updateFloat();
-    }
+      }
 
-    /* ================= MAGNETIC BUTTONS ================= */
-    if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('[data-magnetic]').forEach((el) => {
-        el.addEventListener('mousemove', (e) => {
-          const r = el.getBoundingClientRect();
-          el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.14}px, ${(e.clientY - r.top - r.height / 2) * 0.14}px)`;
+      /* video facade (inline) */
+      document.querySelectorAll('.video-shell [data-video]').forEach((facade) => {
+        facade.addEventListener('click', () => {
+          const wrap = facade.parentElement;
+          wrap.innerHTML = `<iframe src="${facade.dataset.video}" title="Video Delicias del Sinaí" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         });
-        el.addEventListener('mouseleave', () => { el.style.transform = ''; });
       });
-    }
-
-    /* ================= VIDEO FACADE (inline) ================= */
-    document.querySelectorAll('.video-shell [data-video]').forEach((facade) => {
-      facade.addEventListener('click', () => {
-        const wrap = facade.parentElement;
-        wrap.innerHTML = `<iframe src="${facade.dataset.video}" title="Video Delicias del Sinaí" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      });
-    });
+    } catch (err) { /* lo visual no debe romper la página */ }
 
     /* ================= LIGHTBOX (video de producto) ================= */
     const lbMedia = document.querySelector('[data-lb-media]');
@@ -2197,7 +2255,7 @@
               ${thumb}
             </span>
             <span class="body">
-              <h3>${cat.title}</h3>
+              <span class="c-name">${cat.title}</span>
               <span class="note">${cat.note}</span>
               <span class="count">${cat.items.length} productos</span>
             </span>
@@ -2245,20 +2303,16 @@
 
       dotsEl.querySelectorAll('.carta-dot').forEach((d, i) => d.classList.toggle('active', i === currentCat));
 
-      /* stagger: re-trigger entrance animation */
+      /* stagger: re-trigger de la entrada (sin rAF; el producto nunca puede quedar oculto) */
       const panel = productsListEl.querySelector(`[data-panel="${currentCat}"]`);
       if (panel) {
-        panel.querySelectorAll('.product').forEach((li, i) => {
+        const items = panel.querySelectorAll('.product');
+        items.forEach((li, i) => {
           li.style.setProperty('--i', i);
-          li.style.transition = 'none';
-          li.style.opacity = '0';
+          li.style.animation = 'none';
         });
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          panel.querySelectorAll('.product').forEach((li) => {
-            li.style.transition = '';
-            li.style.opacity = '';
-          });
-        }));
+        void panel.offsetHeight; /* reflow síncrono */
+        items.forEach((li) => { li.style.animation = ''; });
         productsListEl.scrollTop = 0;
       }
 
@@ -2336,19 +2390,23 @@
       }
     });
 
-    /* ================= nav active link ================= */
-    const sections = ['#home', '#historia', '#video', '#reviews', '#location']
-      .map((s) => document.querySelector(s)).filter(Boolean);
-    const navLinks = document.querySelectorAll('[data-nav-link]');
-    const sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = '#' + entry.target.id;
-          navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
-        }
-      });
-    }, { threshold: 0.3 });
-    sections.forEach((s) => sectionObserver.observe(s));
+    /* ================= nav active link (decorativo) ================= */
+    try {
+      const sections = ['#home', '#historia', '#video', '#reviews', '#location']
+        .map((s) => document.querySelector(s)).filter(Boolean);
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = '#' + entry.target.id;
+              navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
+            }
+          });
+        }, { threshold: 0.3 });
+        sections.forEach((s) => sectionObserver.observe(s));
+      }
+    } catch (err) { /* noop */ }
 
     /* ================= year ================= */
     const yearEl = document.querySelector('[data-year]');
