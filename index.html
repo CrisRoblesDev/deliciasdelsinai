@@ -71,7 +71,9 @@
 
     address { font-style: normal; }
 
-    html { font-size: 10px; scroll-behavior: smooth; }
+    /* clip (no hidden) en el documento: evita la barra horizontal sin crear
+       un contenedor de scroll que rompa los elementos fijos. */
+    html { font-size: 10px; scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       background-color: var(--paper);
@@ -107,7 +109,7 @@
     .text-center { text-align: center; }
     .img-cover { width: 100%; height: 100%; object-fit: cover; }
 
-    .container { width: min(1160px, 100% - 40px); margin-inline: auto; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
 
     .section { padding-block: clamp(46px, 6vw, 78px); position: relative; }
 
@@ -523,6 +525,9 @@
       background: var(--card); color: var(--espresso); border-color: var(--card);
     }
     .hero .btn:hover { background: var(--paper); border-color: var(--paper); }
+    .hero .btn-gold { background: var(--gold-deep); color: var(--card); border-color: var(--gold-deep); }
+    .hero .btn-gold:hover { background: var(--espresso); border-color: var(--espresso); color: var(--card); }
+    .hero .btn ion-icon { font-size: 1.9rem; }
 
     .hero-proof {
       display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: center;
@@ -936,9 +941,10 @@
     }
 
     .visit-grid {
-      display: grid; grid-template-columns: 1.05fr 1fr;
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: clamp(30px, 4.5vw, 56px); align-items: center;
     }
+    .visit-info, .visit-map { min-width: 0; }
 
     .footer-kicker {
       display: inline-flex; align-items: center; gap: 12px;
@@ -1591,7 +1597,7 @@
       .ci-side .orn-line { width: min(180px, 60%); margin-inline: auto; }
       .ci-side .orn-line::after { display: block; }
       .ci-side .btn { width: 100%; }
-      .visit-grid { grid-template-columns: 1fr; }
+      .visit-grid { grid-template-columns: minmax(0, 1fr); }
       .visit-map .map-wrap iframe { height: 260px; }
       .footer-links { margin-left: 0; }
     }
@@ -1620,7 +1626,7 @@
     }
 
     @media (max-width: 720px) {
-      .container { width: min(1160px, 100% - 28px); }
+      .container { width: min(1160px, calc(100% - 28px)); }
       .hero { min-height: 100svh; }
       .hero-content {
         padding: clamp(36px, 5vh, 60px) 20px clamp(110px, 16vh, 150px);
@@ -1638,7 +1644,7 @@
       .hero-dots { bottom: 22px; gap: 10px; }
       .hero-dots button { width: 9px; height: 9px; }
       .hero-scroll {
-        right: auto; left: 50%; transform: translateX(-50%);
+        right: 0; left: 0; justify-content: center;
         bottom: 52px; font-size: .95rem;
       }
 
@@ -1667,7 +1673,7 @@
 
       /* carta móvil */
       .carta-frame {
-        width: 100vw; height: 100vh; height: 100dvh;
+        width: 100%; height: 100vh; height: 100dvh;
         max-height: none; border-radius: 0; border: none;
       }
       .carta-head { padding: 12px 14px; gap: 8px; }
@@ -1748,7 +1754,7 @@
     @media (max-width: 520px) {
       .hero-scroll {
         display: flex;
-        right: auto; left: 50%; transform: translateX(-50%);
+        right: 0; left: 0; justify-content: center;
         bottom: 52px; font-size: .95rem; letter-spacing: .28em;
       }
       .quote-chip { width: min(300px, 78vw); }
@@ -1893,7 +1899,10 @@
         </p>
 
         <div class="hero-actions">
-          <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn btn-gold" data-magnetic aria-label="Contactar por WhatsApp">
+          <button type="button" class="btn btn-gold" data-carta-open data-magnetic aria-haspopup="dialog">
+            Ver Carta
+          </button>
+          <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn" data-magnetic aria-label="Contactar por WhatsApp">
             <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon> WhatsApp
           </a>
         </div>
@@ -2156,7 +2165,7 @@
           </div>
         </div>
 
-        <div class="visit-map" data-reveal="right">
+        <div class="visit-map" data-reveal="fade">
           <div class="map-wrap">
             <iframe
               src="https://www.google.com/maps?q=Av.+Vicuña+Mackenna+1830,+Ñuñoa,+Santiago&output=embed&z=18"
