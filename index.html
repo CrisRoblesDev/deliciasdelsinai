@@ -195,20 +195,24 @@
     \*-----------------------------------*/
 
     @keyframes pageTurn {
-      from { opacity: 0; transform: perspective(1300px) rotateY(-13deg) translateX(34px); }
-      to { opacity: 1; transform: perspective(1300px) rotateY(0) translateX(0); }
+      from { opacity: 0; transform: perspective(1200px) rotateY(-15deg) translateX(2.2%) scale(.988); }
+      to { opacity: 1; transform: perspective(1200px) rotateY(0) translateX(0) scale(1); }
     }
     @keyframes pageTurnBack {
-      from { opacity: 0; transform: perspective(1300px) rotateY(11deg) translateX(-28px); }
-      to { opacity: 1; transform: perspective(1300px) rotateY(0) translateX(0); }
+      from { opacity: 0; transform: perspective(1200px) rotateY(13deg) translateX(-2%) scale(.988); }
+      to { opacity: 1; transform: perspective(1200px) rotateY(0) translateX(0) scale(1); }
     }
     .carta-view.turning {
       transform-origin: left center;
-      animation: pageTurn 560ms var(--ease-out) both;
+      animation: pageTurn 480ms var(--ease-out) both;
     }
     .carta-view.turning-back {
       transform-origin: right center;
-      animation: pageTurnBack 520ms var(--ease-out) both;
+      animation: pageTurnBack 440ms var(--ease-out) both;
+    }
+    /* la página gira como un todo: nada de stagger que la contrarreste */
+    .carta-view.turning .product, .carta-view.turning-back .product {
+      animation: none; transition: none; opacity: 1; transform: none;
     }
 
     /*-----------------------------------*\
@@ -349,14 +353,26 @@
       #HEADER
     \*-----------------------------------*/
 
+    .chrome {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+      transform: translateY(-105%);
+      transition: transform 520ms var(--ease-out);
+      will-change: transform;
+    }
+    .chrome.visible {
+      transform: translateY(0);
+      box-shadow: 0 14px 40px rgba(94, 64, 28, .12);
+    }
+    /* anclas: dejar espacio para el chrome fijo */
+    #historia, #instagram, #reviews, #visitanos { scroll-margin-top: 128px; }
+
     .header {
-      position: sticky; top: 0; z-index: 80;
+      position: relative;
       background: var(--paper);
       border-bottom: 1px solid var(--line-soft);
-      transition: box-shadow var(--t-fast), transform 450ms var(--ease-out);
+      transition: box-shadow var(--t-fast);
     }
     .header.active { box-shadow: 0 10px 34px rgba(94, 64, 28, .12); }
-    .header.hide { transform: translateY(-100%); }
     .header .inner { display: flex; align-items: center; gap: 24px; min-height: 78px; }
 
     .logo { display: flex; align-items: center; gap: 12px; }
@@ -420,7 +436,7 @@
 
     .hero {
       position: relative; overflow: hidden;
-      min-height: calc(100svh - 128px);
+      min-height: 100svh;
       display: grid; align-items: center;
       background: var(--espresso);
     }
@@ -768,7 +784,10 @@
       background: var(--gold-deep); color: var(--card);
       box-shadow: var(--shadow-lift);
       font-size: 1.18rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-      transition: transform var(--t-fast), background var(--t-fast);
+      transition: transform var(--t-fast), background var(--t-fast), opacity 320ms ease, visibility 320ms ease;
+    }
+    body:not(.scrolled) .fab-wa {
+      opacity: 0; visibility: hidden; transform: translateY(14px);
     }
     .fab-wa:hover { background: var(--espresso); transform: translateY(-3px); }
     .fab-wa ion-icon { font-size: 2.15rem; }
@@ -1034,11 +1053,9 @@
 
     .carta-view {
       position: absolute; inset: 0;
-      display: flex; flex-direction: column; min-height: 0;
-      opacity: 0; visibility: hidden; transform: translateY(18px);
-      transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out), visibility 420ms;
+      display: none; flex-direction: column; min-height: 0;
     }
-    .carta-view.active { opacity: 1; visibility: visible; transform: none; }
+    .carta-view.active { display: flex; }
 
     /* ---- VISTA ÍNDICE ---- */
     .index-view { padding: 26px 28px 12px; overflow-y: auto; scrollbar-width: none; }
@@ -1494,6 +1511,7 @@
       .navbar, .header-cta { display: none; }
       .nav-open-btn { display: grid; }
       .header .inner { min-height: 66px; }
+      #historia, #instagram, #reviews, #visitanos { scroll-margin-top: 96px; }
     }
 
     @media (max-width: 720px) {
@@ -1603,6 +1621,8 @@
     <div class="preload-bar"><i></i></div>
   </div>
 
+  <!-- CHROME (topbar + navbar) — aparece al bajar del hero -->
+  <div class="chrome" data-chrome>
   <!-- TOPBAR -->
   <div class="topbar">
     <div class="inner container">
@@ -1653,6 +1673,7 @@
       </button>
     </div>
   </header>
+  </div>
 
   <!-- MOBILE NAV -->
   <nav class="mobile-nav" data-navbar aria-label="Navegación móvil">
@@ -2300,22 +2321,21 @@
 
     /* ================= HEADER + BACK TOP ================= */
     const header = document.querySelector('[data-header]');
+    const chrome = document.querySelector('[data-chrome]');
     const backTopBtn = document.querySelector('[data-back-top]');
     const progressRing = document.querySelector('[data-progress-ring]');
     const RING_C = 2 * Math.PI * 19;
-    let lastScrollPos = 0;
 
     const onScrollChrome = () => {
       const y = window.scrollY;
-      if (y >= 60) {
-        header.classList.add('active');
-        backTopBtn.classList.add('active');
-        header.classList.toggle('hide', lastScrollPos < y && y > 320);
-      } else {
-        header.classList.remove('active', 'hide');
-        backTopBtn.classList.remove('active');
-      }
-      lastScrollPos = y;
+      const heroEl = document.getElementById('home');
+      const heroH = heroEl ? heroEl.offsetHeight : window.innerHeight;
+      const past = y > heroH * 0.55;
+      /* el navbar aparece al bajar del hero; al volver arriba, solo el hero */
+      chrome.classList.toggle('visible', past);
+      document.body.classList.toggle('scrolled', past);
+      header.classList.toggle('active', past);
+      backTopBtn.classList.toggle('active', past);
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, y / max) : 0;
       progressRing.style.strokeDashoffset = String(RING_C * (1 - p));
