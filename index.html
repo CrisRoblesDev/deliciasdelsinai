@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="title" content="Delicias del Sinaí - Shawarma Turco en Ñuñoa">
   <meta name="description" content="Delicias del Sinaí: Shawarma turco, falafel y comida árabe en Ñuñoa. Av. Vicuña Mackenna 1830. Carta, video y pedidos por Uber Eats y Rappi.">
-  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
@@ -191,6 +191,27 @@
     }
 
     /*-----------------------------------*\
+      #PASAR PÁGINA — giro de carta al cambiar de sección
+    \*-----------------------------------*/
+
+    @keyframes pageTurn {
+      from { opacity: 0; transform: perspective(1300px) rotateY(-13deg) translateX(34px); }
+      to { opacity: 1; transform: perspective(1300px) rotateY(0) translateX(0); }
+    }
+    @keyframes pageTurnBack {
+      from { opacity: 0; transform: perspective(1300px) rotateY(11deg) translateX(-28px); }
+      to { opacity: 1; transform: perspective(1300px) rotateY(0) translateX(0); }
+    }
+    .carta-view.turning {
+      transform-origin: left center;
+      animation: pageTurn 560ms var(--ease-out) both;
+    }
+    .carta-view.turning-back {
+      transform-origin: right center;
+      animation: pageTurnBack 520ms var(--ease-out) both;
+    }
+
+    /*-----------------------------------*\
       #TOUCH / ROBUSTEZ MÓVIL
     \*-----------------------------------*/
 
@@ -250,17 +271,61 @@
 
     .preload {
       position: fixed; inset: 0; z-index: 2000;
-      display: grid; place-items: center; align-content: center; gap: 18px;
+      display: grid; place-items: center; align-content: center; gap: 8px;
       background: var(--paper);
       transition: opacity 600ms ease, visibility 600ms ease;
+      overflow: hidden;
     }
     .preload.loaded { opacity: 0; visibility: hidden; pointer-events: none; }
-    .preload .mark { width: 66px; height: 66px; animation: spin 2.8s linear infinite; }
-    .preload .text {
-      font-family: var(--font-forum); font-size: 2.6rem; letter-spacing: .34em;
-      text-transform: uppercase; color: var(--gold-deep);
+    .preload-glow {
+      position: absolute; left: 50%; top: 40%;
+      width: 330px; height: 330px; transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(212, 175, 122, .38), transparent 66%);
+      animation: preGlow 2.4s ease-in-out infinite;
+      pointer-events: none;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .preload-logo {
+      width: 134px; height: 134px; display: block;
+      filter: drop-shadow(0 16px 32px rgba(47, 35, 24, .22));
+      animation: preLogo 1.15s var(--ease-out) both;
+    }
+    .preload-name {
+      font-family: var(--font-forum); font-size: 2.75rem; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--espresso); margin-top: 8px;
+      animation: preFade 800ms 220ms var(--ease-out) both;
+    }
+    .preload-tag {
+      color: var(--gold-deep); font-size: 1.12rem; letter-spacing: .42em;
+      text-transform: uppercase;
+      animation: preFade 800ms 420ms var(--ease-out) both;
+    }
+    .preload-bar {
+      width: 198px; height: 2px; margin-top: 14px;
+      background: var(--line-soft); overflow: hidden; border-radius: 2px;
+      animation: preFade 800ms 620ms var(--ease-out) both;
+    }
+    .preload-bar i {
+      display: block; height: 100%; width: 42%;
+      background: linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-soft));
+      border-radius: 2px;
+      animation: preLoad 1.35s cubic-bezier(.65, 0, .35, 1) infinite;
+    }
+    @keyframes preLogo {
+      from { opacity: 0; transform: scale(.82) rotate(-8deg); }
+      to { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes preGlow {
+      0%, 100% { opacity: .55; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.14); }
+    }
+    @keyframes preFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes preLoad {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(360%); }
+    }
 
     /*-----------------------------------*\
       #TOPBAR
@@ -491,31 +556,14 @@
       position: relative; overflow: hidden; border-radius: 16px;
       aspect-ratio: 4 / 3; box-shadow: var(--shadow-lift);
       border: 6px solid var(--card);
-      background: #c9cfd6;
+      background: var(--paper-2);
     }
-    .historia-photo .frame .local3d-poster {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      transition: opacity 900ms ease;
-    }
-    .historia-photo .frame.is3d .local3d-poster { opacity: 0; }
-
-    .local3d-canvas {
+    .historia-photo .frame .photo {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      touch-action: none; cursor: grab;
+      object-fit: cover;
+      transition: transform 900ms var(--ease-out);
     }
-    .local3d-canvas:active { cursor: grabbing; }
-
-    .local3d-hint {
-      position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
-      display: flex; align-items: center; gap: 8px;
-      padding: 9px 16px; border-radius: 999px;
-      background: rgba(47, 35, 24, .74); color: var(--paper);
-      font-size: 1.12rem; letter-spacing: .06em; white-space: nowrap;
-      opacity: 0; transition: opacity 500ms ease; pointer-events: none;
-    }
-    .local3d-hint ion-icon { font-size: 1.65rem; color: var(--gold-soft); }
-    .frame.is3d .local3d-hint { opacity: 1; }
-    .frame.is3d.touched .local3d-hint { opacity: 0; }
+    .historia-photo .frame:hover .photo { transform: scale(1.035); }
     .historia-photo .badge {
       position: absolute; right: -12px; bottom: 26px; z-index: 2;
       background: var(--espresso); color: var(--paper);
@@ -1068,6 +1116,7 @@
       transition-delay: calc(var(--i, 0) * 55ms);
     }
     .carta-view.active .product { opacity: 1; transform: none; }
+    .product:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
     .product:hover { background: var(--card); }
     .product:active { background: var(--card); }
 
@@ -1075,6 +1124,10 @@
       position: relative; width: 128px; height: 128px;
       border-radius: 12px; overflow: hidden;
       background: var(--card); border: 1px solid var(--line-soft);
+      transition: border-color var(--t-fast), box-shadow var(--t-med);
+    }
+    .product:hover .thumb {
+      border-color: var(--gold-soft); box-shadow: var(--shadow-soft);
     }
     .product .thumb img {
       width: 100%; height: 100%; object-fit: cover;
@@ -1110,6 +1163,13 @@
     .product .p-head {
       display: flex; align-items: baseline; gap: 12px;
     }
+    .product .p-num {
+      flex-shrink: 0;
+      font-family: var(--font-forum); color: var(--gold-soft);
+      font-size: 1.55rem; letter-spacing: .06em; line-height: 1;
+      transition: color var(--t-fast);
+    }
+    .product:hover .p-num { color: var(--gold-deep); }
     .product h4 {
       font-family: var(--font-forum); color: var(--espresso); font-weight: 400;
       font-size: clamp(1.85rem, 1.7rem + .4vw, 2.25rem); line-height: 1.2;
@@ -1118,8 +1178,12 @@
       margin-left: auto; white-space: nowrap;
       font-family: var(--font-forum); color: var(--gold-deep);
       font-size: clamp(1.85rem, 1.7rem + .4vw, 2.25rem);
+      border-bottom: 2px solid var(--gold-soft); padding-bottom: 1px;
     }
-    .product .price.consult { font-size: 1.35rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+    .product .price.consult {
+      font-size: 1.35rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--muted); border-bottom: none;
+    }
     .product .p-go {
       flex-shrink: 0; color: var(--gold-soft); font-size: 1.85rem;
       transition: transform var(--t-fast), color var(--t-fast);
@@ -1443,14 +1507,11 @@
 
   <!-- PRELOAD -->
   <div class="preload" data-preaload>
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-      <g fill="none" stroke="#b3854a" stroke-width="2">
-        <rect x="18" y="18" width="28" height="28"></rect>
-        <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)"></rect>
-        <circle cx="32" cy="32" r="7"></circle>
-      </g>
-    </svg>
-    <p class="text">Delicias</p>
+    <div class="preload-glow"></div>
+    <img class="preload-logo" src="assets/img/logo.png" alt="" width="256" height="256">
+    <p class="preload-name">Delicias del Sinaí</p>
+    <p class="preload-tag">Cocina Árabe &middot; Ñuñoa</p>
+    <div class="preload-bar"><i></i></div>
   </div>
 
   <!-- TOPBAR -->
@@ -1480,14 +1541,7 @@
   <header class="header" data-header>
     <div class="inner container">
       <a href="#top" class="logo" aria-label="Delicias del Sinaí - Inicio">
-        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-          <g fill="none" stroke="#b3854a" stroke-width="2.5">
-            <rect x="18" y="18" width="28" height="28"></rect>
-            <rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)"></rect>
-            <circle cx="32" cy="32" r="7"></circle>
-          </g>
-          <circle cx="32" cy="32" r="3" fill="#b3854a"></circle>
-        </svg>
+        <img class="mark" src="assets/img/logo.png" alt="" width="256" height="256">
         <div class="wordmark">Delicias del Sinaí<small>Ñuñoa · Santiago</small></div>
       </a>
 
@@ -1629,13 +1683,8 @@
     <section class="section historia" id="historia" aria-label="Nuestra historia">
       <div class="container historia-grid">
         <div class="historia-photo" data-reveal="left">
-          <div class="frame local3d" data-local3d>
-            <img class="local3d-poster" src="assets/img/local.webp" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
-            <canvas class="local3d-canvas" data-local3d-canvas hidden></canvas>
-            <div class="local3d-hint" data-local3d-hint>
-              <ion-icon name="hand-left-outline"></ion-icon>
-              <span>Arrastra para explorar el local en 3D</span>
-            </div>
+          <div class="frame">
+            <img class="photo" src="assets/img/local.webp" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
             <div class="badge">
               <b>Nueva Terraza</b>
               <span>Desde octubre 2026</span>
@@ -2384,6 +2433,7 @@
           ${thumb}
           <div class="p-body">
             <div class="p-head">
+              <span class="p-num" aria-hidden="true">${String(j + 1).padStart(2, '0')}</span>
               <h4>${it.name}</h4>
               <span class="${priceClass.trim()}">${it.price}</span>
               <span class="p-go" aria-hidden="true"><ion-icon name="chevron-forward"></ion-icon></span>
@@ -2479,6 +2529,11 @@
       nextLabel.textContent = next.title;
 
       showView('products');
+
+      /* animación de pasar página */
+      viewProducts.classList.remove('turning', 'turning-back');
+      void viewProducts.offsetHeight;
+      viewProducts.classList.add('turning');
     };
 
     /* clic en tarjeta de categoría */
@@ -2488,8 +2543,11 @@
     });
 
     backBtn.addEventListener('click', () => {
-      if (viewDetail.classList.contains('active')) showView('products');
-      else showView('index');
+      if (viewDetail.classList.contains('active')) { showView('products'); return; }
+      showView('index');
+      viewIndex.classList.remove('turning', 'turning-back');
+      void viewIndex.offsetHeight;
+      viewIndex.classList.add('turning-back');
     });
 
     dotsEl.addEventListener('click', (e) => {
@@ -2661,175 +2719,7 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   </script>
 
-  <!-- ============================================================
-       EL LOCAL EN 3D (Three.js) — foto real separada en capas con profundidad
-       ============================================================ -->
-  <script>
-  (function () {
-    'use strict';
-    var container = document.querySelector('[data-local3d]');
-    if (!container) return;
-    var canvas = container.querySelector('[data-local3d-canvas]');
-    var started = false, visible = true;
 
-    function loadScript(src) {
-      return new Promise(function (res, rej) {
-        var s = document.createElement('script');
-        s.src = src; s.async = true;
-        s.onload = res; s.onerror = rej;
-        document.head.appendChild(s);
-      });
-    }
-
-    function start() {
-      if (started) return;
-      started = true;
-      loadScript('assets/js/three.min.js')
-        .then(function () { return loadScript('assets/js/OrbitControls.js'); })
-        .then(init)
-        .catch(function () { /* sin WebGL: la foto real queda como respaldo */ });
-    }
-
-    function init() {
-      var THREE = window.THREE;
-      if (!THREE || !THREE.OrbitControls) return;
-
-      var W = container.clientWidth || 640;
-      var H = container.clientHeight || 480;
-
-      var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setSize(W, H, false);
-      if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
-
-      var scene = new THREE.Scene();
-
-      /* La foto real, separada en capas con profundidad:
-         al frente = idéntico a la foto; al girar = parallax real. */
-      var CAM_Z = 10.3;
-      var camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100);
-      camera.position.set(0, 0, CAM_Z);
-
-      var loader = new THREE.TextureLoader();
-      var BASE_W = 13.2, BASE_H = 9.9, EXPAND = 1.06;
-
-      var layers = [
-        { map: 'L0.jpg', z: -6.0 },
-        { map: 'L1.png', z: -3.2, alpha: true },
-        { map: 'L2.jpg', mask: 'L2_mask.jpg', z: -0.8 },
-        { map: 'L3.jpg', mask: 'L3_mask.jpg', z: 1.2 },
-        { map: 'L4.jpg', mask: 'L4_mask.jpg', z: 2.2 }
-      ];
-
-      layers.forEach(function (L) {
-        var mat;
-        if (L.mask) {
-          var m = loader.load('assets/tex/' + L.map);
-          var a = loader.load('assets/tex/' + L.mask);
-          if (THREE.sRGBEncoding) m.encoding = THREE.sRGBEncoding;
-          mat = new THREE.MeshBasicMaterial({ map: m, alphaMap: a, transparent: true, depthWrite: false });
-        } else if (L.alpha) {
-          var t = loader.load('assets/tex/' + L.map);
-          if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
-          mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false });
-        } else {
-          var t0 = loader.load('assets/tex/' + L.map);
-          if (THREE.sRGBEncoding) t0.encoding = THREE.sRGBEncoding;
-          mat = new THREE.MeshBasicMaterial({ map: t0 });
-        }
-        /* alineación: cada capa se escala por su distancia a la cámara */
-        var d = CAM_Z - L.z;
-        var s = (d / (CAM_Z + 6.0)) * EXPAND;
-        var mesh = new THREE.Mesh(new THREE.PlaneBufferGeometry(BASE_W * s, BASE_H * s), mat);
-        mesh.position.z = L.z;
-        scene.add(mesh);
-      });
-
-      /* brillos vivos: vitrina cálida + LEDs verdes de la barra */
-      function glow(color, x, y, scale, opacity, z) {
-        var c = document.createElement('canvas');
-        c.width = c.height = 128;
-        var g = c.getContext('2d');
-        var grad = g.createRadialGradient(64, 64, 4, 64, 64, 62);
-        grad.addColorStop(0, color);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        g.fillStyle = grad;
-        g.fillRect(0, 0, 128, 128);
-        var tx = new THREE.CanvasTexture(c);
-        var m = new THREE.Mesh(
-          new THREE.PlaneBufferGeometry(scale, scale),
-          new THREE.MeshBasicMaterial({
-            map: tx, transparent: true, opacity: opacity,
-            blending: THREE.AdditiveBlending, depthWrite: false
-          })
-        );
-        m.position.set(x, y, z);
-        scene.add(m);
-      }
-      glow('rgba(255,166,79,0.9)', 1.55, -0.85, 5.4, 0.42, 0.6);
-      glow('rgba(47,255,94,0.85)', -2.6, -1.35, 3.8, 0.32, 1.0);
-
-      /* controles: mirar el local como si estuvieras en la vereda */
-      var controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.target.set(0, 0, -2);
-      controls.enablePan = false;
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.08;
-      controls.rotateSpeed = 0.5;
-      controls.zoomSpeed = 0.55;
-      controls.minDistance = 10.6;
-      controls.maxDistance = 12.9;
-      controls.minAzimuthAngle = -0.26;
-      controls.maxAzimuthAngle = 0.26;
-      controls.minPolarAngle = 1.45;
-      controls.maxPolarAngle = 1.69;
-
-      /* resize */
-      function resize() {
-        var w = container.clientWidth, h = container.clientHeight;
-        if (!w || !h) return;
-        renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-      }
-      window.addEventListener('resize', resize);
-      if (window.ResizeObserver) new ResizeObserver(resize).observe(container);
-      resize();
-
-      /* render */
-      canvas.addEventListener('pointerdown', function () {
-        container.classList.add('touched');
-      }, { passive: true });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        if (!visible) return;
-        controls.update();
-        renderer.render(scene, camera);
-      }
-      animate();
-
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) {
-          visible = en[0].isIntersecting;
-        }, { threshold: 0.02 }).observe(container);
-      }
-
-      canvas.hidden = false;
-      container.classList.add('is3d');
-    }
-
-    /* lanzar cuando el visor esté cerca (o de inmediato si no hay IO) */
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { io.disconnect(); start(); }
-      }, { rootMargin: '400px' });
-      io.observe(container);
-    } else {
-      start();
-    }
-  })();
-  </script>
 
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
