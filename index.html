@@ -707,10 +707,11 @@
     }
     .rr-head {
       display: flex; align-items: center; flex-wrap: wrap;
-      gap: 12px 26px; margin-bottom: 16px;
+      gap: 18px 30px; margin-bottom: 16px;
+      justify-content: center;
     }
     .rr-title { margin: 0; }
-    .rr-head .google-badge { margin-left: auto; }
+    .rr-head .google-badge { margin-left: 0; }
 
     .insta-card {
       scroll-snap-align: start;
@@ -797,15 +798,34 @@
     \*-----------------------------------*/
 
     .google-badge {
-      display: inline-flex; align-items: center; gap: 12px;
-      margin-top: 20px; padding: 12px 22px;
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 20px; padding: 14px 28px;
       background: var(--card); border: 1px solid var(--line-soft);
       border-radius: 999px; box-shadow: var(--shadow-soft);
-      color: var(--espresso-2); font-size: 1.32rem;
+      color: var(--espresso-2); font-size: 1.35rem;
+      transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+      position: relative; overflow: hidden;
     }
-    .google-badge .g { font-family: var(--font-forum); font-size: 2.15rem; color: var(--gold-deep); }
-    .google-badge .stars { color: var(--star); letter-spacing: .16em; }
-    .google-badge b { color: var(--gold-deep); }
+    .google-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold-soft);
+    }
+    .google-badge .g {
+      font-family: var(--font-forum); font-size: 2.4rem; color: var(--gold-deep);
+      filter: drop-shadow(0 2px 4px rgba(179, 133, 74, .3));
+    }
+    .google-badge .stars {
+      color: var(--star); letter-spacing: .18em; font-size: 1.4rem;
+      animation: starGlow 3s ease-in-out infinite;
+    }
+    .google-badge b {
+      color: var(--gold-deep); font-weight: 700;
+    }
+    @keyframes starGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .85; transform: scale(1.08); }
+    }
 
     .reviews-carousel {
       margin-top: 34px; padding-block: 8px 6px;
@@ -1185,24 +1205,25 @@
     .products-view { min-height: 0; }
 
     .products-head {
-      display: flex; align-items: baseline; gap: 14px;
-      padding: 18px 28px 4px; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 18px;
+      padding: 20px 28px 22px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--line-soft);
     }
     .products-head .cat-count {
       display: inline-grid; place-items: center;
-      width: 62px; height: 62px; flex-shrink: 0;
+      width: 52px; height: 52px; flex-shrink: 0;
       border: 1.5px solid var(--gold-soft); border-radius: 50%;
-      background: var(--card);
-      color: var(--gold-deep); font-family: var(--font-forum); font-size: 2.55rem; line-height: 1;
+      background: var(--paper-2); color: var(--espresso-2); font-family: var(--font-forum); font-size: 2.2rem; line-height: 1;
     }
     .products-head .cat-count small { display: none; }
     .products-head h3 {
       font-family: var(--font-forum); color: var(--espresso);
-      font-size: clamp(2.2rem, 1.7rem + 1.2vw, 3rem); line-height: 1;
+      font-size: clamp(2rem, 1.6rem + 1vw, 2.8rem); line-height: 1.05;
+      letter-spacing: -.02em; font-weight: 400; margin: 0;
     }
     .products-head .cat-note {
-      margin-left: auto; color: var(--muted); font-size: 1.18rem;
-      letter-spacing: .12em; text-transform: uppercase;
+      margin-left: auto; color: var(--muted); font-size: 1.05rem;
+      letter-spacing: .16em; text-transform: uppercase;
     }
 
     .products-list {
@@ -1220,24 +1241,32 @@
     }
 
     .product {
-      display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px;
-      padding: 12px 10px;
-      border-radius: 14px; cursor: pointer;
+      display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px;
+      padding: 16px 14px;
+      border: 1px solid var(--line-soft);
+      border-radius: 18px; cursor: pointer;
+      background: var(--card);
       opacity: 0; transform: translateY(12px);
       transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out),
-                  background 300ms ease;
+                box-shadow 220ms ease, border-color 220ms ease;
       transition-delay: calc(var(--i, 0) * 45ms);
     }
     .carta-view.active .product { opacity: 1; transform: none; }
-    .product:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
-    .product:hover { background: var(--card); }
-    .product:active { background: var(--card); }
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold-soft);
+    }
+    .product:active {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
 
     .product .thumb {
-      position: relative; width: 110px; height: 110px;
-      border-radius: 12px; overflow: hidden;
+      position: relative; width: 128px; height: 128px; flex-shrink: 0;
+      border-radius: 16px; overflow: hidden;
       background: var(--card); border: 1px solid var(--line-soft);
-      transition: border-color var(--t-fast), box-shadow var(--t-med);
+      transition: border-color 220ms ease, box-shadow 220ms ease;
     }
     .product:hover .thumb {
       border-color: var(--gold-soft); box-shadow: var(--shadow-soft);
