@@ -196,10 +196,10 @@
 
     [hidden] { display: none !important; }
 
-    button, a, .btn, .cat-card, .chip, .carta-dot, .product {
+    button, a, .btn, .cat-row, .chip, .carta-dot, .product {
       -webkit-tap-highlight-color: transparent;
     }
-    button, .btn, .cat-card, .nav-btn, .carta-dot, .delivery-chip, .back-top,
+    button, .btn, .cat-row, .nav-btn, .carta-dot, .delivery-chip, .back-top,
     .carta-close, .lb-close, .thumb-video, .insta-card {
       touch-action: manipulation;
       user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -211,7 +211,7 @@
     .lightbox { pointer-events: none; }
     .lightbox.active { pointer-events: auto; }
 
-    .btn:active, .cat-card:active, .nav-btn:active, .delivery-chip:active {
+    .btn:active, .cat-row:active, .nav-btn:active, .delivery-chip:active {
       transform: scale(.97);
     }
 
@@ -489,9 +489,9 @@
     .historia-photo { position: relative; }
     .historia-photo .frame {
       position: relative; overflow: hidden; border-radius: 16px;
-      aspect-ratio: 4 / 3.35; box-shadow: var(--shadow-lift);
+      aspect-ratio: 4 / 3; box-shadow: var(--shadow-lift);
       border: 6px solid var(--card);
-      background: #c9cfd6 url('assets/tex/env.jpg') center top / cover no-repeat;
+      background: #c9cfd6;
     }
     .historia-photo .frame .local3d-poster {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
@@ -936,56 +936,88 @@
     .index-view { padding: 26px 28px 12px; overflow-y: auto; scrollbar-width: none; }
     .index-view::-webkit-scrollbar { display: none; }
 
-    .index-intro { text-align: center; margin-bottom: 22px; }
-    .index-intro p { color: var(--ink-soft); font-size: 1.42rem; margin-top: 4px; }
-
-    .cat-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .cat-card {
-      position: relative; display: grid; grid-template-rows: 118px auto;
-      text-align: left; overflow: hidden;
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: 14px;
-      transition: transform var(--t-med), box-shadow var(--t-med), border-color var(--t-med);
-    }
-    .cat-card:hover {
-      transform: translateY(-4px); box-shadow: var(--shadow-lift);
-      border-color: var(--gold-soft);
-    }
-    .cat-card .thumb {
-      position: relative; overflow: hidden;
-      background: var(--paper-2) var(--pattern) center / 90px;
-    }
-    .cat-card .thumb img { transition: transform 900ms var(--ease-out); }
-    .cat-card:hover .thumb img { transform: scale(1.1); }
-    .cat-card .thumb .orn {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      color: var(--gold-soft);
-    }
-    .cat-card .thumb .orn svg { width: 54px; height: 54px; }
-    .cat-card .thumb .num {
-      position: absolute; left: 12px; top: 10px; z-index: 2;
-      font-family: var(--font-forum); font-size: 1.95rem; color: var(--card);
-      background: rgba(47, 35, 24, .62); border-radius: 8px;
-      padding: 1px 11px 2px; line-height: 1.25;
-    }
-    .cat-card .body { padding: 13px 16px 15px; }
-    .cat-card .c-name {
-      display: block;
+    .index-intro { text-align: center; margin-bottom: 14px; }
+    .index-intro .ci-title {
       font-family: var(--font-forum); color: var(--espresso);
-      font-size: 2.05rem; font-weight: 400; line-height: 1.15;
+      font-size: 3.65rem; font-weight: 400; line-height: 1.1; margin-top: 2px;
     }
-    .cat-card .note {
-      color: var(--muted); font-size: 1.15rem; line-height: 1.5; margin-top: 3px;
+    .index-intro .ci-sub {
+      color: var(--muted); font-size: 1.28rem; margin-top: 6px;
     }
-    .cat-card .count {
-      display: inline-block; margin-top: 8px;
-      color: var(--gold-deep); font-size: 1.02rem; font-weight: 700;
-      letter-spacing: .22em; text-transform: uppercase;
+    .index-intro .orn-line {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin: 12px auto 0; width: min(220px, 60%);
     }
+    .index-intro .orn-line::before,
+    .index-intro .orn-line::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+    }
+    .index-intro .orn-line i { color: var(--gold-deep); font-style: normal; font-size: 1.15rem; }
+
+    /* ---- índice tipo carta de restaurante ---- */
+    .cat-index {
+      display: grid;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .cat-row {
+      display: flex; align-items: center; gap: 18px;
+      width: 100%; text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      transition: background var(--t-fast), padding-left var(--t-med);
+    }
+    .cat-row:hover { background: var(--card); padding-left: 18px; }
+    .cat-row:active { background: var(--card); }
+
+    .ci-num {
+      flex-shrink: 0; width: 56px; height: 56px;
+      display: grid; place-items: center;
+      border: 1.5px solid var(--gold-soft); border-radius: 50%;
+      font-family: var(--font-forum); font-size: 2.15rem; color: var(--gold-deep);
+      background: var(--card);
+      transition: background var(--t-med), color var(--t-med), border-color var(--t-med);
+    }
+    .cat-row:hover .ci-num {
+      background: var(--espresso); color: var(--gold); border-color: var(--espresso);
+    }
+
+    .ci-main { display: grid; gap: 2px; min-width: 0; }
+    .ci-name {
+      font-family: var(--font-forum); color: var(--espresso);
+      font-size: 2.45rem; font-weight: 400; line-height: 1.12;
+    }
+    .ci-note {
+      color: var(--muted); font-size: 1.22rem; line-height: 1.45;
+    }
+
+    .ci-count {
+      margin-left: auto; color: var(--gold-deep); font-size: 1.02rem;
+      letter-spacing: .22em; text-transform: uppercase; font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ci-thumb {
+      flex-shrink: 0; width: 66px; height: 66px; border-radius: 50%;
+      overflow: hidden; border: 2px solid var(--gold-soft);
+      background: var(--paper-2) var(--pattern) center / 90px;
+      display: grid; place-items: center;
+    }
+    .ci-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 700ms var(--ease-out);
+    }
+    .cat-row:hover .ci-thumb img { transform: scale(1.12); }
+    .ci-orn { color: var(--gold-soft); display: grid; place-items: center; }
+    .ci-orn svg { width: 30px; height: 30px; }
+
+    .ci-go {
+      flex-shrink: 0; color: var(--gold-soft); font-size: 2.3rem;
+      line-height: 1;
+      transition: transform var(--t-med), color var(--t-med);
+    }
+    .cat-row:hover .ci-go { transform: translateX(6px); color: var(--gold-deep); }
 
     .index-foot {
       display: flex; align-items: center; justify-content: center; gap: 14px;
@@ -1002,11 +1034,13 @@
       padding: 18px 28px 4px; flex-wrap: wrap;
     }
     .products-head .cat-count {
-      color: var(--gold-deep); font-family: var(--font-forum); font-size: 2.75rem; line-height: 1;
+      display: inline-grid; place-items: center;
+      width: 62px; height: 62px; flex-shrink: 0;
+      border: 1.5px solid var(--gold-soft); border-radius: 50%;
+      background: var(--card);
+      color: var(--gold-deep); font-family: var(--font-forum); font-size: 2.55rem; line-height: 1;
     }
-    .products-head .cat-count small {
-      font-family: var(--font-dm); font-size: 1.05rem; color: var(--muted); letter-spacing: .3em;
-    }
+    .products-head .cat-count small { display: none; }
     .products-head h3 {
       font-family: var(--font-forum); color: var(--espresso);
       font-size: clamp(2.2rem, 1.7rem + 1.2vw, 3rem); line-height: 1;
@@ -1344,17 +1378,18 @@
       .carta-head .back-btn { padding: 10px; }
       .carta-head .back-btn .t { display: none; }
       .carta-kicker { display: none; }
-      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-      .cat-card { grid-template-rows: 92px auto; }
-      .cat-card .body { padding: 10px 12px 12px; }
-      .cat-card .c-name { font-size: 1.72rem; }
-      .cat-card .note { font-size: 1.02rem; }
+      .cat-row { gap: 12px; padding: 11px 2px; }
+      .ci-num { width: 46px; height: 46px; font-size: 1.85rem; }
+      .ci-name { font-size: 1.92rem; }
+      .ci-note { font-size: 1.05rem; }
+      .ci-count { display: none; }
+      .ci-thumb { width: 52px; height: 52px; }
       .carta-backdrop, .lb-backdrop { backdrop-filter: none; }
       .index-view { padding: 18px 14px 10px; }
 
       .products-head { padding: 14px 16px 2px; }
       .products-head .cat-note { display: none; }
-      .products-head .cat-count { font-size: 2.25rem; }
+      .products-head .cat-count { width: 52px; height: 52px; font-size: 2.15rem; }
       .products-list { padding: 10px 12px 8px; }
       .product { grid-template-columns: 96px minmax(0, 1fr); gap: 13px; padding: 11px 8px; }
       .product .thumb { width: 96px; height: 96px; }
@@ -1374,8 +1409,15 @@
       .visit-map .map-wrap iframe { height: 230px; }
       .fab-wa { padding: 12px 15px; }
       .fab-wa .fab-label { display: none; }
-      .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .index-intro p { font-size: 1.28rem; }
+      .index-intro .ci-title { font-size: 2.95rem; }
+      .index-intro .ci-sub { font-size: 1.16rem; }
+      .cat-row { gap: 13px; padding: 12px 4px; }
+      .ci-num { width: 46px; height: 46px; font-size: 1.85rem; }
+      .ci-name { font-size: 1.98rem; }
+      .ci-note { font-size: 1.08rem; }
+      .ci-count { display: none; }
+      .ci-thumb { width: 52px; height: 52px; }
+      .ci-go { font-size: 1.95rem; }
     }
 
     @media (max-height: 740px) and (min-width: 721px) {
@@ -1384,8 +1426,7 @@
       .products-head h3 { font-size: 2.3rem; }
       .product { padding-block: 9px; grid-template-columns: 104px minmax(0, 1fr); }
       .product .thumb { width: 104px; height: 104px; }
-      .cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .cat-card { grid-template-rows: 96px auto; }
+      .cat-row { padding-block: 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1874,11 +1915,13 @@
         <!-- VISTA ÍNDICE -->
         <div class="carta-view index-view active" data-view="index">
           <div class="index-intro">
-            <p class="section-kicker">Elige tu sección</p>
-            <p>Como en una carta de verdad: primero la categoría, luego los platos.</p>
+            <p class="section-kicker">La Carta · 2026</p>
+            <h3 class="ci-title">Elige tu sección</h3>
+            <div class="orn-line" aria-hidden="true"><i>✦</i></div>
+            <p class="ci-sub">Índice de la carta — primero la categoría, luego los platos</p>
           </div>
 
-          <div class="cat-grid" data-cat-grid></div>
+          <div class="cat-index" data-cat-grid></div>
 
           <div class="index-foot">
             <span>Carta 2026</span>
@@ -2359,19 +2402,18 @@
     const renderCatCards = () => {
       catGridEl.innerHTML = MENU.map((cat, i) => {
         const thumb = cat.img
-          ? `<img src="${cat.img}" alt="${cat.title}" loading="lazy" class="img-cover">`
-          : `<span class="orn">${ornamentSVG}</span>`;
+          ? `<span class="ci-thumb"><img src="${cat.img}" alt="${cat.title}" loading="lazy"></span>`
+          : `<span class="ci-thumb"><span class="ci-orn">${ornamentSVG}</span></span>`;
         return `
-          <button class="cat-card" type="button" data-open-cat="${i}">
-            <span class="thumb">
-              <span class="num">${cat.num}</span>
-              ${thumb}
+          <button class="cat-row" type="button" data-open-cat="${i}">
+            <span class="ci-num">${cat.num}</span>
+            <span class="ci-main">
+              <span class="ci-name">${cat.title}</span>
+              <span class="ci-note">${cat.note}</span>
             </span>
-            <span class="body">
-              <span class="c-name">${cat.title}</span>
-              <span class="note">${cat.note}</span>
-              <span class="count">${cat.items.length} productos</span>
-            </span>
+            <span class="ci-count">${cat.items.length} productos</span>
+            ${thumb}
+            <span class="ci-go" aria-hidden="true"><ion-icon name="chevron-forward"></ion-icon></span>
           </button>`;
       }).join('');
     };
@@ -2620,7 +2662,7 @@
   </script>
 
   <!-- ============================================================
-       EL LOCAL EN 3D (Three.js) — texturas recortadas de la foto real
+       EL LOCAL EN 3D (Three.js) — foto real separada en capas con profundidad
        ============================================================ -->
   <script>
   (function () {
@@ -2645,7 +2687,7 @@
       loadScript('assets/js/three.min.js')
         .then(function () { return loadScript('assets/js/OrbitControls.js'); })
         .then(init)
-        .catch(function () { /* sin WebGL/JS: la foto real queda como respaldo */ });
+        .catch(function () { /* sin WebGL: la foto real queda como respaldo */ });
     }
 
     function init() {
@@ -2659,210 +2701,90 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
       if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       var scene = new THREE.Scene();
-      scene.fog = new THREE.Fog(0xd7dde3, 30, 60);
 
-      var camera = new THREE.PerspectiveCamera(46, W / H, 0.1, 140);
-      camera.position.set(-2.6, 2.35, 10.6);
+      /* La foto real, separada en capas con profundidad:
+         al frente = idéntico a la foto; al girar = parallax real. */
+      var CAM_Z = 10.3;
+      var camera = new THREE.PerspectiveCamera(35, W / H, 0.1, 100);
+      camera.position.set(0, 0, CAM_Z);
 
-      /* ---------- texturas: recortes de la foto real del local ---------- */
       var loader = new THREE.TextureLoader();
-      function tex(name, srgb, repeat) {
-        var t = loader.load('assets/tex/' + name);
-        if (srgb && THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
-        if (repeat) {
-          t.wrapS = t.wrapT = THREE.RepeatWrapping;
-          t.repeat.set(repeat[0], repeat[1]);
+      var BASE_W = 13.2, BASE_H = 9.9, EXPAND = 1.06;
+
+      var layers = [
+        { map: 'L0.jpg', z: -6.0 },
+        { map: 'L1.png', z: -3.2, alpha: true },
+        { map: 'L2.jpg', mask: 'L2_mask.jpg', z: -0.8 },
+        { map: 'L3.jpg', mask: 'L3_mask.jpg', z: 1.2 },
+        { map: 'L4.jpg', mask: 'L4_mask.jpg', z: 2.2 }
+      ];
+
+      layers.forEach(function (L) {
+        var mat;
+        if (L.mask) {
+          var m = loader.load('assets/tex/' + L.map);
+          var a = loader.load('assets/tex/' + L.mask);
+          if (THREE.sRGBEncoding) m.encoding = THREE.sRGBEncoding;
+          mat = new THREE.MeshBasicMaterial({ map: m, alphaMap: a, transparent: true, depthWrite: false });
+        } else if (L.alpha) {
+          var t = loader.load('assets/tex/' + L.map);
+          if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
+          mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false });
+        } else {
+          var t0 = loader.load('assets/tex/' + L.map);
+          if (THREE.sRGBEncoding) t0.encoding = THREE.sRGBEncoding;
+          mat = new THREE.MeshBasicMaterial({ map: t0 });
         }
-        return t;
-      }
-      var texFront = tex('front.jpg', true);
-      var texSide = tex('side.jpg', true);
-      var texMenu = tex('menu.jpg', true);
-      var texMarley = tex('marley.jpg', true);
-      var texFridge = tex('fridge.jpg', true);
-      var texBar = tex('bar.jpg', true);
-      var texRoof = tex('roof.png', true);
-      var texCamels = tex('camels.png', true);
-      var texPavers = tex('pavers.jpg', true, [8, 6]);
+        /* alineación: cada capa se escala por su distancia a la cámara */
+        var d = CAM_Z - L.z;
+        var s = (d / (CAM_Z + 6.0)) * EXPAND;
+        var mesh = new THREE.Mesh(new THREE.PlaneBufferGeometry(BASE_W * s, BASE_H * s), mat);
+        mesh.position.z = L.z;
+        scene.add(mesh);
+      });
 
-      /* ---------- materiales ---------- */
-      var matGreen = new THREE.MeshStandardMaterial({ color: 0x2e3633, roughness: 0.88 });
-      var matDark = new THREE.MeshStandardMaterial({ color: 0x1c2022, roughness: 0.7 });
-      var matFront = new THREE.MeshStandardMaterial({
-        map: texFront, emissiveMap: texFront, emissive: 0xff9a3c,
-        emissiveIntensity: 0.17, roughness: 0.82, metalness: 0.05
-      });
-      var matSideT = new THREE.MeshStandardMaterial({ map: texSide, roughness: 0.85 });
-      var matMenu = new THREE.MeshStandardMaterial({
-        map: texMenu, emissiveMap: texMenu, emissive: 0xffc27a,
-        emissiveIntensity: 0.15, roughness: 0.75
-      });
-      var matRoof = new THREE.MeshStandardMaterial({
-        map: texRoof, transparent: true, alphaTest: 0.35,
-        side: THREE.DoubleSide, roughness: 0.85
-      });
-      var matCamels = new THREE.MeshStandardMaterial({
-        map: texCamels, transparent: true, alphaTest: 0.35,
-        side: THREE.DoubleSide, roughness: 0.9
-      });
-      var matGoldMass = new THREE.MeshStandardMaterial({ color: 0xa8823c, roughness: 0.8 });
-      var matMarley = new THREE.MeshStandardMaterial({ map: texMarley, roughness: 0.6 });
-      var matFridge = new THREE.MeshStandardMaterial({ map: texFridge, roughness: 0.7 });
-      var matBar = new THREE.MeshStandardMaterial({
-        map: texBar, emissiveMap: texBar, emissive: 0x33ff66,
-        emissiveIntensity: 0.12, roughness: 0.8
-      });
-      var matLed = new THREE.MeshBasicMaterial({ color: 0x2bff5e });
-
-      /* ---------- helpers ---------- */
-      function box(w, h, d, mat, x, y, z, shadow) {
-        var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      /* brillos vivos: vitrina cálida + LEDs verdes de la barra */
+      function glow(color, x, y, scale, opacity, z) {
+        var c = document.createElement('canvas');
+        c.width = c.height = 128;
+        var g = c.getContext('2d');
+        var grad = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+        grad.addColorStop(0, color);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 128, 128);
+        var tx = new THREE.CanvasTexture(c);
+        var m = new THREE.Mesh(
+          new THREE.PlaneBufferGeometry(scale, scale),
+          new THREE.MeshBasicMaterial({
+            map: tx, transparent: true, opacity: opacity,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          })
+        );
         m.position.set(x, y, z);
-        m.castShadow = shadow !== false;
-        m.receiveShadow = true;
         scene.add(m);
-        return m;
       }
+      glow('rgba(255,166,79,0.9)', 1.55, -0.85, 5.4, 0.42, 0.6);
+      glow('rgba(47,255,94,0.85)', -2.6, -1.35, 3.8, 0.32, 1.0);
 
-      /* ---------- suelo de adoquines ---------- */
-      var ground = new THREE.Mesh(
-        new THREE.PlaneBufferGeometry(32, 24),
-        new THREE.MeshStandardMaterial({ map: texPavers, roughness: 1 })
-      );
-      ground.rotation.x = -Math.PI / 2;
-      ground.position.set(0, 0, 3);
-      ground.receiveShadow = true;
-      scene.add(ground);
-
-      /* ---------- cuerpo del kiosco (frente = foto real de la vitrina) ---------- */
-      var kiosk = new THREE.Mesh(
-        new THREE.BoxGeometry(3.3, 3.35, 2.3),
-        [matSideT, matGreen, matGreen, matGreen, matFront, matGreen]
-      );
-      kiosk.position.set(0, 1.675, 0);
-      kiosk.castShadow = kiosk.receiveShadow = true;
-      scene.add(kiosk);
-
-      /* ---------- friso con el tablero de menú ---------- */
-      box(3.2, 0.73, 0.3, matMenu, -0.15, 3.72, 1.02);
-
-      /* ---------- techo: masa dorada + recorte plano pirámide/esfinge ---------- */
-      box(4.05, 1.35, 1.3, matGoldMass, -0.51, 4.78, 0.28);
-      var roof = new THREE.Mesh(new THREE.PlaneBufferGeometry(4.43, 2.27), matRoof);
-      roof.position.set(-0.51, 5.22, 0.96);
-      scene.add(roof);
-
-      /* ---------- caravana de camellos (recorte plano, como en el local) ---------- */
-      var camels = new THREE.Mesh(new THREE.PlaneBufferGeometry(2.16, 1.54), matCamels);
-      camels.position.set(2.65, 5.62, 0.5);
-      scene.add(camels);
-
-      /* ---------- refrigerador ---------- */
-      box(1.08, 2.19, 0.72, matFridge, -1.95, 1.1, 0.12);
-
-      /* ---------- barra de la terraza + LEDs verdes ---------- */
-      box(2.05, 1.07, 1.12, matBar, -3.65, 0.535, 1.35);
-      box(2.2, 0.07, 1.25, new THREE.MeshStandardMaterial({ color: 0x8d938f, roughness: 0.6 }), -3.65, 1.11, 1.35);
-      box(1.9, 0.055, 0.06, matLed, -3.65, 1.0, 1.94, false);
-
-      /* ---------- bancos verdes ---------- */
-      var stoolMat = new THREE.MeshStandardMaterial({ color: 0x2f5c35, roughness: 0.55 });
-      [[-4.35, 2.55], [-3.6, 2.72], [-2.9, 2.5]].forEach(function (p) {
-        var s = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.2, 0.72, 14), stoolMat);
-        s.position.set(p[0], 0.36, p[1]); s.castShadow = true; scene.add(s);
-        var seat = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 14), stoolMat);
-        seat.position.set(p[0], 0.755, p[1]); seat.castShadow = true; scene.add(seat);
-      });
-
-      /* ---------- sombrilla ---------- */
-      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.95, 10),
-        new THREE.MeshStandardMaterial({ color: 0x8b8579, roughness: 0.5, metalness: 0.4 }));
-      pole.position.set(-3.75, 1.48, 1.55); pole.castShadow = true; scene.add(pole);
-      var canopy = new THREE.Mesh(new THREE.ConeGeometry(1.78, 0.62, 8),
-        new THREE.MeshStandardMaterial({ color: 0xd8cdb6, roughness: 0.85, side: THREE.DoubleSide }));
-      canopy.position.set(-3.75, 3.12, 1.55); canopy.castShadow = true; scene.add(canopy);
-
-      /* ---------- letrero Marley Coffee ---------- */
-      var sign = box(0.88, 1.04, 0.1, matMarley, 2.32, 2.38, 1.32);
-      sign.rotation.y = -0.24;
-
-      /* ---------- bancos de concreto ---------- */
-      var benchMat = new THREE.MeshStandardMaterial({ color: 0x77716a, roughness: 0.92 });
-      [[-3.15, 3.45], [-1.15, 3.6]].forEach(function (p) {
-        box(1.75, 0.12, 0.52, benchMat, p[0], 0.44, p[1]);
-        box(0.12, 0.38, 0.42, benchMat, p[0] - 0.68, 0.19, p[1]);
-        box(0.12, 0.38, 0.42, benchMat, p[0] + 0.68, 0.19, p[1]);
-      });
-
-      /* ---------- caja de cartón (detalle de la foto) ---------- */
-      box(0.52, 0.42, 0.42, new THREE.MeshStandardMaterial({ color: 0xa08658, roughness: 0.95 }), -0.62, 0.21, 2.72);
-
-      /* ---------- reja ---------- */
-      var fenceMat = new THREE.MeshStandardMaterial({ color: 0x262b2c, roughness: 0.6, metalness: 0.35 });
-      for (var i = 0; i < 4; i++) box(0.07, 1.05, 0.07, fenceMat, 3.35 + i * 0.95, 0.53, 2.5, false);
-      box(3.0, 0.06, 0.05, fenceMat, 4.75, 1.02, 2.5, false);
-      box(3.0, 0.06, 0.05, fenceMat, 4.75, 0.55, 2.5, false);
-
-      /* ---------- árbol derecho ---------- */
-      var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.13, 1.6, 8),
-        new THREE.MeshStandardMaterial({ color: 0x6b5844, roughness: 0.9 }));
-      trunk.position.set(5.45, 0.8, 1.35); trunk.castShadow = true; scene.add(trunk);
-      [[0, 1.95, 0.78], [-0.42, 1.55, 0.5], [0.4, 1.5, 0.52]].forEach(function (p) {
-        var blob = new THREE.Mesh(new THREE.IcosahedronGeometry(p[2], 1),
-          new THREE.MeshStandardMaterial({ color: 0x4a6b3c, roughness: 0.95, flatShading: true }));
-        blob.position.set(5.45 + p[0], p[1], 1.35); blob.castShadow = true; scene.add(blob);
-      });
-
-      /* ---------- edificios lejanos ---------- */
-      var bMat1 = new THREE.MeshStandardMaterial({ color: 0xb6bcc2, roughness: 0.95 });
-      var bMat2 = new THREE.MeshStandardMaterial({ color: 0x9aa1a9, roughness: 0.95 });
-      box(6, 11, 3, bMat1, -7, 5.5, -11, false);
-      box(5, 14, 3, bMat2, -1.5, 7, -13, false);
-      box(7, 9, 3, bMat1, 5.5, 4.5, -12, false);
-      box(4, 12.5, 3, bMat2, 11, 6.25, -11.5, false);
-
-      /* ---------- luces ---------- */
-      scene.add(new THREE.HemisphereLight(0xdbe3ea, 0x8a7a62, 0.95));
-      var sun = new THREE.DirectionalLight(0xfff2dd, 0.8);
-      sun.position.set(7, 11, 8);
-      sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024);
-      sun.shadow.camera.left = -11;
-      sun.shadow.camera.right = 11;
-      sun.shadow.camera.top = 13;
-      sun.shadow.camera.bottom = -4;
-      sun.shadow.camera.far = 42;
-      sun.shadow.radius = 4;
-      scene.add(sun);
-
-      var glowCase = new THREE.PointLight(0xffa24e, 1.05, 6.5);
-      glowCase.position.set(0.55, 2.0, 1.95);
-      scene.add(glowCase);
-
-      var glowBar = new THREE.PointLight(0x2eff66, 0.85, 5);
-      glowBar.position.set(-3.65, 1.25, 2.25);
-      scene.add(glowBar);
-
-      /* ---------- controles (órbita limitada, como mirar el local) ---------- */
+      /* controles: mirar el local como si estuvieras en la vereda */
       var controls = new THREE.OrbitControls(camera, renderer.domElement);
-      controls.target.set(-0.15, 3.05, 0);
+      controls.target.set(0, 0, -2);
       controls.enablePan = false;
       controls.enableDamping = true;
-      controls.dampingFactor = 0.07;
-      controls.rotateSpeed = 0.55;
-      controls.zoomSpeed = 0.6;
-      controls.minDistance = 7.5;
-      controls.maxDistance = 15;
-      controls.minAzimuthAngle = -0.55;
-      controls.maxAzimuthAngle = 0.55;
-      controls.minPolarAngle = 1.42;
-      controls.maxPolarAngle = 1.72;
+      controls.dampingFactor = 0.08;
+      controls.rotateSpeed = 0.5;
+      controls.zoomSpeed = 0.55;
+      controls.minDistance = 10.6;
+      controls.maxDistance = 12.9;
+      controls.minAzimuthAngle = -0.26;
+      controls.maxAzimuthAngle = 0.26;
+      controls.minPolarAngle = 1.45;
+      controls.maxPolarAngle = 1.69;
 
-      /* ---------- resize ---------- */
+      /* resize */
       function resize() {
         var w = container.clientWidth, h = container.clientHeight;
         if (!w || !h) return;
@@ -2874,7 +2796,7 @@
       if (window.ResizeObserver) new ResizeObserver(resize).observe(container);
       resize();
 
-      /* ---------- render ---------- */
+      /* render */
       canvas.addEventListener('pointerdown', function () {
         container.classList.add('touched');
       }, { passive: true });
