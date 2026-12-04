@@ -722,6 +722,37 @@
 
     .historia-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
 
+    /* ---- SELLO — emblema simbólico de la casa ---- */
+    .sello {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 14px; text-align: center;
+      margin: clamp(40px, 6vw, 66px) auto 6px;
+      max-width: 720px;
+    }
+    .sello-medal {
+      width: clamp(150px, 17vw, 200px); aspect-ratio: 1;
+      padding: 9px; border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, var(--gold-soft), var(--gold-deep) 78%);
+      box-shadow: 0 20px 48px rgba(47, 35, 24, .30);
+    }
+    .sello-medal img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 50%; border: 2px solid var(--paper);
+    }
+    .sello-kicker {
+      font-family: var(--font-dm); color: var(--gold-deep);
+      font-size: 1.08rem; letter-spacing: .34em; text-transform: uppercase;
+    }
+    .sello-text {
+      font-family: var(--font-forum); font-style: italic;
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.35rem);
+      line-height: 1.5; color: var(--espresso-2);
+    }
+    .sello-text b {
+      font-weight: 400; color: var(--gold-deep);
+      font-style: normal;
+    }
+
     /*-----------------------------------*\
       #COMBI — historia + instagram combinados
     \*-----------------------------------*/
@@ -2003,23 +2034,31 @@
         <div class="historia-grid">
            <div class="historia-photo" data-reveal="left">
             <div class="frame">
-              <img class="photo" src="assets/img/local-noche.jpg" alt="Nuestro local iluminado al anochecer: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830, Santiago">
+              <img class="photo" src="assets/img/terraza-luces.jpeg" alt="Nuestro local y la nueva terraza iluminados al atardecer en Vicuña Mackenna 1830, Santiago">
               <div class="badge">
                 <b>Nueva Terraza</b>
                 <span>Desde octubre 2026</span>
               </div>
             </div>
-            <p class="photo-caption">Nuestro puesto en Vicuña Mackenna 1830 · esfinge, pirámides y camellos incluidos</p>
+            <p class="photo-caption">Nuestro local y la nueva terraza en Vicuña Mackenna 1830 · a pasos del Metro Ñuble</p>
           </div>
 
            <div class="historia-copy">
             <p class="section-kicker" data-reveal="fade">Nuestra historia</p>
-            <h2 class="headline-1" data-words>Del Sinaí a Santiago</h2>
+            <h2 class="headline-1" data-words>Sabor auténtico y renovación desde 2016</h2>
             <div class="orn-line" data-reveal="fade"><i>✦</i></div>
             <p class="lead" data-reveal="fade">
-              Tras años de dedicación, nuestra familia trae el auténtico sabor
-              del Sinaí a los vecinos de Santiago. Recetas tradicionales,
-              ingredientes frescos y el toque especial de nuestras especias.
+              Desde 2016, en Delicias del Sinaí hemos trabajado con pasión para
+              llevar el verdadero sabor de nuestra cocina a las mesas de Santiago.
+              A lo largo de estos años no hemos dejado de crecer y reinventarnos:
+              cada etapa ha sido una oportunidad para mejorar, sumar nuevas
+              preparaciones y perfeccionar cada detalle, sin perder jamás la
+              esencia ni el sabor auténtico que nos define.
+            </p>
+            <p data-reveal="fade" style="--d: 100ms">
+              Hoy, en nuestro local de Vicuña Mackenna 1830 (a pasos del Metro
+              Ñuble), seguimos renovándonos día a día para acompañar a cada
+              familia en Chile con recetas llenas de historia, frescura y cercanía.
             </p>
 
             <ul class="hl-list" data-reveal>
@@ -2044,6 +2083,18 @@
               </a>
             </div>
           </div>
+        </div>
+
+        <div class="sello" data-reveal>
+          <div class="sello-medal" aria-hidden="true">
+            <img src="assets/img/sello-2016.jpeg" alt="">
+          </div>
+          <div class="orn-line" aria-hidden="true"><i>✦</i></div>
+          <p class="sello-kicker">Nuestro sello</p>
+          <p class="sello-text">
+            <b>Más de una década de camino desde 2016</b>, renovándonos para
+            cada familia en Chile sin perder el sabor de origen
+          </p>
         </div>
 
         <div class="combi-insta" id="instagram" data-reveal role="region" aria-label="Instagram">
