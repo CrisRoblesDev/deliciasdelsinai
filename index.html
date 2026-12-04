@@ -1592,16 +1592,37 @@
       #MEDIA QUERIES
     \*-----------------------------------*/
 
-    /* productos en escritorio: filas de carta elegantes (sin tarjetas alargadas) */
+    /* productos en escritorio: tarjetas proporcionadas en varias columnas */
     @media (min-width: 981px) {
-      .product {
-        grid-template-columns: 152px minmax(0, 1fr);
-        gap: 22px;
-        padding: 17px 14px;
+      .products-panel {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+        gap: 22px; align-content: start;
       }
-      .product .thumb { width: 152px; height: 152px; }
-      .product h4 { font-size: 2.35rem; }
-      .product .desc { font-size: 1.45rem; }
+      .product {
+        display: block; padding: 0; overflow: hidden;
+        background: var(--card); border: 1px solid var(--line-soft);
+        border-radius: 18px;
+      }
+      .carta-view.active .product:hover {
+        transform: translateY(-4px); box-shadow: var(--shadow-lift);
+        border-color: var(--gold-soft);
+      }
+      .product .thumb {
+        width: 100%; height: auto; aspect-ratio: 1 / 1;
+        border-radius: 0; border: none; border-bottom: 1px solid var(--line-soft);
+      }
+      .product .p-body { padding: 15px 18px 18px; }
+      .product .p-head { flex-wrap: wrap; row-gap: 4px; }
+      .product .p-head h4 { flex: 1 1 100%; order: 4; font-size: 2.25rem; }
+      .product .p-head .p-num { order: 1; }
+      .product .p-head .price { order: 2; margin-left: auto; }
+      .product .p-head .p-go { order: 3; }
+      .product .desc {
+        font-size: 1.42rem;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
     }
 
     @media (max-width: 980px) {
@@ -2704,266 +2725,257 @@
 
     /* ================= LA CARTA (datos) ================= */
     const MENU = [
-      {
-        num: 'I', title: 'Artículos Destacados', note: 'Los favoritos de nuestros clientes', img: 'assets/img/hero-1.jpg',
-        items: [
-          {
-            name: 'Shawarma de pollo', price: '$8.999',
-            desc: 'Pan pita árabe con hummus cremoso, lechuga, tomate, cebolla morada, salsa de ajo y jugoso pollo marinado en especias del Sinaí.',
-            img: 'assets/img/shawarma-pollo.webp', alt: 'Shawarma de pollo',
-            rating: '★ 87% <small>(88)</small>',
-            variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
-          },
-          {
-            name: 'Combo 2 (Ana W Enta)', price: '$18.999',
-            desc: '2 Shawarmas a elección + 2 bebidas + 2 dulces árabes.',
-            img: 'assets/img/combo-4.webp', alt: 'Combo 2 Ana W Enta',
-            rating: '★ 100% <small>(11)</small>',
-            tag: 'Favorito', tagHot: true,
-            variants: ['2 shawarmas', '2 bebidas', '2 dulces']
-          },
-          {
-            name: 'Shawarma Mix', price: '$12.000',
-            desc: 'Pan pita árabe, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
-            img: 'assets/img/shawarma-mixto.webp', alt: 'Shawarma mixto',
-            rating: '★ 100% <small>(12)</small>',
-            variants: ['Pollo', 'Carne', 'Kebab', 'Mixto', 'Tabulé incluido']
-          },
-          {
-            name: 'Shawarma de carne', price: '$11.000',
-            desc: 'Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y carne de vacuno condimentada con especias del Sinaí.',
-            rating: '★ 100% <small>(9)</small>',
-            variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
-          },
-          {
-            name: 'Shawarma de kebab', price: '$8.999',
-            desc: 'Pan pita árabe relleno de cremoso hummus, lechuga fresca, tomate, cebolla morada, un toque de sumac y jugosa carne molida de cordero y vacuno asada a las brasas con especias originales del Sinaí.',
-            img: 'assets/img/kebab.webp', alt: 'Shawarma de kebab',
-            rating: '★ 86% <small>(100)</small>',
-            tag: 'A las brasas', tagHot: true,
-            variants: ['Extra salsa de ajo', 'Extra hummus', 'Picante']
-          },
-          {
-            name: 'Combo 1 (Ana W Bas)', price: '$9.999',
-            desc: '1 Shawarma a elección + 1 bebida + 1 dulce árabe.',
-            img: 'assets/img/combo-1.webp', alt: 'Combo 1 Ana W Bas',
-            rating: '★ 71% <small>(7)</small>',
-            variants: ['1 shawarma', '1 bebida', '1 dulce']
-          },
-          {
-            name: 'Shawarma de falafel', price: '$7.999',
-            desc: 'Nuestra opción vegetariana estrella: Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos con especias del Sinaí. Opción vegetariana.',
-            img: 'assets/img/shawarma-falafel.webp', alt: 'Shawarma de falafel',
-            rating: '★ 89% <small>(48)</small>',
-            tag: 'Vegetariano',
-            variants: ['Extra hummus', 'Extra salsa de ajo', 'Sin cebolla']
-          },
-          {
-            name: 'Porción de falafel', price: '$4.999',
-            desc: 'Croquetas veganas de garbanzos y especias del Sinaí, ideales para acompañar con hummus.',
-            video: { type: 'yt', id: 'nUo-fN5jMPs' },
-            rating: '★ 78% <small>(41)</small>',
-            tag: 'Vegano',
-            variants: ['Con hummus', 'Con salsa de ajo']
-          },
-          {
-            name: 'Hojas de parra', price: '$4.999',
-            desc: '6 unidades de hojas de parra rellenas, opción vegetariana.',
-            video: { type: 'ig', id: 'DcMTW6HNHhu' },
-            rating: '★ 70% <small>(10)</small>',
-            tag: 'Vegetariano',
-            variants: ['6 unidades']
-          },
-          {
-            name: 'Surtido Dulces Familiar', price: '$9.000',
-            desc: 'Caja surtida con nuestras exquisiteces árabes: baklawa, ceregle y más. Ideal para regalar o compartir en familia.',
-            img: 'assets/img/hero-local-1.jpeg', alt: 'Surtido de dulces árabes familiar',
-            rating: '★ 75% <small>(29)</small>',
-            variants: ['Ideal para regalo']
-          },
-          {
-            name: 'Surtido de Dulces Pequeño', price: '$5.000',
-            desc: 'Caja pequeña surtida con dulces árabes variados.',
-            img: 'assets/img/surtido-dulces.webp', alt: 'Surtido de dulces árabes pequeño',
-            rating: '★ 87% <small>(16)</small>',
-            variants: ['Para compartir']
-          },
-          {
-            name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500',
-            rating: ''
-          },
-          {
-            name: 'Hummus', price: '$4.999',
-            desc: 'Nuestro clásico hummus artesanal, suave, cremoso e irresistible. El plato favorito de la casa.',
-            video: { type: 'ig', id: 'DcMTW6HNHhu' },
-            rating: '★ 100% <small>(4)</small>',
-            variants: ['Con pan pita', 'Para acompañar']
-          },
-          {
-            name: 'Coca Cola Sabor Original 350 ml', price: '$1.500',
-            rating: '★ 100% <small>(4)</small>'
-          },
-          {
-            name: 'Ceregle', price: '$2.500',
-            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
-            rating: '★ 91% <small>(58)</small>'
-          },
-          {
-            name: 'PEPSI ZERO 350CC LATA', price: '$1.500',
-            rating: ''
-          }
-        ]
-      },
-      {
-        num: 'II', title: 'Shawarmas', note: 'Asados al carbón · Pan pita artesanal', img: 'assets/img/shawarma-pollo.webp',
-        items: [
-          {
-            name: 'Shawarma de kebab', price: '$8.999',
-            desc: 'Pan pita árabe relleno de cremoso hummus, lechuga fresca, tomate, cebolla morada, un toque de sumac y jugosa carne molida de cordero y vacuno asada a las brasas con especias originales del Sinaí.',
-            img: 'assets/img/kebab.webp', alt: 'Shawarma de kebab',
-            rating: '★ 86% <small>(100)</small>',
-            tag: 'A las brasas', tagHot: true,
-            variants: ['Extra salsa de ajo', 'Extra hummus', 'Picante']
-          },
-          {
-            name: 'Shawarma de pollo', price: '$8.999',
-            desc: 'Pan pita árabe con hummus cremoso, lechuga, tomate, cebolla morada, salsa de ajo y jugoso pollo marinado en especias del Sinaí.',
-            img: 'assets/img/shawarma-pollo.webp', alt: 'Shawarma de pollo',
-            rating: '★ 87% <small>(88)</small>',
-            variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
-          },
-          {
-            name: 'Shawarma Mix', price: '$12.000',
-            desc: 'Pan pita árabe, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
-            img: 'assets/img/shawarma-mixto.webp', alt: 'Shawarma mixto',
-            rating: '★ 100% <small>(12)</small>',
-            variants: ['Pollo', 'Carne', 'Kebab', 'Mixto', 'Tabulé incluido']
-          },
-          {
-            name: 'Shawarma de falafel', price: '$7.999',
-            desc: 'Nuestra opción vegetariana estrella: Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos con especias del Sinaí. Opción vegetariana.',
-            img: 'assets/img/shawarma-falafel.webp', alt: 'Shawarma de falafel',
-            rating: '★ 89% <small>(48)</small>',
-            tag: 'Vegetariano',
-            variants: ['Extra hummus', 'Extra salsa de ajo', 'Sin cebolla']
-          },
-          {
-            name: 'Shawarma de carne', price: '$11.000',
-            desc: 'Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y carne de vacuno condimentada con especias del Sinaí.',
-            rating: '★ 100% <small>(9)</small>',
-            variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
-          }
-        ]
-      },
-      {
-        num: 'III', title: 'Para Compartir', note: 'Para la mesa, al estilo árabe', img: 'assets/img/kebab-plato.webp',
-        items: [
-          {
-            name: 'Porción de falafel', price: '$4.999',
-            desc: 'Croquetas veganas de garbanzos y especias del Sinaí, ideales para acompañar con hummus.',
-            video: { type: 'yt', id: 'nUo-fN5jMPs' },
-            rating: '★ 78% <small>(41)</small>',
-            tag: 'Vegano',
-            variants: ['Con hummus', 'Con salsa de ajo']
-          },
-          {
-            name: 'Hojas de parra', price: '$4.999',
-            desc: '6 unidades de hojas de parra rellenas, opción vegetariana.',
-            video: { type: 'ig', id: 'DcMTW6HNHhu' },
-            rating: '★ 70% <small>(10)</small>',
-            tag: 'Vegetariano',
-            variants: ['6 unidades']
-          },
-          {
-            name: 'Hummus', price: '$4.999',
-            desc: 'Nuestro clásico hummus artesanal, suave, cremoso e irresistible. El plato favorito de la casa.',
-            video: { type: 'ig', id: 'DcMTW6HNHhu' },
-            rating: '★ 100% <small>(4)</small>',
-            variants: ['Con pan pita', 'Para acompañar']
-          }
-        ]
-      },
-      {
-        num: 'IV', title: 'Dulces Árabes', note: 'Pistachos · Agua de rosas · Almíbar de la casa', img: 'assets/img/banner.jpg',
-        items: [
-          {
-            name: 'Surtido Dulces Familiar', price: '$9.000',
-            desc: 'Caja surtida con nuestras exquisiteces árabes: baklawa, ceregle y más. Ideal para regalar o compartir en familia.',
-            img: 'assets/img/hero-local-1.jpeg', alt: 'Surtido de dulces árabes familiar',
-            rating: '★ 75% <small>(29)</small>',
-            variants: ['Ideal para regalo']
-          },
-          {
-            name: 'Surtido de Dulces Pequeño', price: '$5.000',
-            desc: 'Caja pequeña surtida con dulces árabes variados.',
-            img: 'assets/img/surtido-dulces.webp', alt: 'Surtido de dulces árabes pequeño',
-            rating: '★ 87% <small>(16)</small>',
-            variants: ['Para compartir']
-          },
-          {
-            name: 'Ceregle', price: '$2.500',
-            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
-            rating: '★ 91% <small>(58)</small>'
-          }
-        ]
-      },
-      {
-        num: 'V', title: 'Bebidas', note: 'Frías, calientes y con dulce',
-        items: [
-          {
-            name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500',
-            rating: ''
-          },
-          {
-            name: 'Coca Cola Sabor Original 350 ml', price: '$1.500',
-            rating: '★ 100% <small>(4)</small>'
-          },
-          {
-            name: 'Ceregle', price: '$2.500',
-            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
-            rating: '★ 91% <small>(58)</small>'
-          },
-          {
-            name: 'PEPSI ZERO 350CC LATA', price: '$1.500',
-            rating: ''
-          }
-        ]
-      },
-      {
-        num: 'VI', title: 'Producto Importado', note: 'Selección especial de productos importados', img: 'assets/img/ceregle.webp',
-        items: [
-          {
-            name: 'Ceregle', price: '$2.500',
-            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
-            rating: '★ 91% <small>(58)</small>'
-          }
-        ]
-      },
-      {
-        num: 'VII', title: 'Combos', note: 'Comparte como en el Medio Oriente', img: 'assets/img/combo-1.webp',
-        items: [
-          {
-            name: 'Combo 1 (Ana W Bas)', price: '$9.999',
-            desc: '1 Shawarma a elección + 1 bebida + 1 dulce árabe.',
-            img: 'assets/img/combo-1.webp', alt: 'Combo 1 Ana W Bas',
-            rating: '★ 71% <small>(7)</small>',
-            variants: ['1 shawarma', '1 bebida', '1 dulce']
-          },
-          {
-            name: 'Combo 2 (Ana W Enta)', price: '$18.999',
-            desc: '2 Shawarmas a elección + 2 bebidas + 2 dulces árabes.',
-            img: 'assets/img/combo-4.webp', alt: 'Combo 2 Ana W Enta',
-            rating: '★ 100% <small>(11)</small>',
-            tag: 'Favorito', tagHot: true,
-            variants: ['2 shawarmas', '2 bebidas', '2 dulces']
-          }
-        ]
-      }
-    ];
+        {
+          num: 'I', title: 'Artículos Destacados', note: 'Lo más pedido de la casa',
+          img: 'assets/img/prod-combo-2.jpeg',
+          items: [
+            {
+              name: 'Shawarma de pollo', price: '$8.999',
+              img: 'assets/img/prod-shawarma-pollo.jpeg', alt: 'Shawarma de pollo',
+              desc: 'Pan pita árabe con hummus cremoso, lechuga, tomate, cebolla morada, salsa de ajo y jugoso pollo marinado en especias del Sinaí.',
+              rating: '87% (88)', tag: '#1 Favorito', tagHot: true
+            },
+            {
+              name: 'Combo 2 (Ana W Enta)', price: '$18.999',
+              img: 'assets/img/prod-combo-2.jpeg', alt: 'Combo 2 Ana W Enta',
+              desc: '2 Shawarmas a elección (pollo, carne, falafel o kebab) + 2 bebidas en lata + 2 dulces árabes.',
+              rating: '100% (11)', tag: 'Favorito', tagHot: true,
+              variants: ['pollo', 'carne', 'falafel', 'kebab']
+            },
+            {
+              name: 'Shawarma Mix', price: '$12.000',
+              img: 'assets/img/prod-shawarma-mix.jpeg', alt: 'Shawarma Mix',
+              desc: 'Pan pita árabe, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
+              rating: '100% (12)'
+            },
+            {
+              name: 'Shawarma de carne', price: '$11.000',
+              img: 'assets/img/prod-shawarma-carne.jpeg', alt: 'Shawarma de carne',
+              desc: 'Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y carne de vacuno condimentada con especias del Sinaí.',
+              rating: '100% (9)'
+            },
+            {
+              name: 'Shawarma de kebab', price: '$8.999',
+              img: 'assets/img/prod-shawarma-kebab.jpeg', alt: 'Shawarma de kebab',
+              desc: 'Pan pita árabe relleno de cremoso hummus, lechuga fresca, tomate, cebolla morada, un toque de sumac y jugosa carne molida de cordero y vacuno asada a las brasas con especias originales del Sinaí.',
+              rating: '86% (100)'
+            },
+            {
+              name: 'Combo 1 (Ana W Bas)', price: '$9.999',
+              img: 'assets/img/prod-combo-1.jpeg', alt: 'Combo 1 Ana W Bas',
+              desc: '1 Shawarma a elección (pollo, carne, falafel o kebab) + 1 bebida en lata + 1 dulce árabe.',
+              rating: '71% (7)',
+              variants: ['pollo', 'carne', 'falafel', 'kebab']
+            },
+            {
+              name: 'Shawarma de falafel', price: '$7.999',
+              img: 'assets/img/prod-shawarma-falafel.jpeg', alt: 'Shawarma de falafel',
+              desc: 'Nuestra opción vegetariana estrella: pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos con especias del Sinaí.',
+              rating: '89% (48)', tag: 'Vegetariano'
+            }
+          ]
+        },
+        {
+          num: 'II', title: 'Shawarmas', note: 'Asados al carbón · Pan pita artesanal',
+          img: 'assets/img/prod-shawarma-pollo.jpeg',
+          items: [
+            {
+              name: 'Shawarma de kebab', price: '$8.999',
+              img: 'assets/img/prod-shawarma-kebab.jpeg', alt: 'Shawarma de kebab',
+              desc: 'Pan pita árabe relleno de cremoso hummus, lechuga fresca, tomate, cebolla morada, un toque de sumac y jugosa carne molida de cordero y vacuno asada a las brasas con especias originales del Sinaí.',
+              rating: '86% (100)'
+            },
+            {
+              name: 'Shawarma de pollo', price: '$8.999',
+              img: 'assets/img/prod-shawarma-pollo.jpeg', alt: 'Shawarma de pollo',
+              desc: 'Pan pita árabe con hummus cremoso, lechuga, tomate, cebolla morada, salsa de ajo y jugoso pollo marinado en especias del Sinaí.',
+              rating: '87% (88)', tag: '#1 Favorito', tagHot: true
+            },
+            {
+              name: 'Shawarma Mix', price: '$12.000',
+              img: 'assets/img/prod-shawarma-mix.jpeg', alt: 'Shawarma Mix',
+              desc: 'Pan pita árabe, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
+              rating: '100% (12)'
+            },
+            {
+              name: 'Shawarma de falafel', price: '$7.999',
+              img: 'assets/img/prod-shawarma-falafel.jpeg', alt: 'Shawarma de falafel',
+              desc: 'Nuestra opción vegetariana estrella: pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos con especias del Sinaí.',
+              rating: '89% (48)', tag: 'Vegetariano'
+            },
+            {
+              name: 'Shawarma de carne', price: '$11.000',
+              img: 'assets/img/prod-shawarma-carne.jpeg', alt: 'Shawarma de carne',
+              desc: 'Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y carne de vacuno condimentada con especias del Sinaí.',
+              rating: '100% (9)'
+            }
+          ]
+        },
+        {
+          num: 'III', title: 'Para Compartir', note: 'Para la mesa, al estilo árabe',
+          img: 'assets/img/prod-falafel.jpeg',
+          items: [
+            {
+              name: 'Hojas de parra', price: '$4.999',
+              img: 'assets/img/prod-hojas-parra.jpeg', alt: 'Hojas de parra',
+              desc: '6 unidades de hojas de parra rellenas, vegetariana.',
+              rating: '70% (10)', tag: 'Vegetariano'
+            },
+            {
+              name: 'Porción de falafel', price: '$4.999',
+              img: 'assets/img/prod-falafel.jpeg', alt: 'Porción de falafel',
+              desc: 'Croquetas veganas de garbanzos y especias del Sinaí, ideales para acompañar con hummus.',
+              rating: '78% (41)'
+            },
+            {
+              name: 'Empanada de champiñón', price: '$3.500',
+              img: 'assets/img/prod-empanada.jpeg', alt: 'Empanada de champiñón',
+              desc: 'Deliciosa empanada dorada al horno con un relleno cremoso de champiñones, suave salsa bechamel y abundante queso derretido.',
+              rating: '100% (9)'
+            },
+            {
+              name: 'Salsa de Ajo', price: '$500',
+              img: 'assets/img/prod-salsa-ajo.jpeg', alt: 'Salsa de Ajo',
+              desc: 'Cremosa salsa de ajo de la casa, ideal para acompañar tus shawarmas, falafel o empanadas.',
+              rating: '100% (12)'
+            },
+            {
+              name: 'Salsa de Hummus', price: '$500',
+              img: 'assets/img/prod-salsa-hummus.jpeg', alt: 'Salsa de Hummus',
+              desc: 'Porción extra de nuestra cremosa salsa de hummus artesanal, perfecta para untar y acompañar.'
+            },
+            {
+              name: 'Hummus', price: '$4.999',
+              img: 'assets/img/prod-hummus.jpeg', alt: 'Hummus artesanal',
+              desc: 'Nuestro clásico hummus artesanal de garbanzos, tahini y un toque de especias árabes. Suave, cremoso e irresistible para compartir.',
+              rating: '100% (4)'
+            }
+          ]
+        },
+        {
+          num: 'IV', title: 'Dulces Árabes', note: 'Pistachos · Agua de rosas · Almíbar de la casa',
+          img: 'assets/img/prod-surtido-familiar.jpeg',
+          items: [
+            {
+              name: 'Ceregle', price: '$2.500',
+              img: 'assets/img/prod-ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+              desc: 'Capas doradas y crujientes de masa filo rellenas de nueces tostadas, con un sutil baño de agua de rosas. Un clásico irresistible de Medio Oriente.',
+              rating: '91% (58)'
+            },
+            {
+              name: 'Surtido Dulces Familiar', price: '$9.000',
+              img: 'assets/img/prod-surtido-familiar.jpeg', alt: 'Surtido de dulces árabes familiar',
+              desc: 'Caja ideal para compartir con 10 dulces árabes surtidos de nueces y pistachos, bañados en aromática agua de rosas.',
+              rating: '75% (29)'
+            },
+            {
+              name: 'Dulce Turca', price: '$999',
+              img: 'assets/img/prod-dulce-turca.jpeg', alt: 'Dulce Turca',
+              desc: 'Auténtico manjar turco de textura suave y elástica. Elige entre nuestros sabores tradicionales con trozos de pistacho, nueces o aroma a rosas. Un dulce legendario para endulzar tu paladar.'
+            },
+            {
+              name: 'Maamoul', price: '$999',
+              video: { type: 'ig', id: 'DfayiPSRk3T' },
+              desc: 'Clásica galleta árabe artesanal de sémola, rellena de pistachos o nueces molidas. Suave al morder y perfecta para disfrutar en cualquier momento.'
+            },
+            {
+              name: 'Baklawa', price: '$999',
+              img: 'assets/img/prod-baklawa.jpeg', alt: 'Baklawa de pistacho',
+              desc: 'El rey de los dulces árabes: fina masa filo horneada, rellena de pistachos y bañada en aromática agua de rosas. Auténtico dulce de Medio Oriente.',
+              rating: '83% (36)'
+            },
+            {
+              name: 'Surtido de Dulces Pequeño', price: '$5.000',
+              img: 'assets/img/prod-surtido-pequeno.jpeg', alt: 'Surtido de dulces árabes pequeño',
+              desc: 'Caja con variedad de 5 dulces árabes artesanales con nueces y pistachos, delicadamente bañados en agua de rosas.',
+              rating: '87% (16)'
+            },
+            {
+              name: 'Basbousa Egipcia', price: '$2.000',
+              video: { type: 'ig', id: 'Dfa-GmutK1r' },
+              desc: 'Dulce tradicional egipcio de sémola suave con coco y mantequilla clarificada, bañada en almíbar aromático. Tierna, dorada y perfecta para acompañar el café.',
+              rating: '80% (5)'
+            },
+            {
+              name: 'Sawab Zenib', price: '$750',
+              video: { type: 'ig', id: 'DfayiPSRk3T' },
+              desc: 'Tiernas esferas de sémola dulce fritas, bañadas en agua de rosas y con rellenos únicos. ¡Exquisitos dulces del lejano oriente, pruébalos!',
+              rating: '83% (12)'
+            }
+          ]
+        },
+        {
+          num: 'V', title: 'Bebidas', note: 'Frías, calientes y con dulce',
+          items: [
+            { name: 'Bebida Pepsi 350 ml', price: '$1.500' },
+            { name: 'Pepsi Zero 350 ml', price: '$1.500' },
+            { name: 'Fanta Naranja 350 ml', price: '$1.500' },
+            {
+              name: 'Coca Cola Sabor Original 350 ml', price: '$1.500',
+              rating: '100% (4)'
+            },
+            { name: 'Monster Energy 310 ml', price: '$2.800' },
+            {
+              name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500',
+              tag: 'Popular'
+            },
+            {
+              name: 'Sprite 350 ml', price: '$1.500',
+              rating: '100% (4)'
+            },
+            { name: 'Score Blue', price: '$1.500' },
+            { name: 'Monster Mango Loc 473 ml', price: '$2.800' },
+            { name: 'Monster Jugo', price: '$2.800' }
+          ]
+        },
+        {
+          num: 'VI', title: 'Productos Importados', note: 'Selección especial del Medio Oriente',
+          items: [
+            {
+              name: 'Agua de Azzahar', price: '$5.999',
+              video: { type: 'ig', id: 'DcSXII5Nxsz' },
+              desc: 'Agua de azahar para hacer dulces y que también puedes usar como colonia.'
+            },
+            {
+              name: 'Tahina 500 gr', price: '$7.999',
+              video: { type: 'ig', id: 'DcSXII5Nxsz' },
+              desc: 'Crema de sésamo para hacer hummus, abas, baba ganoush y salsa de tahina.'
+            }
+          ]
+        },
+        {
+          num: 'VII', title: 'Combos', note: 'Comparte como en el Medio Oriente',
+          img: 'assets/img/prod-combo-1.jpeg',
+          items: [
+            {
+              name: 'Combo 2 (Ana W Enta)', price: '$18.999',
+              img: 'assets/img/prod-combo-2.jpeg', alt: 'Combo 2 Ana W Enta',
+              desc: '2 Shawarmas a elección (pollo, carne, falafel o kebab) + 2 bebidas en lata + 2 dulces árabes.',
+              rating: '100% (11)', tag: 'Favorito', tagHot: true,
+              variants: ['pollo', 'carne', 'falafel', 'kebab']
+            },
+            {
+              name: 'Combo 1 (Ana W Bas)', price: '$9.999',
+              img: 'assets/img/prod-combo-1.jpeg', alt: 'Combo 1 Ana W Bas',
+              desc: '1 Shawarma a elección (pollo, carne, falafel o kebab) + 1 bebida en lata + 1 dulce árabe.',
+              rating: '71% (7)',
+              variants: ['pollo', 'carne', 'falafel', 'kebab']
+            },
+            {
+              name: 'Combo 4 (Enta Alby)', price: '$33.999',
+              img: 'assets/img/prod-combo-4.jpeg', alt: 'Combo 4 Enta Alby',
+              desc: '3 Shawarmas Mix a elección (pollo, carne, falafel o kebab) + 3 bebidas o energéticas + 1 caja de dulces árabes.',
+              variants: ['pollo', 'carne', 'falafel', 'kebab']
+            },
+            {
+              name: 'Combo 3 (Sadeqy)', price: '$28.999',
+              img: 'assets/img/prod-combo-3.jpeg', alt: 'Combo 3 Sadeqy',
+              desc: '3 Shawarmas a elección (pollo, carne, falafel o kebab) + 3 bebidas en lata + 3 dulces árabes.',
+              variants: ['pollo', 'carne', 'falafel', 'kebab']
+            }
+          ]
+        }
+      ];
 
     /* ================= LA CARTA (render + lógica) ================= */
     const catGridEl = document.querySelector('[data-cat-grid]');
