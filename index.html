@@ -1327,13 +1327,14 @@
     }
 
     .product .thumb {
-      position: relative; width: 100%; height: auto; aspect-ratio: 16 / 10;
+      position: relative; width: 100%; height: auto; aspect-ratio: 4 / 3;
       overflow: hidden; flex-shrink: 0;
-      background: var(--paper-2);
+      background: var(--paper-2) var(--pattern) center / 90px;
       border-bottom: 1px solid var(--line-soft);
     }
     .product .thumb img {
-      width: 100%; height: 100%; object-fit: cover;
+      width: 100%; height: 100%; object-fit: contain;
+      padding: 12px; box-sizing: border-box;
       transition: transform 800ms var(--ease-out);
     }
     .product:hover .thumb img { transform: scale(1.06); }
@@ -2774,6 +2775,7 @@
             },
             {
               name: 'Maamoul', price: '$999',
+              img: 'assets/img/dulce-maamoul.jpeg', alt: 'Maamoul',
               video: { type: 'ig', id: 'DfayiPSRk3T' },
               desc: 'Clásica galleta árabe artesanal de sémola, rellena de pistachos o nueces molidas. Suave al morder y perfecta para disfrutar en cualquier momento.'
             },
@@ -2791,12 +2793,14 @@
             },
             {
               name: 'Basbousa Egipcia', price: '$2.000',
+              img: 'assets/img/dulce-basbousa.jpeg', alt: 'Basbousa Egipcia',
               video: { type: 'ig', id: 'Dfa-GmutK1r' },
               desc: 'Dulce tradicional egipcio de sémola suave con coco y mantequilla clarificada, bañada en almíbar aromático. Tierna, dorada y perfecta para acompañar el café.',
               rating: '80% (5)'
             },
             {
               name: 'Sawab Zenib', price: '$750',
+              img: 'assets/img/dulce-sawab.jpeg', alt: 'Sawab Zenib',
               video: { type: 'ig', id: 'DfayiPSRk3T' },
               desc: 'Tiernas esferas de sémola dulce fritas, bañadas en agua de rosas y con rellenos únicos. ¡Exquisitos dulces del lejano oriente, pruébalos!',
               rating: '83% (12)'
@@ -2807,25 +2811,59 @@
           num: 'VI', title: 'Bebidas', note: 'Frías, calientes y con dulce',
           img: 'assets/img/bebida-coca-cola.jpeg',
           items: [
-            { name: 'Bebida Pepsi 350 ml', price: '$1.500' },
-            { name: 'Pepsi Zero 350 ml', price: '$1.500' },
-            { name: 'Fanta Naranja 350 ml', price: '$1.500' },
+            {
+              name: 'Bebida Pepsi 350 ml', price: '$1.500',
+              img: 'assets/img/bebida-pepsi.jpeg', alt: 'Bebida Pepsi 350 ml',
+              desc: 'Refresco de cola en lata, frío y con burbujas.'
+            },
+            {
+              name: 'Pepsi Zero 350 ml', price: '$1.500',
+              img: 'assets/img/bebida-pepsi-zero.jpeg', alt: 'Pepsi Zero 350 ml',
+              desc: 'Refresco de cola sin azúcar en lata, todo el sabor con cero azúcar.'
+            },
+            {
+              name: 'Fanta Naranja 350 ml', price: '$1.500',
+              img: 'assets/img/bebida-fanta.jpeg', alt: 'Fanta Naranja 350 ml',
+              desc: 'Refresco de naranja en lata, dulce y burbujeante.'
+            },
             {
               name: 'Coca Cola Sabor Original 350 ml', price: '$1.500',
+              img: 'assets/img/bebida-coca-cola.jpeg', alt: 'Coca Cola Sabor Original 350 ml',
+              desc: 'El clásico refresco de cola en lata.',
               rating: '100% (4)'
             },
-            { name: 'Monster Energy 310 ml', price: '$2.800' },
+            {
+              name: 'Monster Energy 310 ml', price: '$2.800',
+              img: 'assets/img/bebida-monster.jpeg', alt: 'Monster Energy 310 ml',
+              desc: 'Bebida energética en lata, ideal para levantar el día.'
+            },
             {
               name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500',
+              img: 'assets/img/bebida-coca-zero.jpeg', alt: 'Coca Cola Sin Azúcar 350 ml',
+              desc: 'Refresco de cola sin azúcar en lata.',
               tag: 'Popular'
             },
             {
               name: 'Sprite 350 ml', price: '$1.500',
+              img: 'assets/img/bebida-sprite.jpeg', alt: 'Sprite 350 ml',
+              desc: 'Refresco de lima limón en lata, cítrico y refrescante.',
               rating: '100% (4)'
             },
-            { name: 'Score Blue', price: '$1.500' },
-            { name: 'Monster Mango Loc 473 ml', price: '$2.800' },
-            { name: 'Monster Jugo', price: '$2.800' }
+            {
+              name: 'Score Blue', price: '$1.500',
+              img: 'assets/img/bebida-score-blue.jpeg', alt: 'Score Blue',
+              desc: 'Bebida energética en lata, dulce y con gas.'
+            },
+            {
+              name: 'Monster Mango Loc 473 ml', price: '$2.800',
+              img: 'assets/img/bebida-monster-mango.jpeg', alt: 'Monster Mango Loc 473 ml',
+              desc: 'Bebida energética con jugo de mango en lata.'
+            },
+            {
+              name: 'Monster Jugo', price: '$2.800',
+              img: 'assets/img/bebida-monster-jugo.jpeg', alt: 'Monster Jugo',
+              desc: 'Bebida energética con jugo de frutas en lata.'
+            }
           ]
         },
         {
@@ -2834,11 +2872,13 @@
           items: [
             {
               name: 'Agua de Azzahar', price: '$5.999',
+              img: 'assets/img/prod-agua-azzahar.jpeg', alt: 'Agua de Azzahar',
               video: { type: 'ig', id: 'DcSXII5Nxsz' },
               desc: 'Agua de azahar para hacer dulces y que también puedes usar como colonia.'
             },
             {
               name: 'Tahina 500 gr', price: '$7.999',
+              img: 'assets/img/prod-tahina.jpeg', alt: 'Tahina 500 gr',
               video: { type: 'ig', id: 'DcSXII5Nxsz' },
               desc: 'Crema de sésamo para hacer hummus, abas, baba ganoush y salsa de tahina.'
             }
