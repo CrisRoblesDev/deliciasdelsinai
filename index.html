@@ -1561,27 +1561,16 @@
       #MEDIA QUERIES
     \*-----------------------------------*/
 
-    /* productos: tarjetas en dos columnas (escritorio) */
+    /* productos en escritorio: filas de carta elegantes (sin tarjetas alargadas) */
     @media (min-width: 981px) {
-      .products-panel {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px; align-content: start;
-      }
       .product {
-        display: block; padding: 0; overflow: hidden;
-        background: var(--card); border: 1px solid var(--line-soft);
-        border-radius: 16px;
+        grid-template-columns: 152px minmax(0, 1fr);
+        gap: 22px;
+        padding: 17px 14px;
       }
-      .carta-view.active .product:hover {
-        transform: translateY(-4px); box-shadow: var(--shadow-lift);
-        border-color: var(--gold-soft);
-      }
-      .product .thumb {
-        width: 100%; height: auto; aspect-ratio: 16 / 10;
-        border-radius: 0; border: none; border-bottom: 1px solid var(--line-soft);
-      }
-      .product .p-body { padding: 15px 18px 18px; }
-      .product .p-head { flex-wrap: wrap; }
+      .product .thumb { width: 152px; height: 152px; }
+      .product h4 { font-size: 2.35rem; }
+      .product .desc { font-size: 1.45rem; }
     }
 
     @media (max-width: 980px) {
@@ -1903,10 +1892,16 @@
     <section class="hero" id="home" aria-label="Inicio">
       <ul class="hero-slider" data-hero-slider>
         <li class="hero-slide active" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local.jpg" class="img-cover" alt="El local de Delicias del Sinaí iluminado al anochecer"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-1.jpg" class="img-cover" alt="Shawarma asándose sobre el carbón"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/platos.jpg" class="img-cover" alt="Platos árabes para compartir"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/local.jpg" class="img-cover" alt="Nuestro local en Vicuña Mackenna 1830"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/banner.jpg" class="img-cover" alt="Vitrina de dulces árabes hechos en casa"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local.jpg" class="img-cover" alt="Nuestra nueva terraza bajo las luces"></div>
         </li>
       </ul>
 
@@ -1948,13 +1943,17 @@
       </div>
 
       <div class="hero-caption" aria-hidden="true">
-        <span class="hc active" data-hero-caption><i>✦</i> Tradición del Sinaí en Ñuñoa</span>
-        <span class="hc" data-hero-caption><i>✦</i> Platos para compartir</span>
+        <span class="hc active" data-hero-caption><i>✦</i> Shawarma asado al carbón</span>
+        <span class="hc" data-hero-caption><i>✦</i> Nuestro local · Vicuña Mackenna 1830</span>
+        <span class="hc" data-hero-caption><i>✦</i> Dulces árabes hechos en casa</span>
+        <span class="hc" data-hero-caption><i>✦</i> Nueva terraza bajo las luces</span>
       </div>
 
       <div class="hero-dots" data-hero-dots>
         <button type="button" class="active" aria-label="Foto 1"></button>
         <button type="button" aria-label="Foto 2"></button>
+        <button type="button" aria-label="Foto 3"></button>
+        <button type="button" aria-label="Foto 4"></button>
       </div>
 
       <a class="hero-scroll" href="#historia" aria-label="Seguir leyendo">
@@ -1994,7 +1993,7 @@
         <div class="historia-grid">
           <div class="historia-photo" data-reveal="left">
             <div class="frame">
-              <img class="photo" src="assets/img/local.jpg" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
+              <img class="photo" src="assets/img/local-noche.jpg" alt="Nuestro local iluminado al anochecer: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
               <div class="badge">
                 <b>Nueva Terraza</b>
                 <span>Desde octubre 2026</span>
@@ -2708,7 +2707,7 @@
         ]
       },
       {
-        num: 'II', title: 'Para Compartir', note: 'Para la mesa, al estilo árabe', img: 'assets/img/platos.jpg',
+        num: 'II', title: 'Para Compartir', note: 'Para la mesa, al estilo árabe', img: 'assets/img/kebab-plato.webp',
         items: [
           {
             name: 'Porción de Falafel', price: '$4.999',
