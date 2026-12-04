@@ -1283,22 +1283,32 @@
     .products-list {
       flex: 1; min-height: 0;
       overflow-y: auto; overscroll-behavior: contain;
-      padding: 12px 28px 8px;
+      overscroll-behavior-x: contain;
+      padding: 22px clamp(14px, 3vw, 34px) 14px;
       scrollbar-width: none;
-      display: grid; grid-template-columns: 1fr; gap: 16px;
+      cursor: grab;
     }
     .products-list::-webkit-scrollbar { display: none; }
+    .products-list:active { cursor: grabbing; }
 
-    /* productos: tarjetas en dos columnas también en pantallas intermedias */
-    @media (min-width: 641px) {
-      .products-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .products-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .products-panel[hidden] { display: none; }
+    /* dos productos por fila, con todo su contenido visible */
+    @media (min-width: 721px) {
+      .products-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     }
 
     .product {
-      display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px;
-      padding: 16px 14px;
+      display: flex; flex-direction: column;
+      padding: 0; overflow: hidden;
       border: 1px solid var(--line-soft);
-      border-radius: 18px; cursor: pointer;
+      border-radius: 18px;
       background: var(--card);
       opacity: 0; transform: translateY(12px);
       transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out),
@@ -1317,19 +1327,16 @@
     }
 
     .product .thumb {
-      position: relative; width: 128px; height: 128px; flex-shrink: 0;
-      border-radius: 16px; overflow: hidden;
-      background: var(--card); border: 1px solid var(--line-soft);
-      transition: border-color 220ms ease, box-shadow 220ms ease;
-    }
-    .product:hover .thumb {
-      border-color: var(--gold-soft); box-shadow: var(--shadow-soft);
+      position: relative; width: 100%; height: auto; aspect-ratio: 16 / 10;
+      overflow: hidden; flex-shrink: 0;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--line-soft);
     }
     .product .thumb img {
       width: 100%; height: 100%; object-fit: cover;
       transition: transform 800ms var(--ease-out);
     }
-    .product:hover .thumb img { transform: scale(1.1); }
+    .product:hover .thumb img { transform: scale(1.06); }
     .product .thumb-ornament {
       display: grid; place-items: center;
       background: var(--paper-2) var(--pattern) center / 80px;
@@ -1386,11 +1393,6 @@
       font-size: 1.25rem; letter-spacing: .16em; text-transform: uppercase;
       color: var(--muted); background: var(--paper-2); border-color: var(--line);
     }
-    .product .p-go {
-      flex-shrink: 0; color: var(--gold-soft); font-size: 1.85rem;
-      transition: transform var(--t-fast), color var(--t-fast);
-    }
-    .product:hover .p-go { transform: translateX(4px); color: var(--gold-deep); }
     .product .desc {
       color: var(--ink-soft); font-size: 1.38rem; line-height: 1.62; margin-top: 5px;
     }
@@ -1418,6 +1420,46 @@
       font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
     }
     .product-link:hover { color: var(--terra); }
+
+    .product .p-body {
+      display: flex; flex-direction: column; flex: 1;
+      padding: 15px 18px 18px;
+    }
+    .product .p-head { flex-wrap: wrap; }
+    .product .p-head h4 { flex: 1 1 55%; min-width: 0; }
+    .product .p-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+      margin-top: 8px;
+    }
+    .product .p-meta .p-rating { margin-top: 0; }
+    .product .p-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      margin-top: auto; padding-top: 16px;
+    }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 20px; border-radius: 999px;
+      background: var(--espresso); color: var(--paper);
+      font-family: var(--font-dm); font-size: 1.15rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      border: 1px solid var(--espresso);
+      transition: background var(--t-fast), border-color var(--t-fast),
+                color var(--t-fast), transform var(--t-fast);
+    }
+    .btn-wa:hover {
+      background: var(--gold-deep); border-color: var(--gold-deep);
+      color: var(--paper); transform: translateY(-2px);
+    }
+    .btn-wa ion-icon { font-size: 1.8rem; }
+
+    .swipe-hint {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 8px 24px 6px;
+      color: var(--muted); font-size: 1.12rem;
+      letter-spacing: .12em; text-transform: uppercase; text-align: center;
+    }
+    .swipe-hint ion-icon { font-size: 1.7rem; color: var(--gold-soft); flex-shrink: 0; }
+    .swipe-hint span { line-height: 1.5; }
 
     /* nav de secciones */
     .products-nav {
@@ -1450,84 +1492,14 @@
       #DETALLE DE PRODUCTO — como una página
     \*-----------------------------------*/
 
-    .detail-view { min-height: 0; }
 
-    .detail-scroll {
-      flex: 1; min-height: 0;
-      overflow-y: auto; overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch; touch-action: pan-y;
-      padding: 18px 22px 10px;
-    }
 
-    .detail-grid {
-      display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-      gap: clamp(18px, 3vw, 34px); align-items: start;
-      max-width: 960px; margin-inline: auto;
-    }
 
-    .detail-media {
-      position: relative; overflow: hidden;
-      border-radius: 16px; border: 1px solid var(--line-soft);
-      background: var(--card); aspect-ratio: 4 / 3.4;
-      box-shadow: var(--shadow-soft);
-    }
-    .detail-media > img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 1s var(--ease-out);
-    }
-    .detail-media:hover > img { transform: scale(1.05); }
-    .detail-media .detail-orn {
-      position: absolute; inset: 0;
-      display: grid; place-items: center;
-      background: var(--paper-2) var(--pattern) center / 130px;
-      color: var(--gold-soft);
-    }
-    .detail-media .detail-orn svg { width: 92px; height: 92px; }
-    .detail-media .thumb-video {
-      opacity: 1;
-      background: linear-gradient(to top, rgba(47, 35, 24, .4), transparent 46%);
-    }
-    .detail-media .thumb-video > span { width: 58px; height: 58px; }
-    .detail-media .thumb-video > span ion-icon { font-size: 2.4rem; }
-    .detail-media .thumb-video .vb { font-size: 1.05rem; bottom: 10px; }
 
-    .detail-crumb {
-      display: flex; align-items: baseline; gap: 12px;
-      color: var(--gold-deep); font-size: 1.12rem; font-weight: 700;
-      letter-spacing: .3em; text-transform: uppercase;
-    }
-    .detail-crumb .pos { margin-left: auto; color: var(--muted); letter-spacing: .14em; font-weight: 400; }
 
-    .detail-name {
-      font-family: var(--font-forum); color: var(--espresso); font-weight: 400;
-      font-size: clamp(2.4rem, 1.8rem + 1.5vw, 3.4rem); line-height: 1.08;
-      margin-top: 6px;
-    }
 
-    .detail-price-row {
-      display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px;
-      margin-top: 6px;
-    }
-    .detail-price {
-      font-family: var(--font-forum); color: var(--gold-deep);
-      font-size: clamp(2.4rem, 1.8rem + 1.2vw, 3.2rem); line-height: 1;
-    }
-    .detail-price.consult {
-      font-family: var(--font-dm); font-size: 1.55rem;
-      letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
-    }
 
-    .detail-desc {
-      color: var(--ink-soft); font-size: 1.56rem; line-height: 1.8;
-      margin-top: 16px; max-width: 54ch;
-    }
 
-    .detail-vlabel {
-      margin-top: 22px; color: var(--espresso);
-      font-size: 1.14rem; font-weight: 700;
-      letter-spacing: .26em; text-transform: uppercase;
-    }
-    .detail-variants { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
     .v-chip {
       cursor: pointer; min-height: 42px;
       padding: 9px 18px; font-size: 1.12rem;
@@ -1537,20 +1509,8 @@
       border-color: var(--gold-deep);
     }
 
-    .detail-tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 
-    .detail-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 26px; }
-    .detail-actions .btn { letter-spacing: 1.4px; }
-    .detail-actions ion-icon { font-size: 1.95rem; }
 
-    .detail-nav {
-      display: flex; align-items: center; gap: 10px;
-      padding: 11px 30px 15px;
-      border-top: 1px solid var(--line-soft);
-      background: var(--card);
-    }
-    .detail-nav .nav-group { display: flex; align-items: center; gap: 10px; }
-    .detail-nav .spacer { margin-left: auto; }
 
     /*-----------------------------------*\
       #LIGHTBOX
@@ -1592,38 +1552,6 @@
       #MEDIA QUERIES
     \*-----------------------------------*/
 
-    /* productos en escritorio: tarjetas proporcionadas en varias columnas */
-    @media (min-width: 981px) {
-      .products-panel {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-        gap: 22px; align-content: start;
-      }
-      .product {
-        display: block; padding: 0; overflow: hidden;
-        background: var(--card); border: 1px solid var(--line-soft);
-        border-radius: 18px;
-      }
-      .carta-view.active .product:hover {
-        transform: translateY(-4px); box-shadow: var(--shadow-lift);
-        border-color: var(--gold-soft);
-      }
-      .product .thumb {
-        width: 100%; height: auto; aspect-ratio: 1 / 1;
-        border-radius: 0; border: none; border-bottom: 1px solid var(--line-soft);
-      }
-      .product .p-body { padding: 15px 18px 18px; }
-      .product .p-head { flex-wrap: wrap; row-gap: 4px; }
-      .product .p-head h4 { flex: 1 1 100%; order: 4; font-size: 2.25rem; }
-      .product .p-head .p-num { order: 1; }
-      .product .p-head .price { order: 2; margin-left: auto; }
-      .product .p-head .p-go { order: 3; }
-      .product .desc {
-        font-size: 1.42rem;
-        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-    }
 
     @media (max-width: 980px) {
       .combi-insta { grid-template-columns: 1fr; }
@@ -1714,27 +1642,6 @@
       }
 
       /* detalle producto móvil */
-      .detail-scroll { padding: 16px 14px 8px; }
-      .detail-grid { grid-template-columns: 1fr; gap: 18px; }
-      .detail-media { aspect-ratio: 16 / 10.5; }
-      .detail-media .thumb-video > span { width: 48px; height: 48px; }
-      .detail-name { font-size: 2.55rem; }
-      .detail-price { font-size: 2.8rem; }
-      .detail-desc { font-size: 1.45rem; margin-top: 12px; }
-      .detail-vlabel { margin-top: 17px; }
-      .detail-actions { margin-top: 20px; }
-      .detail-actions .btn { flex: 1 1 100%; }
-      .detail-nav {
-        padding: 8px 10px 10px; gap: 6px;
-        justify-content: space-between; align-items: center;
-        flex-wrap: nowrap;
-      }
-      .detail-nav .t { display: none; }
-      .detail-nav .nav-btn { padding: 9px 12px; min-height: 40px; }
-      .detail-nav .nav-group {
-        display: flex; align-items: center; gap: 6px;
-      }
-      .detail-nav .nav-group.spacer { margin-left: 0; }
 
       /* carta móvil */
       .carta-frame {
@@ -1757,9 +1664,9 @@
       .products-head { padding: 14px 16px 2px; }
       .products-head .cat-note { display: none; }
       .products-head .cat-count { width: 52px; height: 52px; font-size: 2.15rem; }
-      .products-list { padding: 10px 12px 8px; }
-      .product { grid-template-columns: 96px minmax(0, 1fr); gap: 13px; padding: 11px 8px; }
-      .product .thumb { width: 96px; height: 96px; }
+      .products-list { padding: 12px 12px 10px; }
+      .product .p-body { padding: 13px 14px 15px; }
+      .btn-wa { padding: 8px 15px; font-size: 1.05rem; }
       .thumb-video { opacity: 1; background: transparent; place-items: end; justify-items: end; padding: 5px; }
       .thumb-video span { width: 30px; height: 30px; }
       .thumb-video .vb { display: none; }
@@ -2343,12 +2250,18 @@
         <!-- VISTA PRODUCTOS -->
         <div class="carta-view products-view" data-view="products">
           <div class="products-head">
-            <p class="cat-count"><span data-cat-num>I</span><small> / VI</small></p>
+            <p class="cat-count"><span data-cat-num>I</span><small> / VIII</small></p>
             <h3 data-cat-title>Shawarmas</h3>
             <p class="cat-note" data-cat-note></p>
           </div>
 
           <div class="products-list" data-products-list></div>
+
+          <p class="swipe-hint">
+            <ion-icon name="swap-horizontal" aria-hidden="true"></ion-icon>
+            <span>Desliza o usa las flechas para avanzar a la siguiente categoría</span>
+            <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+          </p>
 
           <div class="products-nav">
             <div class="nav-group">
@@ -2360,26 +2273,6 @@
             <div class="nav-group">
               <button class="nav-btn" data-cat-next type="button">
                 <span class="t" data-next-label>Siguiente</span><ion-icon name="chevron-forward"></ion-icon>
-              </button>
-              <a class="nav-btn" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" style="background: var(--espresso); color: var(--paper); border-color: var(--espresso);">
-                <ion-icon name="logo-whatsapp"></ion-icon><span class="t">WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        </div>
-        <!-- VISTA DETALLE DE PRODUCTO -->
-        <div class="carta-view detail-view" data-view="detail">
-          <div class="detail-scroll" data-detail-body></div>
-          <div class="detail-nav">
-            <button class="nav-btn" data-detail-back type="button">
-              <ion-icon name="arrow-back"></ion-icon><span class="t" data-detail-back-label>Volver</span>
-            </button>
-            <div class="nav-group spacer">
-              <button class="nav-btn" data-item-prev type="button">
-                <ion-icon name="chevron-back"></ion-icon><span class="t">Anterior</span>
-              </button>
-              <button class="nav-btn" data-item-next type="button">
-                <span class="t">Siguiente</span><ion-icon name="chevron-forward"></ion-icon>
               </button>
               <a class="nav-btn" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" style="background: var(--espresso); color: var(--paper); border-color: var(--espresso);">
                 <ion-icon name="logo-whatsapp"></ion-icon><span class="t">WhatsApp</span>
@@ -2834,6 +2727,18 @@
               rating: '100% (9)'
             },
             {
+              name: 'Hummus', price: '$4.999',
+              img: 'assets/img/prod-hummus.jpeg', alt: 'Hummus artesanal',
+              desc: 'Nuestro clásico hummus artesanal de garbanzos, tahini y un toque de especias árabes. Suave, cremoso e irresistible para compartir.',
+              rating: '100% (4)'
+            }
+          ]
+        },
+        {
+          num: 'IV', title: 'Salsas', note: 'Pequeños complementos para acompañar',
+          img: 'assets/img/prod-salsa-ajo.jpeg',
+          items: [
+            {
               name: 'Salsa de Ajo', price: '$500',
               img: 'assets/img/prod-salsa-ajo.jpeg', alt: 'Salsa de Ajo',
               desc: 'Cremosa salsa de ajo de la casa, ideal para acompañar tus shawarmas, falafel o empanadas.',
@@ -2843,17 +2748,11 @@
               name: 'Salsa de Hummus', price: '$500',
               img: 'assets/img/prod-salsa-hummus.jpeg', alt: 'Salsa de Hummus',
               desc: 'Porción extra de nuestra cremosa salsa de hummus artesanal, perfecta para untar y acompañar.'
-            },
-            {
-              name: 'Hummus', price: '$4.999',
-              img: 'assets/img/prod-hummus.jpeg', alt: 'Hummus artesanal',
-              desc: 'Nuestro clásico hummus artesanal de garbanzos, tahini y un toque de especias árabes. Suave, cremoso e irresistible para compartir.',
-              rating: '100% (4)'
             }
           ]
         },
         {
-          num: 'IV', title: 'Dulces Árabes', note: 'Pistachos · Agua de rosas · Almíbar de la casa',
+          num: 'V', title: 'Dulces Árabes', note: 'Pistachos · Agua de rosas · Almíbar de la casa',
           img: 'assets/img/prod-surtido-familiar.jpeg',
           items: [
             {
@@ -2905,7 +2804,8 @@
           ]
         },
         {
-          num: 'V', title: 'Bebidas', note: 'Frías, calientes y con dulce',
+          num: 'VI', title: 'Bebidas', note: 'Frías, calientes y con dulce',
+          img: 'assets/img/bebida-coca-cola.jpeg',
           items: [
             { name: 'Bebida Pepsi 350 ml', price: '$1.500' },
             { name: 'Pepsi Zero 350 ml', price: '$1.500' },
@@ -2929,7 +2829,8 @@
           ]
         },
         {
-          num: 'VI', title: 'Productos Importados', note: 'Selección especial del Medio Oriente',
+          num: 'VII', title: 'Productos Importados', note: 'Selección especial del Medio Oriente',
+          img: 'assets/img/prod-tahina.jpeg',
           items: [
             {
               name: 'Agua de Azzahar', price: '$5.999',
@@ -2944,7 +2845,7 @@
           ]
         },
         {
-          num: 'VII', title: 'Combos', note: 'Comparte como en el Medio Oriente',
+          num: 'VIII', title: 'Combos', note: 'Comparte como en el Medio Oriente',
           img: 'assets/img/prod-combo-1.jpeg',
           items: [
             {
@@ -2987,12 +2888,6 @@
     const backLabel = backBtn.querySelector('.t');
     const viewIndex = document.querySelector('[data-view="index"]');
     const viewProducts = document.querySelector('[data-view="products"]');
-    const viewDetail = document.querySelector('[data-view="detail"]');
-    const detailBody = document.querySelector('[data-detail-body]');
-    const detailBackBtn = document.querySelector('[data-detail-back]');
-    const detailBackLabel = document.querySelector('[data-detail-back-label]');
-    const itemPrevBtn = document.querySelector('[data-item-prev]');
-    const itemNextBtn = document.querySelector('[data-item-next]');
     const dotsEl = document.querySelector('[data-carta-dots]');
     const prevCatBtn = document.querySelector('[data-cat-prev]');
     const nextCatBtn = document.querySelector('[data-cat-next]');
@@ -3001,7 +2896,6 @@
 
     let currentCat = 0;
     let lastCat = 0;
-    let currentItem = 0;
     let lastFocused = null;
 
     const ornamentSVG = `
@@ -3011,37 +2905,49 @@
         <circle cx="24" cy="24" r="3" fill="currentColor"/>
       </svg>`;
 
-    const productHTML = (it, j) => {
-      const thumb = it.img
-        ? `<div class="thumb">
-             <img src="${it.img}" alt="${it.alt || it.name}" loading="lazy">
-             ${it.video ? `
-               <button class="thumb-video" type="button" data-vtype="${it.video.type}" data-vid="${it.video.id}" aria-label="Ver video: ${it.name}">
-                 <span><ion-icon name="play"></ion-icon></span>
-                 <span class="vb"><ion-icon name="videocam-outline"></ion-icon> Video</span>
-               </button>` : ''}
-           </div>`
-        : `<div class="thumb thumb-ornament">${ornamentSVG}</div>`;
-      const priceClass = it.price === 'Consultar' ? ' price consult' : ' price';
-      const tag = it.tag ? `<span class="chip${it.tagHot ? ' tag-hot' : ' tag'}">${it.tag}</span>` : '';
+    const waTextFor = (it, selected) => {
+      let text = `Hola Delicias del Sinai, quisiera consultar sobre: ${it.name}`;
+      if (selected && selected.length) text += ` (${selected.join(', ')})`;
+      return 'https://wa.me/56965629891?text=' + encodeURIComponent(text);
+    };
 
+    const productHTML = (it, j) => {
+      const videoBtn = it.video ? `
+        <button class="thumb-video" type="button" data-vtype="${it.video.type}" data-vid="${it.video.id}" aria-label="Ver video: ${it.name}">
+          <span><ion-icon name="play"></ion-icon></span>
+          <span class="vb"><ion-icon name="videocam-outline"></ion-icon> Ver video</span>
+        </button>` : '';
+      const thumb = it.img
+        ? `<div class="thumb"><img src="${it.img}" alt="${it.alt || it.name}" loading="lazy">${videoBtn}</div>`
+        : `<div class="thumb thumb-ornament">${ornamentSVG}${videoBtn}</div>`;
+      const tag = it.tag ? `<span class="chip${it.tagHot ? ' tag-hot' : ' tag'}">${it.tag}</span>` : '';
+      const chips = (it.variants || [])
+        .map((v) => `<button type="button" class="chip v-chip" data-v="${v}">${v}</button>`).join('');
       return `
-        <li class="product" style="--i:${j}" data-item="${j}" tabindex="0" role="button" aria-label="Ver ${it.name}">
+        <li class="product" data-item="${j}" style="--i:${j}">
           ${thumb}
           <div class="p-body">
             <div class="p-head">
               <span class="p-num" aria-hidden="true">${String(j + 1).padStart(2, '0')}</span>
               <h4>${it.name}</h4>
-              <span class="${priceClass.trim()}">${it.price}</span>
-              <span class="p-go" aria-hidden="true"><ion-icon name="chevron-forward"></ion-icon></span>
+              <span class="${it.price === 'Consultar' ? 'price consult' : 'price'}">${it.price}</span>
             </div>
             ${it.desc ? `<p class="desc">${it.desc}</p>` : ''}
-            ${it.rating ? `<span class="p-rating">${it.rating}</span>` : ''}
-            ${tag ? `<div class="variants">${tag}</div>` : ''}
-            ${it.video && it.video.type === 'ig' && !it.img ? `
+            ${it.rating || tag ? `
+            <div class="p-meta">
+              ${it.rating ? `<span class="p-rating">${it.rating}</span>` : ''}
+              ${tag}
+            </div>` : ''}
+            ${chips ? `<div class="variants">${chips}</div>` : ''}
+            <div class="p-actions">
+              <a class="btn-wa" data-wa href="${waTextFor(it, [])}" target="_blank" rel="noopener" aria-label="Pedir ${it.name} por WhatsApp">
+                <ion-icon name="logo-whatsapp"></ion-icon> Pedir por WhatsApp
+              </a>
+              ${it.video && it.video.type === 'ig' && !it.img ? `
               <a class="product-link" href="https://www.instagram.com/p/${it.video.id}" target="_blank" rel="noopener">
                 Ver foto en Instagram <ion-icon name="open-outline"></ion-icon>
               </a>` : ''}
+            </div>
           </div>
         </li>`;
     };
@@ -3088,9 +2994,8 @@
     const showView = (name) => {
       viewIndex.classList.toggle('active', name === 'index');
       viewProducts.classList.toggle('active', name === 'products');
-      viewDetail.classList.toggle('active', name === 'detail');
-      backBtn.classList.toggle('show', name !== 'index');
-      backLabel.textContent = name === 'detail' ? MENU[currentCat].title : 'Índice';
+      backBtn.classList.toggle('show', name === 'products');
+      backLabel.textContent = 'Índice';
     };
 
     const setCategory = (index) => {
@@ -3142,7 +3047,6 @@
     });
 
     backBtn.addEventListener('click', () => {
-      if (viewDetail.classList.contains('active')) { showView('products'); return; }
       showView('index');
       viewIndex.classList.remove('turning', 'turning-back');
       void viewIndex.offsetHeight;
@@ -3157,92 +3061,39 @@
     prevCatBtn.addEventListener('click', () => setCategory(currentCat - 1));
     nextCatBtn.addEventListener('click', () => setCategory(currentCat + 1));
 
-    /* fila → página del producto | video → lightbox */
+    /* deslizar (swipe) para cambiar de categoría */
+    (function swipeCats() {
+      let x0 = null, dragging = false;
+      const start = (x) => { x0 = x; dragging = true; };
+      const end = (x) => {
+        if (!dragging || x0 === null) return;
+        const dx = x - x0;
+        dragging = false; x0 = null;
+        if (Math.abs(dx) >= 56) setCategory(currentCat + (dx < 0 ? 1 : -1));
+      };
+      productsListEl.addEventListener('touchstart', (e) => start(e.touches[0].clientX), { passive: true });
+      productsListEl.addEventListener('touchend', (e) => end(e.changedTouches[0].clientX), { passive: true });
+      productsListEl.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button, a')) return;
+        start(e.clientX);
+      });
+      window.addEventListener('mouseup', (e) => { if (dragging) end(e.clientX); });
+    })();
+
+    /* chips de variantes → mensaje de WhatsApp | video → lightbox */
     productsListEl.addEventListener('click', (e) => {
-      const vid = e.target.closest('[data-vid]');
-      if (vid) { openLightbox(vid.dataset.vtype, vid.dataset.vid); return; }
-      const li = e.target.closest('.product');
-      if (li) openDetail(Number(li.closest('[data-panel]').dataset.panel), Number(li.dataset.item));
-    });
-
-    productsListEl.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const li = e.target.closest('.product');
-      if (li) {
-        e.preventDefault();
-        openDetail(Number(li.closest('[data-panel]').dataset.panel), Number(li.dataset.item));
-      }
-    });
-
-    /* ================= DETALLE DE PRODUCTO (página completa) ================= */
-    const waTextFor = (it, selected) => {
-      let text = `Hola Delicias del Sinai, quisiera consultar sobre: ${it.name}`;
-      if (selected && selected.length) text += ` (${selected.join(', ')})`;
-      return 'https://wa.me/56965629891?text=' + encodeURIComponent(text);
-    };
-
-    const detailHTML = (cat, it, j, total) => {
-      const media = it.img
-        ? `<img src="${it.img}" alt="${it.alt || it.name}">`
-        : `<div class="detail-orn">${ornamentSVG}</div>`;
-      const videoBtn = it.video ? `
-        <button class="thumb-video" type="button" data-vtype="${it.video.type}" data-vid="${it.video.id}" aria-label="Ver video: ${it.name}">
-          <span><ion-icon name="play"></ion-icon></span>
-          <span class="vb"><ion-icon name="videocam-outline"></ion-icon> Ver video</span>
-        </button>` : '';
-      const chips = (it.variants || [])
-        .map((v) => `<button type="button" class="chip v-chip" data-v="${v}">${v}</button>`).join('');
-      return `
-        <div class="detail-grid">
-          <div class="detail-media">
-            ${media}
-            ${videoBtn}
-          </div>
-          <div class="detail-info">
-            <p class="detail-crumb">${cat.title} · ${cat.num}<span class="pos">${j + 1} de ${total}</span></p>
-            <h3 class="detail-name">${it.name}</h3>
-            <div class="detail-price-row">
-              <p class="detail-price${it.price === 'Consultar' ? ' consult' : ''}">${it.price}</p>
-              ${it.rating ? `<span class="p-rating">${it.rating}</span>` : ''}
-            </div>
-            ${it.tag ? `<div class="detail-tag-row"><span class="chip${it.tagHot ? ' tag-hot' : ' tag'}">${it.tag}</span></div>` : ''}
-            ${it.desc ? `<p class="detail-desc">${it.desc}</p>` : ''}
-            ${chips ? `<div class="detail-variants" style="margin-top: 18px;">${chips}</div>` : ''}
-            <div class="detail-actions">
-              <a class="btn btn-gold" data-wa-link href="${waTextFor(it, [])}" target="_blank" rel="noopener">
-                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
-              </a>
-              ${it.video ? `<button class="btn btn-ghost" type="button" data-vtype="${it.video.type}" data-vid="${it.video.id}"><ion-icon name="play-circle-outline"></ion-icon> Ver video</button>` : ''}
-            </div>
-          </div>
-        </div>`;
-    };
-
-    const openDetail = (catIdx, itemIdx) => {
-      currentCat = ((catIdx % MENU.length) + MENU.length) % MENU.length;
-      const cat = MENU[currentCat];
-      currentItem = ((itemIdx % cat.items.length) + cat.items.length) % cat.items.length;
-      detailBody.innerHTML = detailHTML(cat, cat.items[currentItem], currentItem, cat.items.length);
-      detailBackLabel.textContent = cat.title;
-      showView('detail');
-      detailBody.scrollTop = 0;
-    };
-
-    detailBody.addEventListener('click', (e) => {
       const vid = e.target.closest('[data-vid]');
       if (vid) { openLightbox(vid.dataset.vtype, vid.dataset.vid); return; }
       const chip = e.target.closest('.v-chip');
       if (chip) {
+        const li = chip.closest('.product');
         chip.classList.toggle('on');
-        const selected = [...detailBody.querySelectorAll('.v-chip.on')].map((c) => c.dataset.v);
-        const link = detailBody.querySelector('[data-wa-link]');
-        if (link) link.href = waTextFor(MENU[currentCat].items[currentItem], selected);
+        const selected = [...li.querySelectorAll('.v-chip.on')].map((c) => c.dataset.v);
+        const link = li.querySelector('[data-wa]');
+        const item = MENU[Number(li.closest('[data-panel]').dataset.panel)].items[Number(li.dataset.item)];
+        if (link) link.href = waTextFor(item, selected);
       }
     });
-
-    detailBackBtn.addEventListener('click', () => showView('products'));
-    itemPrevBtn.addEventListener('click', () => openDetail(currentCat, currentItem - 1));
-    itemNextBtn.addEventListener('click', () => openDetail(currentCat, currentItem + 1));
 
     /* abrir / cerrar carta */
     const cartaOpeners = document.querySelectorAll('[data-carta-open]');
@@ -3278,12 +3129,6 @@
         return;
       }
       if (!carta.classList.contains('active')) return;
-      if (viewDetail.classList.contains('active')) {
-        if (e.key === 'Escape') showView('products');
-        if (e.key === 'ArrowRight') openDetail(currentCat, currentItem + 1);
-        if (e.key === 'ArrowLeft') openDetail(currentCat, currentItem - 1);
-        return;
-      }
       if (e.key === 'Escape') {
         if (viewProducts.classList.contains('active')) showView('index');
         else closeCarta();
