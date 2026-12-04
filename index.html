@@ -531,6 +531,30 @@
     }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+
+    .hero-order { margin-top: 26px; display: flex; flex-direction: column; gap: 13px; align-items: center; }
+    .ho-phrase {
+      color: var(--paper); font-size: 1.42rem; letter-spacing: .04em;
+    }
+    .ho-phrase .gold { color: var(--gold-soft); }
+    .ho-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .order-btn {
+      display: inline-flex; align-items: center; gap: 11px;
+      padding: 11px 20px; border-radius: 999px;
+      background: rgba(255, 253, 247, .94);
+      border: 1px solid var(--gold-soft);
+      color: var(--espresso); font-family: var(--font-dm);
+      font-size: 1.32rem; font-weight: 700; letter-spacing: .03em;
+      transition: transform 220ms var(--ease-out), box-shadow 220ms ease, background 220ms ease;
+    }
+    .order-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 34px rgba(15, 10, 5, .38);
+      background: var(--card);
+    }
+    .order-btn img { height: 24px; width: auto; display: block; }
+    .order-btn img[src*="rappi"] { height: 19px; }
+    .order-btn ion-icon { font-size: 1.65rem; color: var(--gold-deep); }
     .hero .btn {
       background: var(--card); color: var(--espresso); border-color: var(--card);
     }
@@ -1631,6 +1655,12 @@
         min-height: 46px; white-space: nowrap;
       }
       .hero-actions .btn ion-icon { font-size: 1.7rem; }
+      .hero-order { margin-top: 16px; gap: 9px; }
+      .ho-phrase { font-size: 1.18rem; }
+      .ho-btns { gap: 9px; }
+      .order-btn { padding: 9px 15px; font-size: 1.12rem; gap: 8px; }
+      .order-btn img { height: 20px; }
+      .order-btn img[src*="rappi"] { height: 16px; }
       .hero-proof { font-size: 1.1rem; gap: 8px; margin-top: 14px; }
       .hero-tags { gap: 6px; margin-top: 14px; }
       .hero-tags span { font-size: .95rem; padding: 4px 11px; letter-spacing: .14em; }
@@ -1858,13 +1888,19 @@
           <div class="sb" data-hero-parallax="10"><img src="assets/img/local.jpg" class="img-cover" alt="Fachada de Delicias del Sinaí en Vicuña Mackenna 1830"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/terraza-luces.jpeg" class="img-cover" alt="La nueva terraza con las luces encendidas al atardecer"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/terraza-fachada.jpeg" class="img-cover" alt="Fachada de Delicias del Sinaí con la nueva terraza"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/terraza-techada.jpeg" class="img-cover" alt="Interior de la nueva terraza techada"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
           <div class="sb" data-hero-parallax="10"><img src="assets/img/banner.jpg" class="img-cover" alt="Vitrina de dulces árabes hechos en casa"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
           <div class="sb" data-hero-parallax="10"><img src="assets/img/local-noche.jpg" class="img-cover" alt="El local iluminado al anochecer"></div>
-        </li>
-        <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local.jpg" class="img-cover" alt="La nueva terraza con las luces encendidas"></div>
         </li>
       </ul>
 
@@ -1889,6 +1925,22 @@
           </a>
         </div>
 
+        <div class="hero-order" data-reveal="fade" style="--d: 240ms">
+          <p class="ho-phrase">¿Se te antojó? <span class="gold">Pídelo a domicilio</span> en tus apps favoritas</p>
+          <div class="ho-btns">
+            <a class="order-btn" href="https://www.ubereats.com/cl/store/delicias-del-sinai/p9Hj8nQtTgG06me08yfzcA" target="_blank" rel="noopener" aria-label="Pedir en Uber Eats">
+              <img src="assets/img/logo-ubereats.png" alt="Uber Eats">
+              <span>Pedir en Uber Eats</span>
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </a>
+            <a class="order-btn" href="https://www.rappi.cl/restaurantes/delivery/19847-delicias-del-sinai" target="_blank" rel="noopener" aria-label="Pedir en Rappi">
+              <img src="assets/img/logo-rappi.png" alt="Rappi">
+              <span>Pedir en Rappi</span>
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </a>
+          </div>
+        </div>
+
         <div class="hero-proof">
           <span class="stars">★★★★☆</span>
           <span>4.4 · 320+ reseñas en Uber Eats</span>
@@ -1909,9 +1961,11 @@
       <div class="hero-caption" aria-hidden="true">
         <span class="hc active" data-hero-caption><i>✦</i> Dulces árabes surtidos · Nueces y pistachos</span>
         <span class="hc" data-hero-caption><i>✦</i> Nuestro local · Vicuña Mackenna 1830</span>
+        <span class="hc" data-hero-caption><i>✦</i> Nueva terraza bajo las luces</span>
+        <span class="hc" data-hero-caption><i>✦</i> Fachada del local</span>
+        <span class="hc" data-hero-caption><i>✦</i> La nueva terraza techada</span>
         <span class="hc" data-hero-caption><i>✦</i> Dulces árabes hechos en casa</span>
         <span class="hc" data-hero-caption><i>✦</i> El local al anochecer</span>
-        <span class="hc" data-hero-caption><i>✦</i> Nueva terraza bajo las luces</span>
       </div>
 
       <div class="hero-dots" data-hero-dots>
@@ -1920,6 +1974,8 @@
         <button type="button" aria-label="Foto 3"></button>
         <button type="button" aria-label="Foto 4"></button>
         <button type="button" aria-label="Foto 5"></button>
+        <button type="button" aria-label="Foto 6"></button>
+        <button type="button" aria-label="Foto 7"></button>
       </div>
 
       <a class="hero-scroll" href="#historia" aria-label="Seguir leyendo">
