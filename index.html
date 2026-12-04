@@ -49,6 +49,7 @@
       --t-med: 520ms var(--ease-out);
 
       --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23b3854a' stroke-opacity='.1' stroke-width='1.1'%3E%3Crect x='44' y='44' width='62' height='62'/%3E%3Crect x='44' y='44' width='62' height='62' transform='rotate(45 75 75)'/%3E%3Crect x='-12' y='-12' width='62' height='62'/%3E%3Crect x='-12' y='-12' width='62' height='62' transform='rotate(45 19 19)'/%3E%3Crect x='100' y='100' width='62' height='62'/%3E%3Crect x='100' y='100' width='62' height='62' transform='rotate(45 131 131)'/%3E%3C/g%3E%3C/svg%3E");
+      --pattern-photo: url("assets/img/hero-local-1.jpeg");
     }
 
     /*-----------------------------------*\
@@ -626,6 +627,12 @@
     \*-----------------------------------*/
 
     .historia { background: var(--paper-2) var(--pattern) center / 320px; }
+    .historia::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.03; pointer-events: none;
+    }
+    .historia > .container { position: relative; z-index: 1; }
 
     .historia-grid {
       display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(32px, 5vw, 68px);
@@ -696,6 +703,12 @@
     \*-----------------------------------*/
 
     .section-combi { background: var(--paper) var(--pattern) center / 300px; overflow: hidden; }
+    .section-combi::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.03; pointer-events: none;
+    }
+    .section-combi > .container { position: relative; z-index: 1; }
 
     .combi-insta {
       display: grid; grid-template-columns: minmax(210px, .72fr) 1.8fr;
@@ -726,6 +739,12 @@
       background: var(--paper-2) var(--pattern) center / 280px;
       border-block: 1px solid var(--line-soft);
     }
+    .reviews-ribbon::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.03; pointer-events: none;
+    }
+    .reviews-ribbon > .container, .reviews-ribbon > .rr-head { position: relative; z-index: 1; }
     .rr-head {
       display: flex; align-items: center; flex-wrap: wrap;
       gap: 18px 30px; margin-bottom: 16px;
@@ -955,6 +974,12 @@
       color: var(--paper-3);
       padding-block: clamp(52px, 7vw, 84px) 26px;
     }
+    .footer::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.05; pointer-events: none;
+    }
+    .footer > .container { position: relative; z-index: 1; }
 
     /* minmax(0, …) evita que la columna del mapa (iframe de Google Maps) ensanche el grid */
     .visit-grid {
@@ -1078,6 +1103,12 @@
       overflow: hidden;
       transform: translateY(36px) scale(.98);
       transition: transform 600ms var(--ease-out);
+    }
+    .carta-frame::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.04; pointer-events: none;
+      border-radius: 18px;
     }
     .carta.active .carta-frame { transform: none; }
 
@@ -1561,10 +1592,10 @@
       #MEDIA QUERIES
     \*-----------------------------------*/
 
-    /* productos: tarjetas en dos columnas (escritorio) */
+    /* productos: tarjetas en 4 columnas (escritorio) */
     @media (min-width: 981px) {
       .products-panel {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 18px; align-content: start;
       }
       .product {
@@ -1822,7 +1853,7 @@
     <div class="preload-glow"></div>
     <img class="preload-logo" src="assets/img/logo.png" alt="" width="256" height="256">
     <p class="preload-name">Delicias del Sinai</p>
-    <p class="preload-tag">Asiática · Comida económica · Santiago</p>
+    <p class="preload-tag">Cocina árabe · Shawarma · Santiago</p>
     <div class="preload-bar"><i></i></div>
   </div>
 
@@ -1854,7 +1885,7 @@
   <!-- HEADER -->
   <header class="header" data-header>
     <div class="inner container">
-      <a href="#top" class="logo" aria-label="Delicias del Sinaí - Inicio">
+      <a href="#top" class="logo" aria-label="Delicias del Sinai - Inicio">
         <img class="mark" src="assets/img/logo.png" alt="" width="256" height="256">
           <div class="wordmark">Delicias del Sinai<small>Santiago</small></div>
       </a>
@@ -1903,7 +1934,7 @@
     <section class="hero" id="home" aria-label="Inicio">
       <ul class="hero-slider" data-hero-slider>
         <li class="hero-slide active" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-1.jpeg" class="img-cover" alt="El local de Delicias del Sinaí iluminado al anochecer"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-1.jpeg" class="img-cover" alt="El local de Delicias del Sinai iluminado al anochecer"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
           <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-2.jpeg" class="img-cover" alt="Platos árabes para compartir"></div>
@@ -1930,7 +1961,7 @@
       <div class="hero-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
       <div class="hero-content" data-hero-parallax="18">
-        <p class="hero-kicker" data-reveal="fade">Asiática · Comida económica · Santiago</p>
+        <p class="hero-kicker" data-reveal="fade">Cocina árabe · Shawarma · Santiago</p>
         <h1 class="display-1" data-words>El sabor del Sinaí <span class="gold">en tu mesa</span></h1>
         <p class="lead" data-reveal="fade" style="--d: 120ms">
           Sabores auténticos del Sinaí, falafel casero y dulces árabes hechos
@@ -1938,7 +1969,7 @@
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn btn-gold" data-carta-open data-magnetic aria-label="Ver la carta de Delicias del Sinaí">
+          <button type="button" class="btn btn-gold" data-carta-open data-magnetic aria-label="Ver el menú de Delicias del Sinai">
             <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon> Ver Carta
           </button>
           <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn btn-outline" data-magnetic aria-label="Contactar por WhatsApp">
@@ -1964,7 +1995,7 @@
       </div>
 
       <div class="hero-caption" aria-hidden="true">
-        <span class="hc active" data-hero-caption><i>✦</i> Tradición del Sinaí en Ñuñoa</span>
+        <span class="hc active" data-hero-caption><i>✦</i> Tradición del Sinai en Santiago</span>
         <span class="hc" data-hero-caption><i>✦</i> Platos para compartir</span>
         <span class="hc" data-hero-caption><i>✦</i> Shawarma artesanal recién preparado</span>
         <span class="hc" data-hero-caption><i>✦</i> Dulces árabes tradicionales</span>
@@ -2018,7 +2049,7 @@
         <div class="historia-grid">
            <div class="historia-photo" data-reveal="left">
             <div class="frame">
-              <img class="photo" src="assets/img/hero-local-1.jpeg" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
+              <img class="photo" src="assets/img/hero-local-1.jpeg" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830, Santiago">
               <div class="badge">
                 <b>Nueva Terraza</b>
                 <span>Desde octubre 2026</span>
@@ -2219,8 +2250,8 @@
         <div class="visit-map" data-reveal="right">
           <div class="map-wrap">
             <iframe
-              src="https://www.google.com/maps?q=Av.+Vicuña+Mackenna+1830,+Ñuñoa,+Santiago&output=embed&z=18"
-              title="Mapa: Delicias del Sinaí, Av. Vicuña Mackenna 1830, Ñuñoa"
+              src="https://www.google.com/maps?q=Av.+Vicuña+Mackenna+1830,+Santiago&output=embed&z=18"
+              title="Mapa: Delicias del Sinai, Av. Vicuña Mackenna 1830, Santiago"
               loading="lazy" allowfullscreen></iframe>
           </div>
         </div>
@@ -2248,7 +2279,7 @@
           <a href="https://www.facebook.com/deliciasdelsinai" target="_blank" rel="noopener" class="hover-underline">Facebook</a>
         </nav>
 
-        <p class="copy">© <span data-year>2026</span> Delicias del Sinai · Hecho con fuego y especias del Sinaí</p>
+        <p class="copy">© <span data-year>2026</span> Delicias del Sinai · Hecho con fuego y especias del Sinai</p>
       </div>
     </div>
   </footer>
@@ -2665,7 +2696,7 @@
       document.querySelectorAll('[data-video]').forEach((facade) => {
         facade.addEventListener('click', () => {
           const wrap = facade.parentElement;
-          wrap.innerHTML = `<iframe src="${facade.dataset.video}" title="Video Delicias del Sinaí" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          wrap.innerHTML = `<iframe src="${facade.dataset.video}" title="Video Delicias del Sinai" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         });
       });
     } catch (err) { /* lo visual no debe romper la página */ }
@@ -3162,7 +3193,7 @@
 
     /* ================= DETALLE DE PRODUCTO (página completa) ================= */
     const waTextFor = (it, selected) => {
-      let text = `Hola Delicias del Sinaí, quisiera consultar sobre: ${it.name}`;
+      let text = `Hola Delicias del Sinai, quisiera consultar sobre: ${it.name}`;
       if (selected && selected.length) text += ` (${selected.join(', ')})`;
       return 'https://wa.me/56965629891?text=' + encodeURIComponent(text);
     };
