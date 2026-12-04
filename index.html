@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="title" content="Delicias del Sinaí - Shawarma Turco en Ñuñoa">
-  <meta name="description" content="Delicias del Sinaí: cocina árabe, falafel y sabores del Sinaí en Ñuñoa. Av. Vicuña Mackenna 1830. Carta, videos y contacto por Uber Eats y Rappi.">
+  <meta name="title" content="Delicias del Sinai - Menú y precios - Pide a domicilio en Santiago | Uber Eats">
+  <meta name="description" content="Delicias del Sinai: Shawarmas, Kebab, Falafel, Dulces árabes y Combos. Artículos destacados: Shawarma de pollo, Combo 2, Shawarma Mix. Av. Vicuña Mackenna 1830, Santiago. Pide en Uber Eats.">
   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Forum&display=swap" rel="stylesheet">
-  <title>Delicias del Sinaí — Shawarma Turco & Comida Árabe en Ñuñoa</title>
+  <title>Delicias del Sinai — Menú y precios | Uber Eats Chile</title>
   <style>
     /*-----------------------------------*\
       #TOKENS — cálido, acogedor, profesional
@@ -49,6 +49,7 @@
       --t-med: 520ms var(--ease-out);
 
       --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23b3854a' stroke-opacity='.1' stroke-width='1.1'%3E%3Crect x='44' y='44' width='62' height='62'/%3E%3Crect x='44' y='44' width='62' height='62' transform='rotate(45 75 75)'/%3E%3Crect x='-12' y='-12' width='62' height='62'/%3E%3Crect x='-12' y='-12' width='62' height='62' transform='rotate(45 19 19)'/%3E%3Crect x='100' y='100' width='62' height='62'/%3E%3Crect x='100' y='100' width='62' height='62' transform='rotate(45 131 131)'/%3E%3C/g%3E%3C/svg%3E");
+      --pattern-photo: url("assets/img/hero-local-1.jpeg");
     }
 
     /*-----------------------------------*\
@@ -626,6 +627,12 @@
     \*-----------------------------------*/
 
     .historia { background: var(--paper-2) var(--pattern) center / 320px; }
+    .historia::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.03; pointer-events: none;
+    }
+    .historia > .container { position: relative; z-index: 1; }
 
     .historia-grid {
       display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(32px, 5vw, 68px);
@@ -696,6 +703,12 @@
     \*-----------------------------------*/
 
     .section-combi { background: var(--paper) var(--pattern) center / 300px; overflow: hidden; }
+    .section-combi::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.03; pointer-events: none;
+    }
+    .section-combi > .container { position: relative; z-index: 1; }
 
     .combi-insta {
       display: grid; grid-template-columns: minmax(210px, .72fr) 1.8fr;
@@ -726,6 +739,12 @@
       background: var(--paper-2) var(--pattern) center / 280px;
       border-block: 1px solid var(--line-soft);
     }
+    .reviews-ribbon::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.03; pointer-events: none;
+    }
+    .reviews-ribbon > .container, .reviews-ribbon > .rr-head { position: relative; z-index: 1; }
     .rr-head {
       display: flex; align-items: center; flex-wrap: wrap;
       gap: 18px 30px; margin-bottom: 16px;
@@ -955,6 +974,12 @@
       color: var(--paper-3);
       padding-block: clamp(52px, 7vw, 84px) 26px;
     }
+    .footer::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.05; pointer-events: none;
+    }
+    .footer > .container { position: relative; z-index: 1; }
 
     /* minmax(0, …) evita que la columna del mapa (iframe de Google Maps) ensanche el grid */
     .visit-grid {
@@ -1078,6 +1103,12 @@
       overflow: hidden;
       transform: translateY(36px) scale(.98);
       transition: transform 600ms var(--ease-out);
+    }
+    .carta-frame::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: var(--pattern-photo) center / cover no-repeat;
+      opacity: 0.04; pointer-events: none;
+      border-radius: 18px;
     }
     .carta.active .carta-frame { transform: none; }
 
@@ -1561,16 +1592,27 @@
       #MEDIA QUERIES
     \*-----------------------------------*/
 
-    /* productos en escritorio: filas de carta elegantes (sin tarjetas alargadas) */
+    /* productos: tarjetas en 4 columnas (escritorio) */
     @media (min-width: 981px) {
-      .product {
-        grid-template-columns: 152px minmax(0, 1fr);
-        gap: 22px;
-        padding: 17px 14px;
+      .products-panel {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px; align-content: start;
       }
-      .product .thumb { width: 152px; height: 152px; }
-      .product h4 { font-size: 2.35rem; }
-      .product .desc { font-size: 1.45rem; }
+      .product {
+        display: block; padding: 0; overflow: hidden;
+        background: var(--card); border: 1px solid var(--line-soft);
+        border-radius: 16px;
+      }
+      .carta-view.active .product:hover {
+        transform: translateY(-4px); box-shadow: var(--shadow-lift);
+        border-color: var(--gold-soft);
+      }
+      .product .thumb {
+        width: 100%; height: auto; aspect-ratio: 16 / 10;
+        border-radius: 0; border: none; border-bottom: 1px solid var(--line-soft);
+      }
+      .product .p-body { padding: 15px 18px 18px; }
+      .product .p-head { flex-wrap: wrap; }
     }
 
     @media (max-width: 980px) {
@@ -1810,8 +1852,8 @@
   <div class="preload" data-preaload>
     <div class="preload-glow"></div>
     <img class="preload-logo" src="assets/img/logo.png" alt="" width="256" height="256">
-    <p class="preload-name">Delicias del Sinaí</p>
-    <p class="preload-tag">Cocina Árabe &middot; Ñuñoa</p>
+    <p class="preload-name">Delicias del Sinai</p>
+    <p class="preload-tag">Cocina árabe · Shawarma · Santiago</p>
     <div class="preload-bar"><i></i></div>
   </div>
 
@@ -1822,12 +1864,12 @@
     <div class="inner container">
       <div class="topbar-item">
         <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
-        <span>Av. Vicuña Mackenna 1830, Ñuñoa</span>
+        <span>Av. Vicuña Mackenna 1830, Santiago</span>
       </div>
       <div class="diamond hide-sm" aria-hidden="true"></div>
       <div class="topbar-item hide-sm">
         <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
-        <span>Todos los días: 8:00 - 00:00</span>
+        <span>Todos los días: 9:00 - 23:45</span>
       </div>
       <div class="diamond hide-sm" aria-hidden="true"></div>
       <a href="tel:+56965629891" class="topbar-item link">
@@ -1843,15 +1885,15 @@
   <!-- HEADER -->
   <header class="header" data-header>
     <div class="inner container">
-      <a href="#top" class="logo" aria-label="Delicias del Sinaí - Inicio">
+      <a href="#top" class="logo" aria-label="Delicias del Sinai - Inicio">
         <img class="mark" src="assets/img/logo.png" alt="" width="256" height="256">
-        <div class="wordmark">Delicias del Sinaí<small>Ñuñoa · Santiago</small></div>
+          <div class="wordmark">Delicias del Sinai<small>Santiago</small></div>
       </a>
 
       <nav class="navbar" aria-label="Navegación principal">
         <ul class="navbar-list">
           <li><a href="#top" class="navbar-link hover-underline active" data-nav-link>Inicio</a></li>
-          <li><button class="navbar-link hover-underline" data-carta-open type="button">La Carta</button></li>
+          <li><button class="navbar-link hover-underline" data-carta-open type="button">El Menú</button></li>
           <li><a href="#historia" class="navbar-link hover-underline" data-nav-link>Historia</a></li>
           <li><a href="#reviews" class="navbar-link hover-underline" data-nav-link>Reseñas</a></li>
           <li><a href="#visitanos" class="navbar-link hover-underline" data-nav-link>Visítanos</a></li>
@@ -1874,14 +1916,14 @@
     <button class="close-btn" aria-label="Cerrar menú" data-nav-toggler><ion-icon name="close-outline" aria-hidden="true"></ion-icon></button>
     <ul class="navbar-list">
       <li><a href="#top" class="navbar-link" data-nav-link data-nav-toggler>Inicio</a></li>
-      <li><button class="navbar-link" data-carta-open type="button">La Carta</button></li>
+      <li><button class="navbar-link" data-carta-open type="button">El Menú</button></li>
       <li><a href="#historia" class="navbar-link" data-nav-link data-nav-toggler>Historia</a></li>
       <li><a href="#reviews" class="navbar-link" data-nav-link data-nav-toggler>Reseñas</a></li>
       <li><a href="#visitanos" class="navbar-link" data-nav-link data-nav-toggler>Visítanos</a></li>
     </ul>
     <div class="m-foot">
-      <p>Av. Vicuña Mackenna 1830, Ñuñoa</p>
-      <p>Todos los días 8:00 – 00:00</p>
+      <p>Av. Vicuña Mackenna 1830, Santiago</p>
+      <p>Todos los días 9:00 – 23:45</p>
       <a href="tel:+56965629891">+56 9 6562 9891</a>
     </div>
   </nav>
@@ -1892,16 +1934,25 @@
     <section class="hero" id="home" aria-label="Inicio">
       <ul class="hero-slider" data-hero-slider>
         <li class="hero-slide active" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-1.jpg" class="img-cover" alt="Shawarma asándose sobre el carbón"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-1.jpeg" class="img-cover" alt="El local de Delicias del Sinai iluminado al anochecer"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/local.jpg" class="img-cover" alt="Nuestro local en Vicuña Mackenna 1830"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-2.jpeg" class="img-cover" alt="Platos árabes para compartir"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/banner.jpg" class="img-cover" alt="Vitrina de dulces árabes hechos en casa"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-3.jpeg" class="img-cover" alt="Shawarma artesanal recién preparado"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local.jpg" class="img-cover" alt="Nuestra nueva terraza bajo las luces"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-4.jpeg" class="img-cover" alt="Dulces árabes tradicionales"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-5.jpeg" class="img-cover" alt="Terraza y ambiente del local"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-6.jpeg" class="img-cover" alt="Falafel crujiente y hummus casero"></div>
+        </li>
+        <li class="hero-slide" data-hero-slide>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-7.jpeg" class="img-cover" alt="Combos para compartir en familia"></div>
         </li>
       </ul>
 
@@ -1910,7 +1961,7 @@
       <div class="hero-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
       <div class="hero-content" data-hero-parallax="18">
-        <p class="hero-kicker" data-reveal="fade">Cocina árabe · Ñuñoa</p>
+        <p class="hero-kicker" data-reveal="fade">Cocina árabe · Shawarma · Santiago</p>
         <h1 class="display-1" data-words>El sabor del Sinaí <span class="gold">en tu mesa</span></h1>
         <p class="lead" data-reveal="fade" style="--d: 120ms">
           Sabores auténticos del Sinaí, falafel casero y dulces árabes hechos
@@ -1918,7 +1969,7 @@
         </p>
 
         <div class="hero-actions">
-          <button type="button" class="btn btn-gold" data-carta-open data-magnetic aria-label="Ver la carta de Delicias del Sinaí">
+          <button type="button" class="btn btn-gold" data-carta-open data-magnetic aria-label="Ver el menú de Delicias del Sinai">
             <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon> Ver Carta
           </button>
           <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn btn-outline" data-magnetic aria-label="Contactar por WhatsApp">
@@ -1927,26 +1978,30 @@
         </div>
 
         <div class="hero-proof">
-          <span class="stars">★★★★★</span>
-          <span>5.0 · 20 reseñas en Google</span>
+          <span class="stars">★★★★☆</span>
+          <span>4.4 · 320+ reseñas en Uber Eats</span>
           <span class="dot"></span>
           <span>1.670 seguidores</span>
         </div>
 
         <div class="hero-tags" aria-hidden="true">
-          <span>Shawarma</span>
-          <span>Kebab</span>
-          <span>Falafel</span>
-          <span>Dulces árabes</span>
-          <span>Café árabe</span>
+          <span>Artículos Destacados</span>
+          <span>Shawarmas</span>
+          <span>Para Compartir</span>
+          <span>Dulces Árabes</span>
+          <span>Bebidas</span>
+          <span>Combos</span>
         </div>
       </div>
 
       <div class="hero-caption" aria-hidden="true">
-        <span class="hc active" data-hero-caption><i>✦</i> Shawarma asado al carbón</span>
-        <span class="hc" data-hero-caption><i>✦</i> Nuestro local · Vicuña Mackenna 1830</span>
-        <span class="hc" data-hero-caption><i>✦</i> Dulces árabes hechos en casa</span>
-        <span class="hc" data-hero-caption><i>✦</i> Nueva terraza bajo las luces</span>
+        <span class="hc active" data-hero-caption><i>✦</i> Tradición del Sinai en Santiago</span>
+        <span class="hc" data-hero-caption><i>✦</i> Platos para compartir</span>
+        <span class="hc" data-hero-caption><i>✦</i> Shawarma artesanal recién preparado</span>
+        <span class="hc" data-hero-caption><i>✦</i> Dulces árabes tradicionales</span>
+        <span class="hc" data-hero-caption><i>✦</i> Terraza y ambiente del local</span>
+        <span class="hc" data-hero-caption><i>✦</i> Falafel crujiente y hummus casero</span>
+        <span class="hc" data-hero-caption><i>✦</i> Combos para compartir en familia</span>
       </div>
 
       <div class="hero-dots" data-hero-dots>
@@ -1954,6 +2009,9 @@
         <button type="button" aria-label="Foto 2"></button>
         <button type="button" aria-label="Foto 3"></button>
         <button type="button" aria-label="Foto 4"></button>
+        <button type="button" aria-label="Foto 5"></button>
+        <button type="button" aria-label="Foto 6"></button>
+        <button type="button" aria-label="Foto 7"></button>
       </div>
 
       <a class="hero-scroll" href="#historia" aria-label="Seguir leyendo">
@@ -1965,24 +2023,22 @@
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
         <div class="marquee-group">
-          <span>Shawarma</span><i>✦</i>
-          <span>Kebab</span><i>✦</i>
-          <span>Falafel</span><i>✦</i>
-          <span>Baklawa</span><i>✦</i>
-          <span>Hummus</span><i>✦</i>
-          <span>Café Árabe</span><i>✦</i>
-          <span>Ceregle</span><i>✦</i>
-          <span>Especias del Sinaí</span><i>✦</i>
+          <span>Artículos Destacados</span><i>✦</i>
+          <span>Shawarmas</span><i>✦</i>
+          <span>Para Compartir</span><i>✦</i>
+          <span>Dulces Árabes</span><i>✦</i>
+          <span>Bebidas</span><i>✦</i>
+          <span>Producto Importado</span><i>✦</i>
+          <span>Combos</span><i>✦</i>
         </div>
         <div class="marquee-group">
-          <span>Shawarma</span><i>✦</i>
-          <span>Kebab</span><i>✦</i>
-          <span>Falafel</span><i>✦</i>
-          <span>Baklawa</span><i>✦</i>
-          <span>Hummus</span><i>✦</i>
-          <span>Café Árabe</span><i>✦</i>
-          <span>Ceregle</span><i>✦</i>
-          <span>Especias del Sinaí</span><i>✦</i>
+          <span>Artículos Destacados</span><i>✦</i>
+          <span>Shawarmas</span><i>✦</i>
+          <span>Para Compartir</span><i>✦</i>
+          <span>Dulces Árabes</span><i>✦</i>
+          <span>Bebidas</span><i>✦</i>
+          <span>Producto Importado</span><i>✦</i>
+          <span>Combos</span><i>✦</i>
         </div>
       </div>
     </div>
@@ -1991,9 +2047,9 @@
     <section class="section section-combi" id="historia" aria-label="Nuestra historia">
       <div class="container">
         <div class="historia-grid">
-          <div class="historia-photo" data-reveal="left">
+           <div class="historia-photo" data-reveal="left">
             <div class="frame">
-              <img class="photo" src="assets/img/local-noche.jpg" alt="Nuestro local iluminado al anochecer: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
+              <img class="photo" src="assets/img/hero-local-1.jpeg" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830, Santiago">
               <div class="badge">
                 <b>Nueva Terraza</b>
                 <span>Desde octubre 2026</span>
@@ -2002,25 +2058,28 @@
             <p class="photo-caption">Nuestro puesto en Vicuña Mackenna 1830 · esfinge, pirámides y camellos incluidos</p>
           </div>
 
-          <div class="historia-copy">
+           <div class="historia-copy">
             <p class="section-kicker" data-reveal="fade">Nuestra historia</p>
-            <h2 class="headline-1" data-words>Del Sinaí a Ñuñoa</h2>
+            <h2 class="headline-1" data-words>Del Sinaí a Santiago</h2>
             <div class="orn-line" data-reveal="fade"><i>✦</i></div>
             <p class="lead" data-reveal="fade">
-              Tras 5 años de trámites y paciencia, nuestra familia por fin pudo
-              traer el auténtico sabor del Sinaí a los vecinos de Ñuñoa.
+              Tras años de dedicación, nuestra familia trae el auténtico sabor
+              del Sinaí a los vecinos de Santiago. Recetas tradicionales,
+              ingredientes frescos y el toque especial de nuestras especias.
             </p>
 
             <ul class="hl-list" data-reveal>
               <li><i>✦</i> Recetas de familia traídas desde el Sinaí</li>
               <li><i>✦</i> Shawarma, kebab y falafel hechos al momento</li>
-              <li><i>✦</i> Nueva terraza para compartir bajo las luces</li>
+              <li><i>✦</i> Dulces árabes artesanales: baklawa, ceregle y más</li>
+              <li><i>✦</i> Combos para compartir al estilo del Medio Oriente</li>
+              <li><i>✦</i> Terraza para disfrutar en buena compañía</li>
             </ul>
 
             <div class="stat-row">
-              <div class="stat-chip" data-reveal style="--d: 60ms"><b>5.0 ★</b><span>Google · 20 reseñas</span></div>
+              <div class="stat-chip" data-reveal style="--d: 60ms"><b>4.4 ★</b><span>Uber Eats · 320+ reseñas</span></div>
               <div class="stat-chip" data-reveal style="--d: 140ms"><b>1.670</b><span>Seguidores IG</span></div>
-              <div class="stat-chip" data-reveal style="--d: 220ms"><b>8–00</b><span>Todos los días</span></div>
+              <div class="stat-chip" data-reveal style="--d: 220ms"><b>9–23:45</b><span>Todos los días</span></div>
               <div class="stat-chip" data-reveal style="--d: 300ms"><b>Delivery</b><span>Uber Eats · Rappi</span></div>
             </div>
 
@@ -2102,29 +2161,29 @@
           </div>
           <div class="google-badge" data-reveal="fade">
             <span class="g">G</span>
-            <span class="stars">★★★★★</span>
-            <span><b>5.0</b> · 20 reseñas en Google</span>
+            <span class="stars">★★★★☆</span>
+            <span><b>4.4</b> · 320+ reseñas en Uber Eats</span>
           </div>
         </div>
 
         <div class="reviews-carousel" aria-label="Reseñas de clientes">
           <div class="reviews-track" data-reviews-track>
-            <div class="reviews-slides" data-reviews-slides>
+             <div class="reviews-slides" data-reviews-slides>
               <div class="reviews-slide">
                 <div class="quote-chip">
-                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Uber Eats</small></span></div>
                   <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
                 </div>
               </div>
               <div class="reviews-slide">
                 <div class="quote-chip">
-                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Uber Eats</small></span></div>
                   <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
                 </div>
               </div>
               <div class="reviews-slide">
                 <div class="quote-chip">
-                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Uber Eats</small></span></div>
                   <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
                 </div>
               </div>
@@ -2151,20 +2210,20 @@
       <div class="visit-grid">
         <div class="visit-info">
           <p class="footer-kicker" data-reveal="fade">Visítanos</p>
-          <h2 class="footer-title" data-words>En el corazón de Ñuñoa</h2>
+          <h2 class="footer-title" data-words>En Vicuña Mackenna 1830</h2>
           <p class="visit-lead" data-reveal="fade">
-            Ven a disfrutar nuestra cocina y la nueva terraza. Estamos abiertos
-            todos los días.
+            Ven a disfrutar nuestra cocina y la terraza. Estamos abiertos
+            todos los días de 9:00 a 23:45.
           </p>
 
           <ul class="visit-list" data-reveal>
             <li>
               <span class="vi-icon"><ion-icon name="location-outline"></ion-icon></span>
-              <span>Av. Vicuña Mackenna 1830, Ñuñoa<br>Región Metropolitana</span>
+              <span>Av. Vicuña Mackenna 1830, Santiago<br>Región Metropolitana</span>
             </li>
             <li>
               <span class="vi-icon"><ion-icon name="time-outline"></ion-icon></span>
-              <span>Lunes a domingo · 8:00 – 00:00</span>
+              <span>Lunes a domingo · 9:00 – 23:45</span>
             </li>
             <li>
               <span class="vi-icon"><ion-icon name="call-outline"></ion-icon></span>
@@ -2191,8 +2250,8 @@
         <div class="visit-map" data-reveal="right">
           <div class="map-wrap">
             <iframe
-              src="https://www.google.com/maps?q=Av.+Vicuña+Mackenna+1830,+Ñuñoa,+Santiago&output=embed&z=18"
-              title="Mapa: Delicias del Sinaí, Av. Vicuña Mackenna 1830, Ñuñoa"
+              src="https://www.google.com/maps?q=Av.+Vicuña+Mackenna+1830,+Santiago&output=embed&z=18"
+              title="Mapa: Delicias del Sinai, Av. Vicuña Mackenna 1830, Santiago"
               loading="lazy" allowfullscreen></iframe>
           </div>
         </div>
@@ -2208,19 +2267,19 @@
             </g>
             <circle cx="32" cy="32" r="3" fill="#d9b986"></circle>
           </svg>
-          <div class="wordmark">Delicias del Sinaí<small>Ñuñoa · Santiago</small></div>
+        <div class="wordmark">Delicias del Sinai<small>Santiago</small></div>
         </a>
 
         <nav class="footer-links" aria-label="Enlaces del pie de página">
           <a href="#top" class="hover-underline">Inicio</a>
-          <button type="button" data-carta-open class="hover-underline">La Carta</button>
+          <button type="button" data-carta-open class="hover-underline">El Menú</button>
           <a href="#historia" class="hover-underline">Historia</a>
           <a href="#reviews" class="hover-underline">Reseñas</a>
           <a href="https://www.instagram.com/deliciasdelsinai" target="_blank" rel="noopener" class="hover-underline">Instagram</a>
           <a href="https://www.facebook.com/deliciasdelsinai" target="_blank" rel="noopener" class="hover-underline">Facebook</a>
         </nav>
 
-        <p class="copy">© <span data-year>2026</span> Delicias del Sinaí · Hecho con fuego y especias del Sinaí</p>
+        <p class="copy">© <span data-year>2026</span> Delicias del Sinai · Hecho con fuego y especias del Sinai</p>
       </div>
     </div>
   </footer>
@@ -2253,8 +2312,8 @@
         </button>
 
         <div class="brand">
-          <p class="carta-kicker">Delicias del Sinaí · Ñuñoa</p>
-          <h2 class="carta-title">Nuestra <span class="gold">Carta</span></h2>
+          <p class="carta-kicker">Delicias del Sinai · Santiago</p>
+          <h2 class="carta-title">Nuestro <span class="gold">Menú</span></h2>
         </div>
 
         <button class="carta-close" data-carta-close aria-label="Cerrar carta"><ion-icon name="close-outline"></ion-icon></button>
@@ -2264,20 +2323,20 @@
         <!-- VISTA ÍNDICE -->
         <div class="carta-view index-view active" data-view="index">
           <div class="index-intro">
-            <p class="section-kicker">La Carta · 2026</p>
+            <p class="section-kicker">El Menú · 2026</p>
             <h3 class="ci-title">Elige tu sección</h3>
             <div class="orn-line" aria-hidden="true"><i>✦</i></div>
-            <p class="ci-sub">Índice de la carta — primero la categoría, luego los platos</p>
+            <p class="ci-sub">Índice del menú — primero la categoría, luego los platos</p>
           </div>
 
           <div class="cat-index" data-cat-grid></div>
 
           <div class="index-foot">
-            <span>Carta 2026</span>
+            <span>Menú 2026</span>
             <span>·</span>
             <a href="https://wa.me/56965629891" target="_blank" rel="noopener">WhatsApp</a>
             <span>·</span>
-            <span>8:00 – 00:00</span>
+            <span>9:00 – 23:45</span>
           </div>
         </div>
 
@@ -2637,7 +2696,7 @@
       document.querySelectorAll('[data-video]').forEach((facade) => {
         facade.addEventListener('click', () => {
           const wrap = facade.parentElement;
-          wrap.innerHTML = `<iframe src="${facade.dataset.video}" title="Video Delicias del Sinaí" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+          wrap.innerHTML = `<iframe src="${facade.dataset.video}" title="Video Delicias del Sinai" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         });
       });
     } catch (err) { /* lo visual no debe romper la página */ }
@@ -2667,178 +2726,270 @@
     /* ================= LA CARTA (datos) ================= */
     const MENU = [
       {
-        num: 'I', title: 'Shawarmas', note: 'Asados al carbón · Pan pita artesanal', img: 'assets/img/shawarma-pollo.webp',
+        num: 'I', title: 'Artículos Destacados', note: 'Los favoritos de nuestros clientes', img: 'assets/img/shawarma-pollo.jpeg',
         items: [
           {
-            name: 'Shawarma de Pollo', price: '$8.999',
+            name: 'Shawarma de pollo', price: '$8.999',
             desc: 'Pan pita árabe con hummus cremoso, lechuga, tomate, cebolla morada, salsa de ajo y jugoso pollo marinado en especias del Sinaí.',
-            img: 'assets/img/shawarma-pollo.webp', alt: 'Shawarma de pollo',
+            img: 'assets/img/shawarma-pollo.jpeg', alt: 'Shawarma de pollo',
             rating: '★ 87% <small>(88)</small>',
-            video: { type: 'yt', id: 'nUo-fN5jMPs' },
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
           },
           {
-            name: 'Shawarma de Carne', price: '$11.000',
+            name: 'Combo 2 (Ana W Enta)', price: '$18.999',
+            desc: '2 Shawarmas a elección + 2 bebidas + 2 dulces árabes.',
+            img: 'assets/img/combo-2.jpeg', alt: 'Combo 2 Ana W Enta',
+            rating: '★ 100% <small>(11)</small>',
+            tag: 'Favorito', tagHot: true,
+            variants: ['2 shawarmas', '2 bebidas', '2 dulces']
+          },
+          {
+            name: 'Shawarma Mix', price: '$12.000',
+            desc: 'Pan pita árabe, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
+            img: 'assets/img/shawarma-mix.jpeg', alt: 'Shawarma mixto',
+            rating: '★ 100% <small>(12)</small>',
+            variants: ['Pollo', 'Carne', 'Kebab', 'Mixto', 'Tabulé incluido']
+          },
+          {
+            name: 'Shawarma de carne', price: '$11.000',
             desc: 'Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y carne de vacuno condimentada con especias del Sinaí.',
+            img: 'assets/img/shawarma-carne.jpeg', alt: 'Shawarma de carne',
             rating: '★ 100% <small>(9)</small>',
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
           },
           {
-            name: 'Shawarma de Kebab', price: '$8.999',
-            desc: 'Carne de cordero y vacuno molida, especiada y asada a las brasas, con hummus, lechuga, tomate, cebolla morada y sumaq en pan artesanal.',
-            img: 'assets/img/kebab.webp', alt: 'Shawarma de kebab con kofta',
-            video: { type: 'ig', id: 'DfNNFlht3MY' },
+            name: 'Shawarma de kebab', price: '$8.999',
+            desc: 'Pan pita árabe relleno de cremoso hummus, lechuga fresca, tomate, cebolla morada, un toque de sumac y jugosa carne molida de cordero y vacuno asada a las brasas con especias originales del Sinaí.',
+            img: 'assets/img/shawarma-kebab.jpeg', alt: 'Shawarma de kebab',
+            rating: '★ 86% <small>(100)</small>',
             tag: 'A las brasas', tagHot: true,
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Picante']
           },
           {
-            name: 'Shawarma de Falafel', price: '$7.999',
-            desc: 'Pita, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos.',
-            img: 'assets/img/shawarma-falafel.webp', alt: 'Shawarma de falafel',
+            name: 'Combo 1 (Ana W Bas)', price: '$9.999',
+            desc: '1 Shawarma a elección + 1 bebida + 1 dulce árabe.',
+            img: 'assets/img/combo-1.jpeg', alt: 'Combo 1 Ana W Bas',
+            rating: '★ 71% <small>(7)</small>',
+            variants: ['1 shawarma', '1 bebida', '1 dulce']
+          },
+          {
+            name: 'Shawarma de falafel', price: '$7.999',
+            desc: 'Nuestra opción vegetariana estrella: Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos con especias del Sinaí. Opción vegetariana.',
+            img: 'assets/img/shawarma-falafel.jpeg', alt: 'Shawarma de falafel',
+            rating: '★ 89% <small>(48)</small>',
             tag: 'Vegetariano',
             variants: ['Extra hummus', 'Extra salsa de ajo', 'Sin cebolla']
           },
           {
-            name: 'Shawarma Mix', price: '$12.000',
-            desc: 'Pita, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
-            img: 'assets/img/shawarma-mixto.webp', alt: 'Shawarma mixto',
-            variants: ['Pollo', 'Carne', 'Kebab', 'Mixto', 'Tabulé incluido']
-          }
-        ]
-      },
-      {
-        num: 'II', title: 'Para Compartir', note: 'Para la mesa, al estilo árabe', img: 'assets/img/kebab-plato.webp',
-        items: [
-          {
-            name: 'Porción de Falafel', price: '$4.999',
+            name: 'Porción de falafel', price: '$4.999',
             desc: 'Croquetas veganas de garbanzos y especias del Sinaí, ideales para acompañar con hummus.',
+            img: 'assets/img/porcion-falafel.jpeg', alt: 'Porción de falafel',
+            rating: '★ 78% <small>(41)</small>',
             tag: 'Vegano',
             variants: ['Con hummus', 'Con salsa de ajo']
           },
           {
-            name: 'Empanada de Champiñón', price: '$3.500',
-            desc: 'Empanada dorada al horno con relleno de champiñones, salsa bechamel y queso fundido.',
-            img: 'assets/img/empanada.webp', alt: 'Empanada de champiñón con queso bechamel'
-          },
-          {
-            name: 'Hojas de Parra', price: '$4.999',
+            name: 'Hojas de parra', price: '$4.999',
             desc: '6 unidades de hojas de parra rellenas, opción vegetariana.',
-            video: { type: 'ig', id: 'DcMTW6HNHhu' },
+            img: 'assets/img/hojas-parra.jpeg', alt: 'Hojas de parra',
+            rating: '★ 70% <small>(10)</small>',
             tag: 'Vegetariano',
             variants: ['6 unidades']
-          }
-        ]
-      },
-      {
-        num: 'III', title: 'Dulces Árabes', note: 'Pistachos · Agua de rosas · Almíbar de la casa', img: 'assets/img/surtido-dulces.webp',
-        items: [
-          {
-            name: 'Baklawa', price: '$999',
-            desc: 'Masa filo horneada, rellena de pistachos y bañada en agua de rosas.',
-            img: 'assets/img/baklawa.webp', alt: 'Baklawa con pistachos',
-            variants: ['Pistachos', 'Nueces']
           },
           {
-            name: 'Dulce Turco', price: '$999',
-            desc: 'Textura suave y elástica con pistacho, nueces o aroma a rosas.',
-            variants: ['Pistacho', 'Nueces', 'Rosa']
-          },
-          {
-            name: 'Mamul', price: '$999',
-            desc: 'Galletas de sémola que se deshacen en la boca, con dátiles, pistachos o nueces.',
-            variants: ['Dátiles', 'Pistachos', 'Nueces']
-          },
-          {
-            name: 'Ceregle', price: '$2.500',
-            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
-            video: { type: 'ig', id: 'DcBshoxNvUc' }
-          },
-          {
-            name: 'Corona del Sinaí', price: '$2.500',
-            desc: '¡Nuestra creación exclusiva! Tres capas de puro placer: base suave de Básbousa egipcia, corazón cremoso de auténtica Ashta y corona crujiente de Kunafa dorada, bañada en almíbar.',
-            tag: 'Creación exclusiva', tagHot: true,
-            video: { type: 'ig', id: 'DcKQlFvDT7N' },
-            variants: ['Básbousa + Ashta + Kunafa']
-          },
-          {
-            name: 'Kunafa de Pistacho', price: 'Consultar',
-            desc: 'La verdadera joya de los postres árabes: capas de masa kataifi ultra crujiente y dorada, cubiertas con pistachos premium triturados y bañadas en almíbar especial.',
-            tag: 'Nuevo', tagHot: true,
-            video: { type: 'ig', id: 'DcFKSX6t3hc' },
-            variants: ['Pistachos premium']
-          },
-          {
-            name: 'Surtido Familiar de Dulces', price: 'Consultar',
+            name: 'Surtido Dulces Familiar', price: '$9.000',
             desc: 'Caja surtida con nuestras exquisiteces árabes: baklawa, ceregle y más. Ideal para regalar o compartir en familia.',
-            img: 'assets/img/surtido-dulces.webp', alt: 'Surtido de dulces árabes',
+            img: 'assets/img/surtido-dulces-familiar.jpeg', alt: 'Surtido de dulces árabes familiar',
+            rating: '★ 75% <small>(29)</small>',
             variants: ['Ideal para regalo']
-          }
-        ]
-      },
-      {
-        num: 'IV', title: 'Salsas', note: 'Hechas en casa, cada mañana',
-        items: [
-          {
-            name: 'Salsa de Ajo', price: '$500',
-            desc: 'Cremosa salsa de ajo de la casa, ideal para shawarma y falafel.'
           },
           {
-            name: 'Salsa de Hummus', price: '$500',
-            desc: 'Hummus artesanal de garbanzos y tahini.'
+            name: 'Surtido de Dulces Pequeño', price: '$5.000',
+            desc: 'Caja pequeña surtida con dulces árabes variados.',
+            img: 'assets/img/surtido-dulces-pequeno.jpeg', alt: 'Surtido de dulces árabes pequeño',
+            rating: '★ 87% <small>(16)</small>',
+            variants: ['Para compartir']
+          },
+          {
+            name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500',
+            img: 'assets/img/coca-cola-sin-azucar.jpeg', alt: 'Coca Cola Sin Azúcar',
+            rating: ''
           },
           {
             name: 'Hummus', price: '$4.999',
             desc: 'Nuestro clásico hummus artesanal, suave, cremoso e irresistible. El plato favorito de la casa.',
-            video: { type: 'ig', id: 'DcMTW6HNHhu' },
+            img: 'assets/img/hummus.jpeg', alt: 'Hummus artesanal',
+            rating: '★ 100% <small>(4)</small>',
+            variants: ['Con pan pita', 'Para acompañar']
+          },
+          {
+            name: 'Coca Cola Sabor Original 350 ml', price: '$1.500',
+            img: 'assets/img/coca-cola-original.jpeg', alt: 'Coca Cola Sabor Original',
+            rating: '★ 100% <small>(4)</small>'
+          },
+          {
+            name: 'Ceregle', price: '$2.500',
+            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
+            img: 'assets/img/ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+            rating: '★ 91% <small>(58)</small>'
+          },
+          {
+            name: 'PEPSI ZERO 350CC LATA', price: '$1.500',
+            img: 'assets/img/pepsi-zero.jpeg', alt: 'Pepsi Zero',
+            rating: ''
+          }
+        ]
+      },
+      {
+        num: 'II', title: 'Shawarmas', note: 'Asados al carbón · Pan pita artesanal', img: 'assets/img/shawarma-pollo.jpeg',
+        items: [
+          {
+            name: 'Shawarma de kebab', price: '$8.999',
+            desc: 'Pan pita árabe relleno de cremoso hummus, lechuga fresca, tomate, cebolla morada, un toque de sumac y jugosa carne molida de cordero y vacuno asada a las brasas con especias originales del Sinaí.',
+            img: 'assets/img/shawarma-kebab.jpeg', alt: 'Shawarma de kebab',
+            rating: '★ 86% <small>(100)</small>',
+            tag: 'A las brasas', tagHot: true,
+            variants: ['Extra salsa de ajo', 'Extra hummus', 'Picante']
+          },
+          {
+            name: 'Shawarma de pollo', price: '$8.999',
+            desc: 'Pan pita árabe con hummus cremoso, lechuga, tomate, cebolla morada, salsa de ajo y jugoso pollo marinado en especias del Sinaí.',
+            img: 'assets/img/shawarma-pollo.jpeg', alt: 'Shawarma de pollo',
+            rating: '★ 87% <small>(88)</small>',
+            variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
+          },
+          {
+            name: 'Shawarma Mix', price: '$12.000',
+            desc: 'Pan pita árabe, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
+            img: 'assets/img/shawarma-mix.jpeg', alt: 'Shawarma mixto',
+            rating: '★ 100% <small>(12)</small>',
+            variants: ['Pollo', 'Carne', 'Kebab', 'Mixto', 'Tabulé incluido']
+          },
+          {
+            name: 'Shawarma de falafel', price: '$7.999',
+            desc: 'Nuestra opción vegetariana estrella: Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos con especias del Sinaí. Opción vegetariana.',
+            img: 'assets/img/shawarma-falafel.jpeg', alt: 'Shawarma de falafel',
+            rating: '★ 89% <small>(48)</small>',
+            tag: 'Vegetariano',
+            variants: ['Extra hummus', 'Extra salsa de ajo', 'Sin cebolla']
+          },
+          {
+            name: 'Shawarma de carne', price: '$11.000',
+            desc: 'Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y carne de vacuno condimentada con especias del Sinaí.',
+            img: 'assets/img/shawarma-carne.jpeg', alt: 'Shawarma de carne',
+            rating: '★ 100% <small>(9)</small>',
+            variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
+          }
+        ]
+      },
+      {
+        num: 'III', title: 'Para Compartir', note: 'Para la mesa, al estilo árabe', img: 'assets/img/porcion-falafel.jpeg',
+        items: [
+          {
+            name: 'Porción de falafel', price: '$4.999',
+            desc: 'Croquetas veganas de garbanzos y especias del Sinaí, ideales para acompañar con hummus.',
+            img: 'assets/img/porcion-falafel.jpeg', alt: 'Porción de falafel',
+            rating: '★ 78% <small>(41)</small>',
+            tag: 'Vegano',
+            variants: ['Con hummus', 'Con salsa de ajo']
+          },
+          {
+            name: 'Hojas de parra', price: '$4.999',
+            desc: '6 unidades de hojas de parra rellenas, opción vegetariana.',
+            img: 'assets/img/hojas-parra.jpeg', alt: 'Hojas de parra',
+            rating: '★ 70% <small>(10)</small>',
+            tag: 'Vegetariano',
+            variants: ['6 unidades']
+          },
+          {
+            name: 'Hummus', price: '$4.999',
+            desc: 'Nuestro clásico hummus artesanal, suave, cremoso e irresistible. El plato favorito de la casa.',
+            img: 'assets/img/hummus.jpeg', alt: 'Hummus artesanal',
+            rating: '★ 100% <small>(4)</small>',
             variants: ['Con pan pita', 'Para acompañar']
           }
         ]
       },
       {
-        num: 'V', title: 'Combos', note: 'Comparte como en el Medio Oriente', img: 'assets/img/combo-1.webp',
+        num: 'IV', title: 'Dulces Árabes', note: 'Pistachos · Agua de rosas · Almíbar de la casa', img: 'assets/img/surtido-dulces-familiar.jpeg',
         items: [
           {
-            name: 'Combo 1 · Ana W Bas', price: '$9.999',
-            desc: '1 Shawarma a elección + 1 bebida + 1 dulce árabe.',
-            img: 'assets/img/combo-1.webp', alt: 'Combo 1 Ana W Bas',
-            variants: ['1 shawarma', '1 bebida', '1 dulce']
+            name: 'Surtido Dulces Familiar', price: '$9.000',
+            desc: 'Caja surtida con nuestras exquisiteces árabes: baklawa, ceregle y más. Ideal para regalar o compartir en familia.',
+            img: 'assets/img/surtido-dulces-familiar.jpeg', alt: 'Surtido de dulces árabes familiar',
+            rating: '★ 75% <small>(29)</small>',
+            variants: ['Ideal para regalo']
           },
           {
-            name: 'Combo 2 · Ana W Enta', price: '$18.999',
-            desc: '2 Shawarmas a elección + 2 bebidas + 2 dulces árabes.',
-            tag: 'Favorito', tagHot: true,
-            variants: ['2 shawarmas', '2 bebidas', '2 dulces']
+            name: 'Surtido de Dulces Pequeño', price: '$5.000',
+            desc: 'Caja pequeña surtida con dulces árabes variados.',
+            img: 'assets/img/surtido-dulces-pequeno.jpeg', alt: 'Surtido de dulces árabes pequeño',
+            rating: '★ 87% <small>(16)</small>',
+            variants: ['Para compartir']
           },
           {
-            name: 'Combo 3 · Sadeqy', price: '$28.999',
-            desc: '3 Shawarmas a elección + 3 bebidas + 3 dulces árabes.',
-            variants: ['3 shawarmas', '3 bebidas', '3 dulces']
-          },
-          {
-            name: 'Combo 4 · Enta Alby', price: '$33.999',
-            desc: '3 Shawarmas Mix + 3 bebidas/energéticas + 1 caja de dulces.',
-            img: 'assets/img/combo-4.webp', alt: 'Combo 4 Enta Alby',
-            variants: ['3 shawarmas mix', '3 bebidas', '1 caja de dulces']
+            name: 'Ceregle', price: '$2.500',
+            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
+            img: 'assets/img/ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+            rating: '★ 91% <small>(58)</small>'
           }
         ]
       },
       {
-        num: 'VI', title: 'Bebidas', note: 'Frías, calientes y con dulce',
+        num: 'V', title: 'Bebidas', note: 'Frías, calientes y con dulce', img: 'assets/img/coca-cola-original.jpeg',
         items: [
           {
-            name: 'Café Árabe + dulce', price: '$2.000',
-            desc: 'Auténtico café árabe con el toque exacto de cardamomo, acompañado de dulces premium horneados. El amargor perfecto que resalta la dulzura de los postres.',
-            tag: 'Nuevo', tagHot: true,
-            video: { type: 'ig', id: 'De4ecj3tq-v' },
-            variants: ['Baklawa', 'Maamoul', 'Ceregle']
+            name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500',
+            img: 'assets/img/coca-cola-sin-azucar.jpeg', alt: 'Coca Cola Sin Azúcar',
+            rating: ''
           },
-          { name: 'Coca Cola Sabor Original 350 ml', price: '$1.500' },
-          { name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500' },
-          { name: 'Pepsi 350 ml', price: '$1.500' },
-          { name: 'Sprite 350 ml', price: '$1.500' },
-          { name: 'Monster Energy 310 ml', price: '$2.800' },
-          { name: 'Pepsi Zero 350 cc Lata', price: '$1.500' }
+          {
+            name: 'Coca Cola Sabor Original 350 ml', price: '$1.500',
+            img: 'assets/img/coca-cola-original.jpeg', alt: 'Coca Cola Sabor Original',
+            rating: '★ 100% <small>(4)</small>'
+          },
+          {
+            name: 'Ceregle', price: '$2.500',
+            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
+            img: 'assets/img/ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+            rating: '★ 91% <small>(58)</small>'
+          },
+          {
+            name: 'PEPSI ZERO 350CC LATA', price: '$1.500',
+            img: 'assets/img/pepsi-zero.jpeg', alt: 'Pepsi Zero',
+            rating: ''
+          }
+        ]
+      },
+      {
+        num: 'VI', title: 'Producto Importado', note: 'Selección especial de productos importados', img: 'assets/img/ceregle.jpeg',
+        items: [
+          {
+            name: 'Ceregle', price: '$2.500',
+            desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
+            img: 'assets/img/ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+            rating: '★ 91% <small>(58)</small>'
+          }
+        ]
+      },
+      {
+        num: 'VII', title: 'Combos', note: 'Comparte como en el Medio Oriente', img: 'assets/img/combo-1.jpeg',
+        items: [
+          {
+            name: 'Combo 1 (Ana W Bas)', price: '$9.999',
+            desc: '1 Shawarma a elección + 1 bebida + 1 dulce árabe.',
+            img: 'assets/img/combo-1.jpeg', alt: 'Combo 1 Ana W Bas',
+            rating: '★ 71% <small>(7)</small>',
+            variants: ['1 shawarma', '1 bebida', '1 dulce']
+          },
+          {
+            name: 'Combo 2 (Ana W Enta)', price: '$18.999',
+            desc: '2 Shawarmas a elección + 2 bebidas + 2 dulces árabes.',
+            img: 'assets/img/combo-2.jpeg', alt: 'Combo 2 Ana W Enta',
+            rating: '★ 100% <small>(11)</small>',
+            tag: 'Favorito', tagHot: true,
+            variants: ['2 shawarmas', '2 bebidas', '2 dulces']
+          }
         ]
       }
     ];
@@ -3042,7 +3193,7 @@
 
     /* ================= DETALLE DE PRODUCTO (página completa) ================= */
     const waTextFor = (it, selected) => {
-      let text = `Hola Delicias del Sinaí, quisiera consultar sobre: ${it.name}`;
+      let text = `Hola Delicias del Sinai, quisiera consultar sobre: ${it.name}`;
       if (selected && selected.length) text += ` (${selected.join(', ')})`;
       return 'https://wa.me/56965629891?text=' + encodeURIComponent(text);
     };
