@@ -696,7 +696,6 @@
     .historia-copy .lead em { font-style: normal; color: var(--gold-deep); font-family: var(--font-forum); font-size: 1.12em; }
     .historia-copy .text { color: var(--ink-soft); font-size: 1.5rem; margin-top: 13px; max-width: 54ch; }
 
-    .stat-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
     .hl-list { display: grid; gap: 10px; margin-top: 22px; }
     .hl-list li {
@@ -707,20 +706,7 @@
       font-style: normal; color: var(--gold-deep); font-size: 1.15rem;
       margin-top: .35em; flex-shrink: 0;
     }
-    .stat-chip {
-      display: grid; gap: 2px; padding: 13px 20px;
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: 12px; box-shadow: var(--shadow-soft);
-    }
-    .stat-chip b {
-      font-family: var(--font-forum); font-size: 2.15rem; font-weight: 400;
-      color: var(--gold-deep); line-height: 1.1;
-    }
-    .stat-chip span {
-      color: var(--muted); font-size: 1rem; letter-spacing: .2em; text-transform: uppercase;
-    }
 
-    .historia-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
 
     /* ---- SELLO — emblema simbólico de la casa ---- */
     .sello {
@@ -1614,17 +1600,6 @@
       .historia-copy .lead { font-size: 1.5rem; line-height: 1.65; }
       .hl-list { gap: 8px; margin-top: 16px; }
       .hl-list li { font-size: 1.4rem; }
-      .stat-row {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px; margin-top: 18px;
-      }
-      .stat-chip { padding: 11px 14px; border-radius: 10px; }
-      .stat-chip b { font-size: 1.85rem; }
-      .stat-chip span { font-size: .88rem; letter-spacing: .14em; }
-      .historia-actions {
-        flex-direction: column; gap: 10px; margin-top: 22px;
-      }
-      .historia-actions .btn { width: 100%; }
       .ci-side { justify-items: center; text-align: center; }
       .ci-side .orn-line { width: min(180px, 60%); margin-inline: auto; }
       .ci-side .orn-line::after { display: block; }
@@ -2069,19 +2044,6 @@
               <li><i>✦</i> Terraza para disfrutar en buena compañía</li>
             </ul>
 
-            <div class="stat-row">
-              <div class="stat-chip" data-reveal style="--d: 60ms"><b>4.4 ★</b><span>Uber Eats · 320+ reseñas</span></div>
-              <div class="stat-chip" data-reveal style="--d: 140ms"><b>1.670</b><span>Seguidores IG</span></div>
-              <div class="stat-chip" data-reveal style="--d: 220ms"><b>9–23:45</b><span>Todos los días</span></div>
-              <div class="stat-chip" data-reveal style="--d: 300ms"><b>Delivery</b><span>Uber Eats · Rappi</span></div>
-            </div>
-
-            <div class="historia-actions">
-              <button class="btn" data-carta-open data-magnetic type="button">Ver la Carta</button>
-              <a href="https://www.instagram.com/deliciasdelsinai" target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>
-                Seguir en Instagram
-              </a>
-            </div>
           </div>
         </div>
 
