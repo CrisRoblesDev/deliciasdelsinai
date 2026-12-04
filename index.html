@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="title" content="Delicias del Sinaí - Shawarma Turco en Ñuñoa">
-  <meta name="description" content="Delicias del Sinaí: Shawarma turco, falafel y comida árabe en Ñuñoa. Av. Vicuña Mackenna 1830. Carta, video y pedidos por Uber Eats y Rappi.">
+  <meta name="description" content="Delicias del Sinaí: cocina árabe, falafel y sabores del Sinaí en Ñuñoa. Av. Vicuña Mackenna 1830. Carta, videos y contacto por Uber Eats y Rappi.">
   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,11 @@
     address { font-style: normal; }
 
     html { font-size: 10px; scroll-behavior: smooth; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;          /* fallback navegadores antiguos */
+      overflow-x: clip;            /* recorta de verdad: nada de scroll lateral */
+    }
 
     body {
       background-color: var(--paper);
@@ -79,7 +84,6 @@
       font-family: var(--font-dm);
       font-size: 1.6rem;
       line-height: 1.85;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -204,11 +208,11 @@
     }
     .carta-view.turning {
       transform-origin: left center;
-      animation: pageTurn 480ms var(--ease-out) both;
+      animation: pageTurn 880ms var(--ease-out) both;
     }
     .carta-view.turning-back {
       transform-origin: right center;
-      animation: pageTurnBack 440ms var(--ease-out) both;
+      animation: pageTurnBack 820ms var(--ease-out) both;
     }
     /* la página gira como un todo: nada de stagger que la contrarreste */
     .carta-view.turning .product, .carta-view.turning-back .product {
@@ -258,9 +262,16 @@
       transition-delay: var(--d, 0ms);
     }
     [data-reveal="fade"] { transform: none; }
-    [data-reveal="left"] { transform: translateX(-32px); }
-    [data-reveal="right"] { transform: translateX(32px); }
+    /* los reveals laterales no llegan a 32px: si no, el elemento todavía oculto
+       asoma fuera del viewport y deja un trocito de scroll horizontal */
+    [data-reveal="left"] { transform: translateX(-28px); }
+    [data-reveal="right"] { transform: translateX(16px); }
     [data-reveal].in-view { opacity: 1; transform: none; }
+    /* en una columna, los reveals laterales salen del viewport: los pasamos a vertical */
+    @media (max-width: 980px) {
+      [data-reveal="left"], [data-reveal="right"] { transform: translateY(24px); }
+      [data-reveal].in-view { transform: none; }
+    }
 
     [data-words] .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; }
     [data-words] .wi {
@@ -523,6 +534,16 @@
       background: var(--card); color: var(--espresso); border-color: var(--card);
     }
     .hero .btn:hover { background: var(--paper); border-color: var(--paper); }
+    /* botón secundario del hero: contorno dorado sobre la foto */
+    .hero .btn-outline {
+      background: rgba(47, 35, 24, .34); color: var(--paper);
+      border-color: rgba(217, 185, 134, .72); backdrop-filter: blur(4px);
+    }
+    .hero .btn-outline:hover, .hero .btn-outline:focus-visible {
+      background: var(--gold-deep); border-color: var(--gold-deep); color: var(--card);
+    }
+    .hero .btn-outline ion-icon { color: var(--gold-soft); transition: color var(--t-fast); }
+    .hero .btn-outline:hover ion-icon { color: var(--card); }
 
     .hero-proof {
       display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: center;
@@ -707,10 +728,11 @@
     }
     .rr-head {
       display: flex; align-items: center; flex-wrap: wrap;
-      gap: 12px 26px; margin-bottom: 16px;
+      gap: 18px 30px; margin-bottom: 16px;
+      justify-content: center;
     }
     .rr-title { margin: 0; }
-    .rr-head .google-badge { margin-left: auto; }
+    .rr-head .google-badge { margin-left: 0; }
 
     .insta-card {
       scroll-snap-align: start;
@@ -797,43 +819,105 @@
     \*-----------------------------------*/
 
     .google-badge {
-      display: inline-flex; align-items: center; gap: 12px;
-      margin-top: 20px; padding: 12px 22px;
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 20px; padding: 14px 28px;
       background: var(--card); border: 1px solid var(--line-soft);
       border-radius: 999px; box-shadow: var(--shadow-soft);
-      color: var(--espresso-2); font-size: 1.32rem;
+      color: var(--espresso-2); font-size: 1.35rem;
+      transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+      position: relative; overflow: hidden;
     }
-    .google-badge .g { font-family: var(--font-forum); font-size: 2.15rem; color: var(--gold-deep); }
-    .google-badge .stars { color: var(--star); letter-spacing: .16em; }
-    .google-badge b { color: var(--gold-deep); }
+    .google-badge:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold-soft);
+    }
+    .google-badge .g {
+      font-family: var(--font-forum); font-size: 2.4rem; color: var(--gold-deep);
+      filter: drop-shadow(0 2px 4px rgba(179, 133, 74, .3));
+    }
+    .google-badge .stars {
+      color: var(--star); letter-spacing: .18em; font-size: 1.4rem;
+      animation: starGlow 3s ease-in-out infinite;
+    }
+    .google-badge b {
+      color: var(--gold-deep); font-weight: 700;
+    }
+    @keyframes starGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .85; transform: scale(1.08); }
+    }
 
-    .reviews-marquee {
+    .reviews-carousel {
       margin-top: 34px; padding-block: 8px 6px;
-      background: transparent; border: none;
+      position: relative;
     }
-    .reviews-marquee .marquee-track { animation-duration: 58s; }
-    .reviews-marquee .marquee-group { gap: 16px; padding-right: 16px; align-items: stretch; }
+    .reviews-track {
+      overflow: hidden; position: relative; padding-block: 10px;
+    }
+    .reviews-slides {
+      display: flex; width: 100%;
+      transition: transform 500ms var(--ease-out);
+      will-change: transform;
+    }
+    .reviews-slide {
+      flex: 0 0 100%;
+      display: flex; justify-content: center;
+    }
+    .reviews-track .quote-chip {
+      width: min(400px, 92vw);
+    }
+    .reviews-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--line-soft);
+      color: var(--gold-deep); display: grid; place-items: center;
+      box-shadow: var(--shadow-soft); z-index: 3;
+      transition: all var(--t-fast);
+    }
+    .reviews-btn ion-icon { font-size: 1.6rem; }
+    .reviews-prev { left: -14px; }
+    .reviews-next { right: -14px; }
+    .reviews-btn:hover { background: var(--gold-deep); color: var(--card); border-color: var(--gold-deep); }
+    .reviews-dots {
+      display: flex; justify-content: center; gap: 8px;
+      margin-top: 16px;
+    }
+    .reviews-dots button {
+      width: 8px; height: 8px; border-radius: 50%;
+      border: 1px solid var(--gold); background: transparent;
+      transition: background var(--t-fast), transform var(--t-fast);
+      padding: 0;
+    }
+    .reviews-dots button.active { background: var(--gold-deep); border-color: var(--gold-deep); transform: scale(1.3); }
+
+    @media (max-width: 820px) {
+      .reviews-btn { width: 38px; height: 38px; }
+      .reviews-prev { left: -6px; }
+      .reviews-next { right: -6px; }
+      .reviews-btn ion-icon { font-size: 1.4rem; }
+    }
 
     .quote-chip {
       display: grid; gap: 8px; align-content: start;
-      width: min(360px, 78vw);
-      padding: 17px 21px;
+      width: min(400px, 90vw);
+      padding: 20px 24px;
       background: var(--card); border: 1px solid var(--line-soft);
       border-radius: 14px; box-shadow: var(--shadow-soft);
     }
     .quote-chip .qc-top { display: flex; align-items: center; gap: 11px; }
-    .quote-chip .stars { color: var(--star); letter-spacing: .12em; font-size: 1.32rem; flex-shrink: 0; }
+    .quote-chip .stars { color: var(--star); letter-spacing: .12em; font-size: 1.4rem; flex-shrink: 0; }
     .quote-chip .who {
-      color: var(--espresso); font-size: 1.28rem; font-weight: 700;
+      color: var(--espresso); font-size: 1.32rem; font-weight: 700;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .quote-chip .who small {
-      color: var(--muted); font-size: .98rem; letter-spacing: .18em;
+      color: var(--muted); font-size: 1rem; letter-spacing: .18em;
       text-transform: uppercase; font-weight: 400;
     }
     .quote-chip .q {
-      color: var(--ink-soft); font-size: 1.32rem; line-height: 1.55;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      color: var(--ink-soft); font-size: 1.4rem; line-height: 1.65;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
 
     /*-----------------------------------*\
@@ -861,19 +945,6 @@
     .map-wrap iframe {
       width: 100%; height: 320px; border: 0; display: block; border-radius: 10px;
     }
-    .map-pin {
-      position: absolute; left: 50%; top: 0; z-index: 2;
-      transform: translate(-50%, -42%);
-      width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
-      background: var(--gold-deep); rotate: -45deg;
-      box-shadow: 0 0 0 0 rgba(179, 133, 74, .5); animation: pinPulse 2.2s ease-out infinite;
-      pointer-events: none;
-    }
-    .map-pin::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--card); }
-    @keyframes pinPulse {
-      0% { box-shadow: 0 0 0 0 rgba(179, 133, 74, .5); }
-      100% { box-shadow: 0 0 0 30px rgba(179, 133, 74, 0); }
-    }
 
     /*-----------------------------------*\
       #FOOTER — Visítanos
@@ -885,10 +956,12 @@
       padding-block: clamp(52px, 7vw, 84px) 26px;
     }
 
+    /* minmax(0, …) evita que la columna del mapa (iframe de Google Maps) ensanche el grid */
     .visit-grid {
-      display: grid; grid-template-columns: 1.05fr 1fr;
+      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
       gap: clamp(30px, 4.5vw, 56px); align-items: center;
     }
+    .visit-info, .visit-map { min-width: 0; }
 
     .footer-kicker {
       display: inline-flex; align-items: center; gap: 12px;
@@ -998,7 +1071,6 @@
       width: min(1120px, calc(100vw - 30px));
       height: calc(100vh - 30px);
       height: calc(100dvh - 30px);
-      max-height: 980px;
       background: var(--paper) var(--pattern) center / 300px;
       border-radius: 18px;
       border: 1px solid var(--line);
@@ -1054,8 +1126,9 @@
     .carta-view {
       position: absolute; inset: 0;
       display: none; flex-direction: column; min-height: 0;
+      opacity: 0; transition: opacity 350ms var(--ease-out);
     }
-    .carta-view.active { display: flex; }
+    .carta-view.active { display: flex; opacity: 1; }
 
     /* ---- VISTA ÍNDICE ---- */
     .index-view { padding: 26px 28px 12px; overflow-y: auto; scrollbar-width: none; }
@@ -1155,24 +1228,25 @@
     .products-view { min-height: 0; }
 
     .products-head {
-      display: flex; align-items: baseline; gap: 14px;
-      padding: 18px 28px 4px; flex-wrap: wrap;
+      display: flex; align-items: center; gap: 18px;
+      padding: 20px 28px 22px; flex-wrap: wrap;
+      border-bottom: 1px solid var(--line-soft);
     }
     .products-head .cat-count {
       display: inline-grid; place-items: center;
-      width: 62px; height: 62px; flex-shrink: 0;
+      width: 52px; height: 52px; flex-shrink: 0;
       border: 1.5px solid var(--gold-soft); border-radius: 50%;
-      background: var(--card);
-      color: var(--gold-deep); font-family: var(--font-forum); font-size: 2.55rem; line-height: 1;
+      background: var(--paper-2); color: var(--espresso-2); font-family: var(--font-forum); font-size: 2.2rem; line-height: 1;
     }
     .products-head .cat-count small { display: none; }
     .products-head h3 {
       font-family: var(--font-forum); color: var(--espresso);
-      font-size: clamp(2.2rem, 1.7rem + 1.2vw, 3rem); line-height: 1;
+      font-size: clamp(2rem, 1.6rem + 1vw, 2.8rem); line-height: 1.05;
+      letter-spacing: -.02em; font-weight: 400; margin: 0;
     }
     .products-head .cat-note {
-      margin-left: auto; color: var(--muted); font-size: 1.18rem;
-      letter-spacing: .12em; text-transform: uppercase;
+      margin-left: auto; color: var(--muted); font-size: 1.05rem;
+      letter-spacing: .16em; text-transform: uppercase;
     }
 
     .products-list {
@@ -1180,28 +1254,42 @@
       overflow-y: auto; overscroll-behavior: contain;
       padding: 12px 28px 8px;
       scrollbar-width: none;
+      display: grid; grid-template-columns: 1fr; gap: 16px;
     }
     .products-list::-webkit-scrollbar { display: none; }
 
+    /* productos: tarjetas en dos columnas también en pantallas intermedias */
+    @media (min-width: 641px) {
+      .products-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     .product {
-      display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px;
-      padding: 15px 14px;
-      border-radius: 14px; cursor: pointer;
-      opacity: 0; transform: translateY(14px);
-      transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out),
-                  background 300ms ease;
-      transition-delay: calc(var(--i, 0) * 55ms);
+      display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 16px;
+      padding: 16px 14px;
+      border: 1px solid var(--line-soft);
+      border-radius: 18px; cursor: pointer;
+      background: var(--card);
+      opacity: 0; transform: translateY(12px);
+      transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out),
+                box-shadow 220ms ease, border-color 220ms ease;
+      transition-delay: calc(var(--i, 0) * 45ms);
     }
     .carta-view.active .product { opacity: 1; transform: none; }
-    .product:not(:last-child) { border-bottom: 1px solid var(--line-soft); }
-    .product:hover { background: var(--card); }
-    .product:active { background: var(--card); }
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+      border-color: var(--gold-soft);
+    }
+    .product:active {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-soft);
+    }
 
     .product .thumb {
-      position: relative; width: 128px; height: 128px;
-      border-radius: 12px; overflow: hidden;
+      position: relative; width: 128px; height: 128px; flex-shrink: 0;
+      border-radius: 16px; overflow: hidden;
       background: var(--card); border: 1px solid var(--line-soft);
-      transition: border-color var(--t-fast), box-shadow var(--t-med);
+      transition: border-color 220ms ease, box-shadow 220ms ease;
     }
     .product:hover .thumb {
       border-color: var(--gold-soft); box-shadow: var(--shadow-soft);
@@ -1254,12 +1342,12 @@
     }
     .product h4 {
       font-family: var(--font-forum); color: var(--espresso); font-weight: 400;
-      font-size: clamp(1.85rem, 1.7rem + .4vw, 2.25rem); line-height: 1.2;
+      font-size: clamp(1.7rem, 1.6rem + .3vw, 2.1rem); line-height: 1.2;
     }
     .product .price {
       margin-left: auto; white-space: nowrap;
       font-family: var(--font-forum); color: var(--gold-deep);
-      font-size: clamp(1.65rem, 1.5rem + .4vw, 2.05rem);
+      font-size: clamp(1.55rem, 1.45rem + .3vw, 1.9rem);
       background: var(--paper-3); border: 1px solid var(--gold-soft);
       border-radius: 999px; padding: 2px 15px 3px;
     }
@@ -1337,12 +1425,12 @@
       flex: 1; min-height: 0;
       overflow-y: auto; overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch; touch-action: pan-y;
-      padding: 26px 30px 12px;
+      padding: 18px 22px 10px;
     }
 
     .detail-grid {
       display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-      gap: clamp(24px, 3.5vw, 42px); align-items: start;
+      gap: clamp(18px, 3vw, 34px); align-items: start;
       max-width: 960px; margin-inline: auto;
     }
 
@@ -1381,17 +1469,17 @@
 
     .detail-name {
       font-family: var(--font-forum); color: var(--espresso); font-weight: 400;
-      font-size: clamp(2.7rem, 2rem + 1.8vw, 3.9rem); line-height: 1.08;
-      margin-top: 8px;
+      font-size: clamp(2.4rem, 1.8rem + 1.5vw, 3.4rem); line-height: 1.08;
+      margin-top: 6px;
     }
 
     .detail-price-row {
       display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .detail-price {
       font-family: var(--font-forum); color: var(--gold-deep);
-      font-size: clamp(2.7rem, 2.1rem + 1.4vw, 3.6rem); line-height: 1;
+      font-size: clamp(2.4rem, 1.8rem + 1.2vw, 3.2rem); line-height: 1;
     }
     .detail-price.consult {
       font-family: var(--font-dm); font-size: 1.55rem;
@@ -1430,6 +1518,7 @@
       border-top: 1px solid var(--line-soft);
       background: var(--card);
     }
+    .detail-nav .nav-group { display: flex; align-items: center; gap: 10px; }
     .detail-nav .spacer { margin-left: auto; }
 
     /*-----------------------------------*\
@@ -1497,15 +1586,54 @@
 
     @media (max-width: 980px) {
       .combi-insta { grid-template-columns: 1fr; }
-      .historia-grid { grid-template-columns: 1fr; }
+      .historia-grid { grid-template-columns: 1fr; gap: 24px; }
       .historia-photo .frame { aspect-ratio: 16 / 10.5; }
-      .historia-photo .badge { right: 14px; bottom: -18px; }
+      .historia-photo .badge {
+        right: 12px; bottom: -14px;
+        padding: 10px 16px; border-radius: 10px;
+      }
+      .historia-photo .badge b { font-size: 1.95rem; }
+      .historia-photo .badge span { font-size: .9rem; }
+      .photo-caption { margin-top: 22px; font-size: 1.1rem; }
+      .historia-copy h2 { margin-block: 6px 10px; }
+      .historia-copy .lead { font-size: 1.5rem; line-height: 1.65; }
+      .hl-list { gap: 8px; margin-top: 16px; }
+      .hl-list li { font-size: 1.4rem; }
+      .stat-row {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px; margin-top: 18px;
+      }
+      .stat-chip { padding: 11px 14px; border-radius: 10px; }
+      .stat-chip b { font-size: 1.85rem; }
+      .stat-chip span { font-size: .88rem; letter-spacing: .14em; }
+      .historia-actions {
+        flex-direction: column; gap: 10px; margin-top: 22px;
+      }
+      .historia-actions .btn { width: 100%; }
+      .ci-side { justify-items: center; text-align: center; }
+      .ci-side .orn-line { width: min(180px, 60%); margin-inline: auto; }
+      .ci-side .orn-line::after { display: block; }
+      .ci-side .btn { width: 100%; }
       .visit-grid { grid-template-columns: 1fr; }
       .visit-map .map-wrap iframe { height: 260px; }
       .footer-links { margin-left: 0; }
     }
 
     @media (max-width: 820px) {
+      .topbar { display: none; }
+      .delivery-row {
+        flex-wrap: nowrap; gap: 6px;
+        overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .delivery-row::-webkit-scrollbar { display: none; }
+      .delivery-chip {
+        flex: 0 0 auto;
+        padding: 8px 12px; font-size: 1rem;
+        letter-spacing: .08em; gap: 6px; min-height: 38px;
+      }
+      .delivery-chip ion-icon { font-size: 1.4rem; }
       .topbar .inner { gap: 12px; font-size: 1.1rem; }
       .topbar .hide-sm { display: none !important; }
       .navbar, .header-cta { display: none; }
@@ -1516,9 +1644,33 @@
 
     @media (max-width: 720px) {
       .container { width: min(1160px, 100% - 28px); }
-      .hero-actions .btn { flex: 1 1 100%; }
+      .hero { min-height: 100svh; }
+      .hero-content {
+        padding: clamp(36px, 5vh, 60px) 20px clamp(110px, 16vh, 150px);
+      }
+      .hero h1 { font-size: clamp(2.4rem, 7.5vw, 3.2rem); margin-block: 12px 6px; }
+      .hero .lead { font-size: 1.4rem; margin-top: 10px; line-height: 1.6; }
+      .hero-kicker { font-size: 1rem; letter-spacing: .35em; }
+      .hero-kicker::before, .hero-kicker::after { width: 22px; }
+      .hero-actions {
+        margin-top: 16px; gap: 9px;
+        display: grid; grid-template-columns: 1fr 1fr; align-items: stretch;
+      }
+      .hero-actions .btn {
+        padding: 11px 14px; font-size: 1.12rem; letter-spacing: 1.4px;
+        min-height: 46px; white-space: nowrap;
+      }
+      .hero-actions .btn ion-icon { font-size: 1.7rem; }
+      .hero-proof { font-size: 1.1rem; gap: 8px; margin-top: 14px; }
+      .hero-tags { gap: 6px; margin-top: 14px; }
+      .hero-tags span { font-size: .95rem; padding: 4px 11px; letter-spacing: .14em; }
       .hero-caption { display: none; }
-      .hero-content { padding-bottom: clamp(84px, 11vh, 120px); }
+      .hero-dots { bottom: 22px; gap: 10px; }
+      .hero-dots button { width: 9px; height: 9px; }
+      .hero-scroll {
+        right: auto; left: 50%; transform: translateX(-50%);
+        bottom: 52px; font-size: .95rem;
+      }
 
       /* detalle producto móvil */
       .detail-scroll { padding: 16px 14px 8px; }
@@ -1531,9 +1683,17 @@
       .detail-vlabel { margin-top: 17px; }
       .detail-actions { margin-top: 20px; }
       .detail-actions .btn { flex: 1 1 100%; }
-      .detail-nav { padding: 9px 12px 12px; }
+      .detail-nav {
+        padding: 8px 10px 10px; gap: 6px;
+        justify-content: space-between; align-items: center;
+        flex-wrap: nowrap;
+      }
       .detail-nav .t { display: none; }
-      .detail-nav .nav-btn { padding: 10px 13px; }
+      .detail-nav .nav-btn { padding: 9px 12px; min-height: 40px; }
+      .detail-nav .nav-group {
+        display: flex; align-items: center; gap: 6px;
+      }
+      .detail-nav .nav-group.spacer { margin-left: 0; }
 
       /* carta móvil */
       .carta-frame {
@@ -1567,15 +1727,60 @@
       .products-nav .nav-btn { padding: 10px 13px; }
     }
 
-    @media (max-width: 520px) {
-      .hero-scroll { display: none; }
+    /* ----- Insta stack (solo móvil) ----- */
+    @media (max-width: 640px) {
       .ci-grid {
-        grid-auto-flow: column; grid-auto-columns: min(290px, 82vw);
-        overflow-x: auto; scroll-snap-type: x mandatory;
-        scrollbar-width: none;
+        position: relative;
+        display: block;
+        height: 340px;
+        margin-top: 8px;
+        perspective: 1200px;
       }
-      .ci-grid::-webkit-scrollbar { display: none; }
-      .ci-grid .insta-card { scroll-snap-align: start; }
+      .ci-grid .insta-card {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column;
+        transition: transform 600ms var(--ease-out), opacity 600ms var(--ease-out);
+        transform-origin: center bottom;
+        will-change: transform, opacity;
+      }
+      .ci-grid .insta-card[data-pos="0"] {
+        z-index: 4; transform: translateY(0) scale(1) rotate(0deg); opacity: 1;
+      }
+      .ci-grid .insta-card[data-pos="1"] {
+        z-index: 3; transform: translateY(14px) scale(.95) rotate(-2deg); opacity: .85;
+      }
+      .ci-grid .insta-card[data-pos="2"] {
+        z-index: 2; transform: translateY(26px) scale(.9) rotate(2deg); opacity: .6;
+      }
+      .ci-grid .insta-card[data-pos="3"] {
+        z-index: 1; transform: translateY(36px) scale(.86) rotate(-1deg); opacity: .35;
+      }
+      .ci-grid .insta-card.leaving {
+        z-index: 5;
+        transform: translate(-30%, -12%) rotate(-12deg) scale(.96);
+        opacity: 0;
+      }
+      .ci-dots {
+        display: flex; justify-content: center; gap: 8px; margin-top: 14px;
+      }
+      .ci-dots button {
+        width: 8px; height: 8px; border-radius: 50%;
+        border: 1px solid var(--gold); background: transparent;
+        transition: background var(--t-fast), transform var(--t-fast);
+      }
+      .ci-dots button.active { background: var(--gold-deep); transform: scale(1.3); }
+      .ci-stack-wrap { position: relative; }
+    }
+    @media (min-width: 641px) {
+      .ci-dots { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .hero-scroll {
+        display: flex;
+        right: auto; left: 50%; transform: translateX(-50%);
+        bottom: 52px; font-size: .95rem; letter-spacing: .28em;
+      }
       .quote-chip { width: min(300px, 78vw); }
       .visit-map .map-wrap iframe { height: 230px; }
       .fab-wa { padding: 12px 15px; }
@@ -1664,8 +1869,8 @@
         </ul>
       </nav>
 
-      <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn btn-sm header-cta" data-magnetic>
-        Pedidos
+      <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn btn-sm header-cta" data-magnetic>
+        WhatsApp
       </a>
 
       <button class="nav-open-btn" aria-label="Abrir menú" data-nav-toggler>
@@ -1698,19 +1903,10 @@
     <section class="hero" id="home" aria-label="Inicio">
       <ul class="hero-slider" data-hero-slider>
         <li class="hero-slide active" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/banner.webp" class="img-cover" alt="Shawarma asado al carbón"></div>
-        </li>
-        <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/local.webp" class="img-cover" alt="Nuestro local en Vicuña Mackenna 1830"></div>
-        </li>
-        <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/surtido-dulces.webp" class="img-cover" alt="Surtido de dulces árabes"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local.jpg" class="img-cover" alt="El local de Delicias del Sinaí iluminado al anochecer"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
           <div class="sb" data-hero-parallax="10"><img src="assets/img/platos.jpg" class="img-cover" alt="Platos árabes para compartir"></div>
-        </li>
-        <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/shawarma-pollo.webp" class="img-cover" alt="Shawarma de pollo con papas"></div>
         </li>
       </ul>
 
@@ -1722,16 +1918,16 @@
         <p class="hero-kicker" data-reveal="fade">Cocina árabe · Ñuñoa</p>
         <h1 class="display-1" data-words>El sabor del Sinaí <span class="gold">en tu mesa</span></h1>
         <p class="lead" data-reveal="fade" style="--d: 120ms">
-          Shawarmas asados al carbón, falafel casero y dulces árabes hechos
+          Sabores auténticos del Sinaí, falafel casero y dulces árabes hechos
           con recetas de familia. Bienvenido a nuestra mesa.
         </p>
 
         <div class="hero-actions">
-          <button class="btn" data-carta-open data-magnetic type="button">
-            Ver Menú
+          <button type="button" class="btn btn-gold" data-carta-open data-magnetic aria-label="Ver la carta de Delicias del Sinaí">
+            <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon> Ver Carta
           </button>
-          <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="btn btn-gold" data-magnetic>
-            Pedir Ahora
+          <a href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="btn btn-outline" data-magnetic aria-label="Contactar por WhatsApp">
+            <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon> WhatsApp
           </a>
         </div>
 
@@ -1752,19 +1948,13 @@
       </div>
 
       <div class="hero-caption" aria-hidden="true">
-        <span class="hc active" data-hero-caption><i>✦</i> Shawarma asado al carbón</span>
-        <span class="hc" data-hero-caption><i>✦</i> Nuestro local · Vicuña Mackenna 1830</span>
-        <span class="hc" data-hero-caption><i>✦</i> Dulces árabes de origen egipcio</span>
+        <span class="hc active" data-hero-caption><i>✦</i> Tradición del Sinaí en Ñuñoa</span>
         <span class="hc" data-hero-caption><i>✦</i> Platos para compartir</span>
-        <span class="hc" data-hero-caption><i>✦</i> El favorito de la casa</span>
       </div>
 
       <div class="hero-dots" data-hero-dots>
         <button type="button" class="active" aria-label="Foto 1"></button>
         <button type="button" aria-label="Foto 2"></button>
-        <button type="button" aria-label="Foto 3"></button>
-        <button type="button" aria-label="Foto 4"></button>
-        <button type="button" aria-label="Foto 5"></button>
       </div>
 
       <a class="hero-scroll" href="#historia" aria-label="Seguir leyendo">
@@ -1804,7 +1994,7 @@
         <div class="historia-grid">
           <div class="historia-photo" data-reveal="left">
             <div class="frame">
-              <img class="photo" src="assets/img/local.webp" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
+              <img class="photo" src="assets/img/local.jpg" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830">
               <div class="badge">
                 <b>Nueva Terraza</b>
                 <span>Desde octubre 2026</span>
@@ -1818,7 +2008,7 @@
             <h2 class="headline-1" data-words>Del Sinaí a Ñuñoa</h2>
             <div class="orn-line" data-reveal="fade"><i>✦</i></div>
             <p class="lead" data-reveal="fade">
-              Tras 5 años de trámites y paciencia, <em>Ahmed Hassan</em> por fin pudo
+              Tras 5 años de trámites y paciencia, nuestra familia por fin pudo
               traer el auténtico sabor del Sinaí a los vecinos de Ñuñoa.
             </p>
 
@@ -1858,7 +2048,8 @@
             </a>
           </div>
 
-          <div class="ci-grid">
+          <div class="ci-stack-wrap">
+            <div class="ci-grid" data-ci-grid>
             <a class="insta-card" href="https://www.instagram.com/p/DcKQlFvDT7N" target="_blank" rel="noopener">
               <div class="meta">
                 <span class="glyph"><ion-icon name="images-outline"></ion-icon></span>
@@ -1898,6 +2089,8 @@
               <blockquote>“¡Qué mejor manera de celebrar que inaugurando nuestra nueva terraza con la primera de muchas fiestas juntos! 🥂✨”</blockquote>
               <span class="go">Ver en Instagram <ion-icon name="arrow-forward"></ion-icon></span>
             </a>
+            </div>
+            <div class="ci-dots" data-ci-dots aria-label="Publicaciones de Instagram"></div>
           </div>
         </div>
       </div>
@@ -1915,45 +2108,38 @@
           </div>
         </div>
 
-        <div class="marquee reviews-marquee" aria-label="Reseñas de clientes">
-          <div class="marquee-track">
-            <div class="marquee-group">
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
-                <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
+        <div class="reviews-carousel" aria-label="Reseñas de clientes">
+          <div class="reviews-track" data-reviews-track>
+            <div class="reviews-slides" data-reviews-slides>
+              <div class="reviews-slide">
+                <div class="quote-chip">
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
+                  <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
+                </div>
               </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
-                <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
+              <div class="reviews-slide">
+                <div class="quote-chip">
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
+                  <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
+                </div>
               </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
-                <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
+              <div class="reviews-slide">
+                <div class="quote-chip">
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
+                  <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
+                </div>
               </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
-                <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
-              </div>
-            </div>
-            <div class="marquee-group" aria-hidden="true">
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Oscar Hernández <small>Google</small></span></div>
-                <p class="q">“Uno de los mejores shawarmas que he probado en mi vida, 10/10. El pollo está jugoso y las especias tienen ese toque especial.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Jose Manuel Jara Ossa <small>Google</small></span></div>
-                <p class="q">“Lejos de los mejores shawarmas que he comido, 10/10. El combo 2 es perfecto para compartir.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Camilo López <small>Google</small></span></div>
-                <p class="q">“Perfectamente elaborados sus pita shawarma y unos caseros falafels. Servicio impecable.”</p>
-              </div>
-              <div class="quote-chip">
-                <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
-                <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
+              <div class="reviews-slide">
+                <div class="quote-chip">
+                  <div class="qc-top"><span class="stars">★★★★★</span><span class="who">Sawab Zenib <small>Rappi</small></span></div>
+                  <p class="q">“Aburridos de los churrascos y completos quisimos probar los shawarmas y ¡ahora somos fan!”</p>
+                </div>
               </div>
             </div>
           </div>
+          <button class="reviews-btn reviews-prev" data-reviews-prev type="button" aria-label="Reseña anterior"><ion-icon name="chevron-back-outline"></ion-icon></button>
+          <div class="reviews-dots" data-reviews-dots></div>
+          <button class="reviews-btn reviews-next" data-reviews-next type="button" aria-label="Siguiente reseña"><ion-icon name="chevron-forward-outline"></ion-icon></button>
         </div>
       </div>
     </section>
@@ -1968,8 +2154,8 @@
           <p class="footer-kicker" data-reveal="fade">Visítanos</p>
           <h2 class="footer-title" data-words>En el corazón de Ñuñoa</h2>
           <p class="visit-lead" data-reveal="fade">
-            Fácil acceso para pedidos y recogida, y con nueva terraza para disfrutar
-            en el lugar. Estamos abiertos todos los días.
+            Ven a disfrutar nuestra cocina y la nueva terraza. Estamos abiertos
+            todos los días.
           </p>
 
           <ul class="visit-list" data-reveal>
@@ -1994,7 +2180,7 @@
             <a class="delivery-chip" href="https://www.rappi.cl/restaurantes/900036459-delicias-del-sinai" target="_blank" rel="noopener">
               <ion-icon name="cube-outline"></ion-icon> Rappi
             </a>
-            <a class="delivery-chip" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">
+            <a class="delivery-chip" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener">
               <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
             </a>
             <span class="delivery-chip" style="cursor: default;">
@@ -2005,9 +2191,8 @@
 
         <div class="visit-map" data-reveal="right">
           <div class="map-wrap">
-            <span class="map-pin" aria-hidden="true"></span>
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2292.3548134507265!2d-70.6261697!3d-33.4676359!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9cc12a5a8c4e7a0f%3A0x6e0c5e8a5a5a5a5a!2sDelicias%20del%20Sinai!5e0!3m2!1ses!2sch!4v1699999999999!5m2!1ses!2sch"
+              src="https://www.google.com/maps?q=Av.+Vicuña+Mackenna+1830,+Ñuñoa,+Santiago&output=embed&z=18"
               title="Mapa: Delicias del Sinaí, Av. Vicuña Mackenna 1830, Ñuñoa"
               loading="lazy" allowfullscreen></iframe>
           </div>
@@ -2042,9 +2227,9 @@
   </footer>
 
   <!-- WHATSAPP FAB -->
-  <a class="fab-wa" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+  <a class="fab-wa" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
     <ion-icon name="logo-whatsapp"></ion-icon>
-    <span class="fab-label">Pedir</span>
+    <span class="fab-label">WhatsApp</span>
   </a>
 
   <!-- BACK TO TOP -->
@@ -2091,7 +2276,7 @@
           <div class="index-foot">
             <span>Carta 2026</span>
             <span>·</span>
-            <a href="https://wa.me/56965629891" target="_blank" rel="noopener">Pedidos WhatsApp</a>
+            <a href="https://wa.me/56965629891" target="_blank" rel="noopener">WhatsApp</a>
             <span>·</span>
             <span>8:00 – 00:00</span>
           </div>
@@ -2118,8 +2303,8 @@
               <button class="nav-btn" data-cat-next type="button">
                 <span class="t" data-next-label>Siguiente</span><ion-icon name="chevron-forward"></ion-icon>
               </button>
-              <a class="nav-btn" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" style="background: var(--espresso); color: var(--paper); border-color: var(--espresso);">
-                <ion-icon name="logo-whatsapp"></ion-icon><span class="t">Pedir</span>
+              <a class="nav-btn" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" style="background: var(--espresso); color: var(--paper); border-color: var(--espresso);">
+                <ion-icon name="logo-whatsapp"></ion-icon><span class="t">WhatsApp</span>
               </a>
             </div>
           </div>
@@ -2138,8 +2323,8 @@
               <button class="nav-btn" data-item-next type="button">
                 <span class="t">Siguiente</span><ion-icon name="chevron-forward"></ion-icon>
               </button>
-              <a class="nav-btn" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" style="background: var(--espresso); color: var(--paper); border-color: var(--espresso);">
-                <ion-icon name="logo-whatsapp"></ion-icon><span class="t">Pedir</span>
+              <a class="nav-btn" href="https://wa.me/56965629891?text=Hola%20Delicias%20del%20Sinai%2C%20quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" style="background: var(--espresso); color: var(--paper); border-color: var(--espresso);">
+                <ion-icon name="logo-whatsapp"></ion-icon><span class="t">WhatsApp</span>
               </a>
             </div>
           </div>
@@ -2210,6 +2395,53 @@
       } else {
         play();
       }
+    })();
+
+    /* ================= CARRUSEL DE RESEÑAS ================= */
+    (function reviewsCarousel() {
+      const track = document.querySelector('[data-reviews-track]');
+      const slides = document.querySelector('[data-reviews-slides]');
+      const prevBtn = document.querySelector('[data-reviews-prev]');
+      const nextBtn = document.querySelector('[data-reviews-next]');
+      const dotsWrap = document.querySelector('[data-reviews-dots]');
+      if (!track || !slides || !prevBtn || !nextBtn || !dotsWrap) return;
+      const chips = Array.from(track.querySelectorAll('.quote-chip'));
+      if (chips.length < 2) return;
+      let cur = 0, timer = null;
+
+      dotsWrap.innerHTML = chips.map((_, i) =>
+        `<button type="button" data-reviews-dot="${i}" aria-label="Reseña ${i + 1}"></button>`
+      ).join('');
+      const dots = Array.from(dotsWrap.querySelectorAll('[data-reviews-dot]'));
+
+      const apply = () => {
+        slides.style.transform = `translateX(-${cur * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+      };
+
+      const go = (i) => {
+        cur = (i + chips.length) % chips.length;
+        apply();
+      };
+
+      const play = () => {
+        if (reducedMotion) return;
+        clearInterval(timer);
+        timer = setInterval(() => go(cur + 1), 5000);
+      };
+
+      prevBtn.addEventListener('click', () => { go(cur - 1); play(); });
+      nextBtn.addEventListener('click', () => { go(cur + 1); play(); });
+      dots.forEach((d) => d.addEventListener('click', () => {
+        go(Number(d.dataset.reviewsDot));
+        play();
+      }));
+
+      track.addEventListener('mouseenter', () => clearInterval(timer));
+      track.addEventListener('mouseleave', play);
+
+      apply();
+      play();
     })();
 
     /* ================= BRASAS DORADAS ================= */
@@ -2635,6 +2867,7 @@
     const nextLabel = document.querySelector('[data-next-label]');
 
     let currentCat = 0;
+    let lastCat = 0;
     let currentItem = 0;
     let lastFocused = null;
 
@@ -2656,12 +2889,8 @@
                </button>` : ''}
            </div>`
         : `<div class="thumb thumb-ornament">${ornamentSVG}</div>`;
-
       const priceClass = it.price === 'Consultar' ? ' price consult' : ' price';
-      const chips = [
-        it.tag ? `<span class="chip${it.tagHot ? ' tag-hot' : ' tag'}">${it.tag}</span>` : '',
-        ...(it.variants || []).map((v) => `<span class="chip">${v}</span>`)
-      ].join('');
+      const tag = it.tag ? `<span class="chip${it.tagHot ? ' tag-hot' : ' tag'}">${it.tag}</span>` : '';
 
       return `
         <li class="product" style="--i:${j}" data-item="${j}" tabindex="0" role="button" aria-label="Ver ${it.name}">
@@ -2675,7 +2904,7 @@
             </div>
             ${it.desc ? `<p class="desc">${it.desc}</p>` : ''}
             ${it.rating ? `<span class="p-rating">${it.rating}</span>` : ''}
-            ${chips ? `<div class="variants">${chips}</div>` : ''}
+            ${tag ? `<div class="variants">${tag}</div>` : ''}
             ${it.video && it.video.type === 'ig' && !it.img ? `
               <a class="product-link" href="https://www.instagram.com/p/${it.video.id}" target="_blank" rel="noopener">
                 Ver foto en Instagram <ion-icon name="open-outline"></ion-icon>
@@ -2732,6 +2961,7 @@
     };
 
     const setCategory = (index) => {
+      lastCat = currentCat;
       currentCat = (index + MENU.length) % MENU.length;
       const cat = MENU[currentCat];
 
@@ -2765,10 +2995,11 @@
 
       showView('products');
 
-      /* animación de pasar página */
+      /* animación de pasar página según dirección */
+      const forward = currentCat > lastCat || (currentCat === 0 && lastCat === MENU.length - 1);
       viewProducts.classList.remove('turning', 'turning-back');
       void viewProducts.offsetHeight;
-      viewProducts.classList.add('turning');
+      viewProducts.classList.add(forward ? 'turning' : 'turning-back');
     };
 
     /* clic en tarjeta de categoría */
@@ -2812,7 +3043,7 @@
 
     /* ================= DETALLE DE PRODUCTO (página completa) ================= */
     const waTextFor = (it, selected) => {
-      let text = `Hola Delicias del Sinaí, quiero pedir: ${it.name}`;
+      let text = `Hola Delicias del Sinaí, quisiera consultar sobre: ${it.name}`;
       if (selected && selected.length) text += ` (${selected.join(', ')})`;
       return 'https://wa.me/56965629891?text=' + encodeURIComponent(text);
     };
@@ -2843,13 +3074,12 @@
             </div>
             ${it.tag ? `<div class="detail-tag-row"><span class="chip${it.tagHot ? ' tag-hot' : ' tag'}">${it.tag}</span></div>` : ''}
             ${it.desc ? `<p class="detail-desc">${it.desc}</p>` : ''}
-            ${chips ? `<p class="detail-vlabel">Personaliza tu pedido</p><div class="detail-variants">${chips}</div>` : ''}
+            ${chips ? `<div class="detail-variants" style="margin-top: 18px;">${chips}</div>` : ''}
             <div class="detail-actions">
               <a class="btn btn-gold" data-wa-link href="${waTextFor(it, [])}" target="_blank" rel="noopener">
-                <ion-icon name="logo-whatsapp"></ion-icon> Pedir por WhatsApp
+                <ion-icon name="logo-whatsapp"></ion-icon> WhatsApp
               </a>
               ${it.video ? `<button class="btn btn-ghost" type="button" data-vtype="${it.video.type}" data-vid="${it.video.id}"><ion-icon name="play-circle-outline"></ion-icon> Ver video</button>` : ''}
-              ${it.video && it.video.type === 'ig' ? `<a class="btn btn-ghost" href="https://www.instagram.com/p/${it.video.id}" target="_blank" rel="noopener"><ion-icon name="logo-instagram"></ion-icon> Instagram</a>` : ''}
             </div>
           </div>
         </div>`;
@@ -2948,6 +3178,76 @@
         sections.forEach((s) => sectionObserver.observe(s));
       }
     } catch (err) { /* noop */ }
+
+    /* ================= INSTAGRAM STACK (móvil) ================= */
+    (function instaStack() {
+      const grid = document.querySelector('[data-ci-grid]');
+      const dotsWrap = document.querySelector('[data-ci-dots]');
+      if (!grid || !dotsWrap) return;
+      const cards = Array.from(grid.querySelectorAll('.insta-card'));
+      if (cards.length < 2) return;
+      let cur = 0;
+      let timer = null;
+
+      dotsWrap.innerHTML = cards.map((_, i) =>
+        `<button type="button" data-ci-dot="${i}" aria-label="Publicación ${i + 1}"></button>`
+      ).join('');
+      const dots = Array.from(dotsWrap.querySelectorAll('[data-ci-dot]'));
+
+      const apply = () => {
+        cards.forEach((c, i) => {
+          const rel = (i - cur + cards.length) % cards.length;
+          c.setAttribute('data-pos', String(rel));
+          c.classList.remove('leaving');
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+      };
+
+      const go = (i) => {
+        const prev = cur;
+        cur = (i + cards.length) % cards.length;
+        const leavingCard = cards[prev];
+        leavingCard.classList.add('leaving');
+        setTimeout(() => leavingCard.classList.remove('leaving'), 600);
+        apply();
+      };
+
+      const play = () => {
+        if (reducedMotion) return;
+        clearInterval(timer);
+        timer = setInterval(() => go(cur + 1), 4200);
+      };
+
+      const isMobile = () => window.matchMedia('(max-width: 640px)').matches;
+
+      dots.forEach((d) => d.addEventListener('click', () => {
+        if (!isMobile()) return;
+        go(Number(d.dataset.ciDot));
+        play();
+      }));
+
+      let touchX = 0;
+      grid.addEventListener('touchstart', (e) => {
+        if (!isMobile()) return;
+        touchX = e.touches[0].clientX;
+      }, { passive: true });
+      grid.addEventListener('touchend', (e) => {
+        if (!isMobile()) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) {
+          go(cur + (dx < 0 ? 1 : -1));
+          play();
+        }
+      }, { passive: true });
+
+      apply();
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((en) => {
+          if (en[0].isIntersecting && isMobile()) play();
+          else clearInterval(timer);
+        }, { threshold: 0.25 }).observe(grid);
+      }
+    })();
 
     /* ================= year ================= */
     const yearEl = document.querySelector('[data-year]');
