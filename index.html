@@ -1592,27 +1592,16 @@
       #MEDIA QUERIES
     \*-----------------------------------*/
 
-    /* productos: tarjetas en 4 columnas (escritorio) */
+    /* productos en escritorio: filas de carta elegantes (sin tarjetas alargadas) */
     @media (min-width: 981px) {
-      .products-panel {
-        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 18px; align-content: start;
-      }
       .product {
-        display: block; padding: 0; overflow: hidden;
-        background: var(--card); border: 1px solid var(--line-soft);
-        border-radius: 16px;
+        grid-template-columns: 152px minmax(0, 1fr);
+        gap: 22px;
+        padding: 17px 14px;
       }
-      .carta-view.active .product:hover {
-        transform: translateY(-4px); box-shadow: var(--shadow-lift);
-        border-color: var(--gold-soft);
-      }
-      .product .thumb {
-        width: 100%; height: auto; aspect-ratio: 16 / 10;
-        border-radius: 0; border: none; border-bottom: 1px solid var(--line-soft);
-      }
-      .product .p-body { padding: 15px 18px 18px; }
-      .product .p-head { flex-wrap: wrap; }
+      .product .thumb { width: 152px; height: 152px; }
+      .product h4 { font-size: 2.35rem; }
+      .product .desc { font-size: 1.45rem; }
     }
 
     @media (max-width: 980px) {
@@ -1934,25 +1923,19 @@
     <section class="hero" id="home" aria-label="Inicio">
       <ul class="hero-slider" data-hero-slider>
         <li class="hero-slide active" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-1.jpeg" class="img-cover" alt="El local de Delicias del Sinai iluminado al anochecer"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-1.jpg" class="img-cover" alt="Shawarma asándose sobre el carbón"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-2.jpeg" class="img-cover" alt="Platos árabes para compartir"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/local.jpg" class="img-cover" alt="Fachada de Delicias del Sinaí en Vicuña Mackenna 1830"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-3.jpeg" class="img-cover" alt="Shawarma artesanal recién preparado"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/banner.jpg" class="img-cover" alt="Vitrina de dulces árabes hechos en casa"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-4.jpeg" class="img-cover" alt="Dulces árabes tradicionales"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/local-noche.jpg" class="img-cover" alt="El local iluminado al anochecer"></div>
         </li>
         <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-5.jpeg" class="img-cover" alt="Terraza y ambiente del local"></div>
-        </li>
-        <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-6.jpeg" class="img-cover" alt="Falafel crujiente y hummus casero"></div>
-        </li>
-        <li class="hero-slide" data-hero-slide>
-          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local-7.jpeg" class="img-cover" alt="Combos para compartir en familia"></div>
+          <div class="sb" data-hero-parallax="10"><img src="assets/img/hero-local.jpg" class="img-cover" alt="La nueva terraza con las luces encendidas"></div>
         </li>
       </ul>
 
@@ -1995,13 +1978,11 @@
       </div>
 
       <div class="hero-caption" aria-hidden="true">
-        <span class="hc active" data-hero-caption><i>✦</i> Tradición del Sinai en Santiago</span>
-        <span class="hc" data-hero-caption><i>✦</i> Platos para compartir</span>
-        <span class="hc" data-hero-caption><i>✦</i> Shawarma artesanal recién preparado</span>
-        <span class="hc" data-hero-caption><i>✦</i> Dulces árabes tradicionales</span>
-        <span class="hc" data-hero-caption><i>✦</i> Terraza y ambiente del local</span>
-        <span class="hc" data-hero-caption><i>✦</i> Falafel crujiente y hummus casero</span>
-        <span class="hc" data-hero-caption><i>✦</i> Combos para compartir en familia</span>
+        <span class="hc active" data-hero-caption><i>✦</i> Shawarma asado al carbón</span>
+        <span class="hc" data-hero-caption><i>✦</i> Nuestro local · Vicuña Mackenna 1830</span>
+        <span class="hc" data-hero-caption><i>✦</i> Dulces árabes hechos en casa</span>
+        <span class="hc" data-hero-caption><i>✦</i> El local al anochecer</span>
+        <span class="hc" data-hero-caption><i>✦</i> Nueva terraza bajo las luces</span>
       </div>
 
       <div class="hero-dots" data-hero-dots>
@@ -2010,8 +1991,6 @@
         <button type="button" aria-label="Foto 3"></button>
         <button type="button" aria-label="Foto 4"></button>
         <button type="button" aria-label="Foto 5"></button>
-        <button type="button" aria-label="Foto 6"></button>
-        <button type="button" aria-label="Foto 7"></button>
       </div>
 
       <a class="hero-scroll" href="#historia" aria-label="Seguir leyendo">
@@ -2049,7 +2028,7 @@
         <div class="historia-grid">
            <div class="historia-photo" data-reveal="left">
             <div class="frame">
-              <img class="photo" src="assets/img/hero-local-1.jpeg" alt="Nuestro local: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830, Santiago">
+              <img class="photo" src="assets/img/local-noche.jpg" alt="Nuestro local iluminado al anochecer: esfinge, pirámides y caravana de camellos en Vicuña Mackenna 1830, Santiago">
               <div class="badge">
                 <b>Nueva Terraza</b>
                 <span>Desde octubre 2026</span>
@@ -2726,19 +2705,19 @@
     /* ================= LA CARTA (datos) ================= */
     const MENU = [
       {
-        num: 'I', title: 'Artículos Destacados', note: 'Los favoritos de nuestros clientes', img: 'assets/img/shawarma-pollo.jpeg',
+        num: 'I', title: 'Artículos Destacados', note: 'Los favoritos de nuestros clientes', img: 'assets/img/hero-1.jpg',
         items: [
           {
             name: 'Shawarma de pollo', price: '$8.999',
             desc: 'Pan pita árabe con hummus cremoso, lechuga, tomate, cebolla morada, salsa de ajo y jugoso pollo marinado en especias del Sinaí.',
-            img: 'assets/img/shawarma-pollo.jpeg', alt: 'Shawarma de pollo',
+            img: 'assets/img/shawarma-pollo.webp', alt: 'Shawarma de pollo',
             rating: '★ 87% <small>(88)</small>',
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
           },
           {
             name: 'Combo 2 (Ana W Enta)', price: '$18.999',
             desc: '2 Shawarmas a elección + 2 bebidas + 2 dulces árabes.',
-            img: 'assets/img/combo-2.jpeg', alt: 'Combo 2 Ana W Enta',
+            img: 'assets/img/combo-4.webp', alt: 'Combo 2 Ana W Enta',
             rating: '★ 100% <small>(11)</small>',
             tag: 'Favorito', tagHot: true,
             variants: ['2 shawarmas', '2 bebidas', '2 dulces']
@@ -2746,21 +2725,20 @@
           {
             name: 'Shawarma Mix', price: '$12.000',
             desc: 'Pan pita árabe, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
-            img: 'assets/img/shawarma-mix.jpeg', alt: 'Shawarma mixto',
+            img: 'assets/img/shawarma-mixto.webp', alt: 'Shawarma mixto',
             rating: '★ 100% <small>(12)</small>',
             variants: ['Pollo', 'Carne', 'Kebab', 'Mixto', 'Tabulé incluido']
           },
           {
             name: 'Shawarma de carne', price: '$11.000',
             desc: 'Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y carne de vacuno condimentada con especias del Sinaí.',
-            img: 'assets/img/shawarma-carne.jpeg', alt: 'Shawarma de carne',
             rating: '★ 100% <small>(9)</small>',
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
           },
           {
             name: 'Shawarma de kebab', price: '$8.999',
             desc: 'Pan pita árabe relleno de cremoso hummus, lechuga fresca, tomate, cebolla morada, un toque de sumac y jugosa carne molida de cordero y vacuno asada a las brasas con especias originales del Sinaí.',
-            img: 'assets/img/shawarma-kebab.jpeg', alt: 'Shawarma de kebab',
+            img: 'assets/img/kebab.webp', alt: 'Shawarma de kebab',
             rating: '★ 86% <small>(100)</small>',
             tag: 'A las brasas', tagHot: true,
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Picante']
@@ -2768,14 +2746,14 @@
           {
             name: 'Combo 1 (Ana W Bas)', price: '$9.999',
             desc: '1 Shawarma a elección + 1 bebida + 1 dulce árabe.',
-            img: 'assets/img/combo-1.jpeg', alt: 'Combo 1 Ana W Bas',
+            img: 'assets/img/combo-1.webp', alt: 'Combo 1 Ana W Bas',
             rating: '★ 71% <small>(7)</small>',
             variants: ['1 shawarma', '1 bebida', '1 dulce']
           },
           {
             name: 'Shawarma de falafel', price: '$7.999',
             desc: 'Nuestra opción vegetariana estrella: Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos con especias del Sinaí. Opción vegetariana.',
-            img: 'assets/img/shawarma-falafel.jpeg', alt: 'Shawarma de falafel',
+            img: 'assets/img/shawarma-falafel.webp', alt: 'Shawarma de falafel',
             rating: '★ 89% <small>(48)</small>',
             tag: 'Vegetariano',
             variants: ['Extra hummus', 'Extra salsa de ajo', 'Sin cebolla']
@@ -2783,7 +2761,7 @@
           {
             name: 'Porción de falafel', price: '$4.999',
             desc: 'Croquetas veganas de garbanzos y especias del Sinaí, ideales para acompañar con hummus.',
-            img: 'assets/img/porcion-falafel.jpeg', alt: 'Porción de falafel',
+            video: { type: 'yt', id: 'nUo-fN5jMPs' },
             rating: '★ 78% <small>(41)</small>',
             tag: 'Vegano',
             variants: ['Con hummus', 'Con salsa de ajo']
@@ -2791,7 +2769,7 @@
           {
             name: 'Hojas de parra', price: '$4.999',
             desc: '6 unidades de hojas de parra rellenas, opción vegetariana.',
-            img: 'assets/img/hojas-parra.jpeg', alt: 'Hojas de parra',
+            video: { type: 'ig', id: 'DcMTW6HNHhu' },
             rating: '★ 70% <small>(10)</small>',
             tag: 'Vegetariano',
             variants: ['6 unidades']
@@ -2799,54 +2777,51 @@
           {
             name: 'Surtido Dulces Familiar', price: '$9.000',
             desc: 'Caja surtida con nuestras exquisiteces árabes: baklawa, ceregle y más. Ideal para regalar o compartir en familia.',
-            img: 'assets/img/surtido-dulces-familiar.jpeg', alt: 'Surtido de dulces árabes familiar',
+            img: 'assets/img/hero-local-1.jpeg', alt: 'Surtido de dulces árabes familiar',
             rating: '★ 75% <small>(29)</small>',
             variants: ['Ideal para regalo']
           },
           {
             name: 'Surtido de Dulces Pequeño', price: '$5.000',
             desc: 'Caja pequeña surtida con dulces árabes variados.',
-            img: 'assets/img/surtido-dulces-pequeno.jpeg', alt: 'Surtido de dulces árabes pequeño',
+            img: 'assets/img/surtido-dulces.webp', alt: 'Surtido de dulces árabes pequeño',
             rating: '★ 87% <small>(16)</small>',
             variants: ['Para compartir']
           },
           {
             name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500',
-            img: 'assets/img/coca-cola-sin-azucar.jpeg', alt: 'Coca Cola Sin Azúcar',
             rating: ''
           },
           {
             name: 'Hummus', price: '$4.999',
             desc: 'Nuestro clásico hummus artesanal, suave, cremoso e irresistible. El plato favorito de la casa.',
-            img: 'assets/img/hummus.jpeg', alt: 'Hummus artesanal',
+            video: { type: 'ig', id: 'DcMTW6HNHhu' },
             rating: '★ 100% <small>(4)</small>',
             variants: ['Con pan pita', 'Para acompañar']
           },
           {
             name: 'Coca Cola Sabor Original 350 ml', price: '$1.500',
-            img: 'assets/img/coca-cola-original.jpeg', alt: 'Coca Cola Sabor Original',
             rating: '★ 100% <small>(4)</small>'
           },
           {
             name: 'Ceregle', price: '$2.500',
             desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
             rating: '★ 91% <small>(58)</small>'
           },
           {
             name: 'PEPSI ZERO 350CC LATA', price: '$1.500',
-            img: 'assets/img/pepsi-zero.jpeg', alt: 'Pepsi Zero',
             rating: ''
           }
         ]
       },
       {
-        num: 'II', title: 'Shawarmas', note: 'Asados al carbón · Pan pita artesanal', img: 'assets/img/shawarma-pollo.jpeg',
+        num: 'II', title: 'Shawarmas', note: 'Asados al carbón · Pan pita artesanal', img: 'assets/img/shawarma-pollo.webp',
         items: [
           {
             name: 'Shawarma de kebab', price: '$8.999',
             desc: 'Pan pita árabe relleno de cremoso hummus, lechuga fresca, tomate, cebolla morada, un toque de sumac y jugosa carne molida de cordero y vacuno asada a las brasas con especias originales del Sinaí.',
-            img: 'assets/img/shawarma-kebab.jpeg', alt: 'Shawarma de kebab',
+            img: 'assets/img/kebab.webp', alt: 'Shawarma de kebab',
             rating: '★ 86% <small>(100)</small>',
             tag: 'A las brasas', tagHot: true,
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Picante']
@@ -2854,21 +2829,21 @@
           {
             name: 'Shawarma de pollo', price: '$8.999',
             desc: 'Pan pita árabe con hummus cremoso, lechuga, tomate, cebolla morada, salsa de ajo y jugoso pollo marinado en especias del Sinaí.',
-            img: 'assets/img/shawarma-pollo.jpeg', alt: 'Shawarma de pollo',
+            img: 'assets/img/shawarma-pollo.webp', alt: 'Shawarma de pollo',
             rating: '★ 87% <small>(88)</small>',
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
           },
           {
             name: 'Shawarma Mix', price: '$12.000',
             desc: 'Pan pita árabe, hummus, lechuga fresca, tomate, cebolla morada, tabulé y combinación de proteínas a elección.',
-            img: 'assets/img/shawarma-mix.jpeg', alt: 'Shawarma mixto',
+            img: 'assets/img/shawarma-mixto.webp', alt: 'Shawarma mixto',
             rating: '★ 100% <small>(12)</small>',
             variants: ['Pollo', 'Carne', 'Kebab', 'Mixto', 'Tabulé incluido']
           },
           {
             name: 'Shawarma de falafel', price: '$7.999',
             desc: 'Nuestra opción vegetariana estrella: Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y croquetas de falafel de garbanzos con especias del Sinaí. Opción vegetariana.',
-            img: 'assets/img/shawarma-falafel.jpeg', alt: 'Shawarma de falafel',
+            img: 'assets/img/shawarma-falafel.webp', alt: 'Shawarma de falafel',
             rating: '★ 89% <small>(48)</small>',
             tag: 'Vegetariano',
             variants: ['Extra hummus', 'Extra salsa de ajo', 'Sin cebolla']
@@ -2876,19 +2851,18 @@
           {
             name: 'Shawarma de carne', price: '$11.000',
             desc: 'Pan pita árabe, hummus, lechuga, tomate, cebolla morada, salsa de ajo y carne de vacuno condimentada con especias del Sinaí.',
-            img: 'assets/img/shawarma-carne.jpeg', alt: 'Shawarma de carne',
             rating: '★ 100% <small>(9)</small>',
             variants: ['Extra salsa de ajo', 'Extra hummus', 'Sin cebolla', 'Picante']
           }
         ]
       },
       {
-        num: 'III', title: 'Para Compartir', note: 'Para la mesa, al estilo árabe', img: 'assets/img/porcion-falafel.jpeg',
+        num: 'III', title: 'Para Compartir', note: 'Para la mesa, al estilo árabe', img: 'assets/img/kebab-plato.webp',
         items: [
           {
             name: 'Porción de falafel', price: '$4.999',
             desc: 'Croquetas veganas de garbanzos y especias del Sinaí, ideales para acompañar con hummus.',
-            img: 'assets/img/porcion-falafel.jpeg', alt: 'Porción de falafel',
+            video: { type: 'yt', id: 'nUo-fN5jMPs' },
             rating: '★ 78% <small>(41)</small>',
             tag: 'Vegano',
             variants: ['Con hummus', 'Con salsa de ajo']
@@ -2896,7 +2870,7 @@
           {
             name: 'Hojas de parra', price: '$4.999',
             desc: '6 unidades de hojas de parra rellenas, opción vegetariana.',
-            img: 'assets/img/hojas-parra.jpeg', alt: 'Hojas de parra',
+            video: { type: 'ig', id: 'DcMTW6HNHhu' },
             rating: '★ 70% <small>(10)</small>',
             tag: 'Vegetariano',
             variants: ['6 unidades']
@@ -2904,88 +2878,85 @@
           {
             name: 'Hummus', price: '$4.999',
             desc: 'Nuestro clásico hummus artesanal, suave, cremoso e irresistible. El plato favorito de la casa.',
-            img: 'assets/img/hummus.jpeg', alt: 'Hummus artesanal',
+            video: { type: 'ig', id: 'DcMTW6HNHhu' },
             rating: '★ 100% <small>(4)</small>',
             variants: ['Con pan pita', 'Para acompañar']
           }
         ]
       },
       {
-        num: 'IV', title: 'Dulces Árabes', note: 'Pistachos · Agua de rosas · Almíbar de la casa', img: 'assets/img/surtido-dulces-familiar.jpeg',
+        num: 'IV', title: 'Dulces Árabes', note: 'Pistachos · Agua de rosas · Almíbar de la casa', img: 'assets/img/banner.jpg',
         items: [
           {
             name: 'Surtido Dulces Familiar', price: '$9.000',
             desc: 'Caja surtida con nuestras exquisiteces árabes: baklawa, ceregle y más. Ideal para regalar o compartir en familia.',
-            img: 'assets/img/surtido-dulces-familiar.jpeg', alt: 'Surtido de dulces árabes familiar',
+            img: 'assets/img/hero-local-1.jpeg', alt: 'Surtido de dulces árabes familiar',
             rating: '★ 75% <small>(29)</small>',
             variants: ['Ideal para regalo']
           },
           {
             name: 'Surtido de Dulces Pequeño', price: '$5.000',
             desc: 'Caja pequeña surtida con dulces árabes variados.',
-            img: 'assets/img/surtido-dulces-pequeno.jpeg', alt: 'Surtido de dulces árabes pequeño',
+            img: 'assets/img/surtido-dulces.webp', alt: 'Surtido de dulces árabes pequeño',
             rating: '★ 87% <small>(16)</small>',
             variants: ['Para compartir']
           },
           {
             name: 'Ceregle', price: '$2.500',
             desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
             rating: '★ 91% <small>(58)</small>'
           }
         ]
       },
       {
-        num: 'V', title: 'Bebidas', note: 'Frías, calientes y con dulce', img: 'assets/img/coca-cola-original.jpeg',
+        num: 'V', title: 'Bebidas', note: 'Frías, calientes y con dulce',
         items: [
           {
             name: 'Coca Cola Sin Azúcar 350 ml', price: '$1.500',
-            img: 'assets/img/coca-cola-sin-azucar.jpeg', alt: 'Coca Cola Sin Azúcar',
             rating: ''
           },
           {
             name: 'Coca Cola Sabor Original 350 ml', price: '$1.500',
-            img: 'assets/img/coca-cola-original.jpeg', alt: 'Coca Cola Sabor Original',
             rating: '★ 100% <small>(4)</small>'
           },
           {
             name: 'Ceregle', price: '$2.500',
             desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
             rating: '★ 91% <small>(58)</small>'
           },
           {
             name: 'PEPSI ZERO 350CC LATA', price: '$1.500',
-            img: 'assets/img/pepsi-zero.jpeg', alt: 'Pepsi Zero',
             rating: ''
           }
         ]
       },
       {
-        num: 'VI', title: 'Producto Importado', note: 'Selección especial de productos importados', img: 'assets/img/ceregle.jpeg',
+        num: 'VI', title: 'Producto Importado', note: 'Selección especial de productos importados', img: 'assets/img/ceregle.webp',
         items: [
           {
             name: 'Ceregle', price: '$2.500',
             desc: 'El rey del dulce árabe: delicados rollitos de masa filo rellenos de abundante nuez premium triturada, bañados en almíbar especial.',
-            img: 'assets/img/ceregle.jpeg', alt: 'Ceregle relleno de nuez',
+            img: 'assets/img/ceregle.webp', alt: 'Ceregle relleno de nuez',
             rating: '★ 91% <small>(58)</small>'
           }
         ]
       },
       {
-        num: 'VII', title: 'Combos', note: 'Comparte como en el Medio Oriente', img: 'assets/img/combo-1.jpeg',
+        num: 'VII', title: 'Combos', note: 'Comparte como en el Medio Oriente', img: 'assets/img/combo-1.webp',
         items: [
           {
             name: 'Combo 1 (Ana W Bas)', price: '$9.999',
             desc: '1 Shawarma a elección + 1 bebida + 1 dulce árabe.',
-            img: 'assets/img/combo-1.jpeg', alt: 'Combo 1 Ana W Bas',
+            img: 'assets/img/combo-1.webp', alt: 'Combo 1 Ana W Bas',
             rating: '★ 71% <small>(7)</small>',
             variants: ['1 shawarma', '1 bebida', '1 dulce']
           },
           {
             name: 'Combo 2 (Ana W Enta)', price: '$18.999',
             desc: '2 Shawarmas a elección + 2 bebidas + 2 dulces árabes.',
-            img: 'assets/img/combo-2.jpeg', alt: 'Combo 2 Ana W Enta',
+            img: 'assets/img/combo-4.webp', alt: 'Combo 2 Ana W Enta',
             rating: '★ 100% <small>(11)</small>',
             tag: 'Favorito', tagHot: true,
             variants: ['2 shawarmas', '2 bebidas', '2 dulces']
