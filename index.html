@@ -1461,21 +1461,11 @@
       display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
       margin-top: auto; padding-top: 16px;
     }
-    .btn-wa {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 20px; border-radius: 999px;
-      background: var(--espresso); color: var(--paper);
-      font-family: var(--font-dm); font-size: 1.15rem; font-weight: 700;
-      letter-spacing: .12em; text-transform: uppercase;
-      border: 1px solid var(--espresso);
-      transition: background var(--t-fast), border-color var(--t-fast),
-                color var(--t-fast), transform var(--t-fast);
+    .product .p-actions .order-btn {
+      padding: 8px 15px; font-size: 1.08rem; gap: 8px;
     }
-    .btn-wa:hover {
-      background: var(--gold-deep); border-color: var(--gold-deep);
-      color: var(--paper); transform: translateY(-2px);
-    }
-    .btn-wa ion-icon { font-size: 1.8rem; }
+    .product .p-actions .order-btn img { height: 19px; }
+    .product .p-actions .order-btn img[src*="rappi"] { height: 15px; }
 
     .swipe-hint {
       display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -1697,7 +1687,7 @@
       .products-head .cat-count { width: 52px; height: 52px; font-size: 2.15rem; }
       .products-list { padding: 12px 12px 10px; }
       .product .p-body { padding: 13px 14px 15px; }
-      .btn-wa { padding: 8px 15px; font-size: 1.05rem; }
+      .product .p-actions .order-btn { padding: 7px 12px; font-size: 1rem; }
       .thumb-video { opacity: 1; background: transparent; place-items: end; justify-items: end; padding: 5px; }
       .thumb-video span { width: 30px; height: 30px; }
       .thumb-video .vb { display: none; }
@@ -2994,11 +2984,8 @@
         <circle cx="24" cy="24" r="3" fill="currentColor"/>
       </svg>`;
 
-    const waTextFor = (it, selected) => {
-      let text = `Hola Delicias del Sinai, quisiera consultar sobre: ${it.name}`;
-      if (selected && selected.length) text += ` (${selected.join(', ')})`;
-      return 'https://wa.me/56965629891?text=' + encodeURIComponent(text);
-    };
+    const ORDER_UE = 'https://www.ubereats.com/cl/store/delicias-del-sinai/p9Hj8nQtTgG06me08yfzcA';
+    const ORDER_RAPPI = 'https://www.rappi.cl/restaurantes/delivery/19847-delicias-del-sinai';
 
     const productHTML = (it, j) => {
       const videoBtn = it.video ? `
@@ -3011,7 +2998,7 @@
         : `<div class="thumb thumb-ornament">${ornamentSVG}${videoBtn}</div>`;
       const tag = it.tag ? `<span class="chip${it.tagHot ? ' tag-hot' : ' tag'}">${it.tag}</span>` : '';
       const chips = (it.variants || [])
-        .map((v) => `<button type="button" class="chip v-chip" data-v="${v}">${v}</button>`).join('');
+        .map((v) => `<span class="chip v-chip">${v}</span>`).join('');
       return `
         <li class="product" data-item="${j}" style="--i:${j}">
           ${thumb}
@@ -3029,8 +3016,11 @@
             </div>` : ''}
             ${chips ? `<div class="variants">${chips}</div>` : ''}
             <div class="p-actions">
-              <a class="btn-wa" data-wa href="${waTextFor(it, [])}" target="_blank" rel="noopener" aria-label="Pedir ${it.name} por WhatsApp">
-                <ion-icon name="logo-whatsapp"></ion-icon> Pedir por WhatsApp
+              <a class="order-btn" href="${ORDER_UE}" target="_blank" rel="noopener" aria-label="Pedir ${it.name} en Uber Eats">
+                <img src="assets/img/logo-ubereats.png" alt=""><span>Pedir en Uber Eats</span>
+              </a>
+              <a class="order-btn" href="${ORDER_RAPPI}" target="_blank" rel="noopener" aria-label="Pedir ${it.name} en Rappi">
+                <img src="assets/img/logo-rappi.png" alt=""><span>Pedir en Rappi</span>
               </a>
               ${it.video && it.video.type === 'ig' && !it.img ? `
               <a class="product-link" href="https://www.instagram.com/p/${it.video.id}" target="_blank" rel="noopener">
@@ -3169,19 +3159,10 @@
       window.addEventListener('mouseup', (e) => { if (dragging) end(e.clientX); });
     })();
 
-    /* chips de variantes → mensaje de WhatsApp | video → lightbox */
+    /* video → lightbox */
     productsListEl.addEventListener('click', (e) => {
       const vid = e.target.closest('[data-vid]');
-      if (vid) { openLightbox(vid.dataset.vtype, vid.dataset.vid); return; }
-      const chip = e.target.closest('.v-chip');
-      if (chip) {
-        const li = chip.closest('.product');
-        chip.classList.toggle('on');
-        const selected = [...li.querySelectorAll('.v-chip.on')].map((c) => c.dataset.v);
-        const link = li.querySelector('[data-wa]');
-        const item = MENU[Number(li.closest('[data-panel]').dataset.panel)].items[Number(li.dataset.item)];
-        if (link) link.href = waTextFor(item, selected);
-      }
+      if (vid) openLightbox(vid.dataset.vtype, vid.dataset.vid);
     });
 
     /* abrir / cerrar carta */
